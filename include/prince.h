@@ -7,7 +7,6 @@ extern int BlackOut;
 extern PORT *main_port;
 extern int Pause;
 extern AmbientState ambient_state;
-extern int unused_state;
 extern GAMESTATE GameState;
 extern LEVELREC Level;
 extern REBIRTHREC far *hRebirthSaved;

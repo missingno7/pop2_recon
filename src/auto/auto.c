@@ -1,37 +1,51 @@
 #include <string.h>
 #include <stdlib.h>
 #include "types.h"
-#include "snd.h"
-#include "graf.h"
 #include "level.h"
+#include "graf.h"
 #include "char.h"
-#include "fade.h"
-#include "game.h"
-#include "collide.h"
+#include "snd.h"
+#include "resc.h"
 #include "shape.h"
-#include "moveruin.h"
+#include "autoshad.h"
+#include "game.h"
 #include "draw.h"
-#include "autohead.h"
-#include "custom.h"
-#include "dlghelp.h"
-#include "altar.h"
-#include "move.h"
-#include "auto.h"
 #include "act.h"
-#include "autoguar.h"
-#include "movescyt.h"
-#include "add.h"
 #include "final.h"
-#include "load.h"
+#include "altar.h"
+#include "checknis.h"
 #include "ctrl.h"
-#include "prince.h"
-#include "gfxerr.h"
-#include "rooftops.h"
-#include "anim.h"
-#include "sound.h"
-#include "tables.h"
+#include "init.h"
+#include "autoguar.h"
 #include "util.h"
+#include "gfxerr.h"
+#include "collide.h"
+#include "custom.h"
+#include "movescyt.h"
+#include "fade.h"
+#include "moveruin.h"
+#include "autohead.h"
+#include "anim.h"
+#include "xlatgraf.h"
+#include "nis.h"
+#include "add.h"
+#include "move.h"
+#include "load.h"
+#include "auto.h"
+#include "dlghelp.h"
+#include "heap.h"
+#include "english.h"
+#include "prince.h"
+#include "movespik.h"
+#include "rooftops.h"
+#include "misc.h"
+#include "gameport.h"
+#include "tables.h"
+#include "sound.h"
+#include "dialog.h"
+#include "system.h"
 #include "top.h"
+#include "drawruin.h"
 #pragma pack(1)
 
 
@@ -1054,8 +1068,8 @@ void GuardProg(void)
 }
 
 
-static int opponent_recovery_time[] = {
-    20, 20, 20, 20, 10, 10, 10, 10, 0, 10, 0
+static int opponent_recovery_time[12] = {
+    20, 20, 20, 20, 10, 10, 10, 10, 0, 10, 0, 0
 };
 
 
@@ -1483,5 +1497,3 @@ int IsAdvancableId(sbyte tile, word modifier)
     }
     return allowed;
 }
-
-int unused_auto_flag = 0;                            /* never referenced */

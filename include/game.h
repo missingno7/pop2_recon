@@ -7,7 +7,7 @@ typedef struct {
 typedef struct {
     byte enabled;
     sbyte cue;
-    int song, delay, reserved;
+    int song, delay, reserved[2];
 } AmbientState;
 
 typedef struct {                        /* joystick or keyboard, screen directions */

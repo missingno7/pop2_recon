@@ -7,14 +7,16 @@
 #include "game.h"
 #include "draw.h"
 #include "act.h"
+#include "custcvca.h"
 #include "ctrl.h"
 #include "fade.h"
-#include "move.h"
-#include "moveruin.h"
+#include "load.h"
 #include "prince.h"
+#include "top.h"
+#include "moveruin.h"
 #include "sound.h"
 #include "tables.h"
-#include "top.h"
+#include "move.h"
 
 
 void RuinsClipChar(void)

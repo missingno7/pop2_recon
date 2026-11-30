@@ -9,7 +9,7 @@ EXTRN screen_x_origin:WORD
 EXTRN DEFAULT_PORT:BYTE
 CURRENT_GRAPHICS_FONT EQU WORD PTR DEFAULT_PORT+02Ah
 EXTRN timer_rate:WORD
-EXTRN TimeVal:WORD
+EXTRN Timer:WORD               ; TimeVal is Timer+8
 EXTRN WINDOW_HEAD:WORD
 EXTRN window_draw_port:WORD
 
@@ -1672,7 +1672,7 @@ repaint_list_command:
     call NEAR PTR REPAINT_LIST_ITEM
     jmp SHORT ignore_list_command
 blink_list_cursor:
-    mov ax, TimeVal
+    mov ax, Timer+8
     sub ax, word ptr [di+24h]
     mov dx, timer_rate
     shr dx, 1
@@ -1952,7 +1952,7 @@ TOGGLE_LIST_CURSOR PROC NEAR
     push word ptr [di+2eh]
     push cs
     call DRAW_AXIS_SEGMENT
-    mov ax, TimeVal
+    mov ax, Timer+8
     mov word ptr [di+24h], ax
     sub ax, ax
     cmp word ptr [di+22h], ax

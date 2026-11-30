@@ -1,5 +1,8 @@
 /* MOVESPIK */
 
+extern const int SpikeBImg[];
+extern const int SpikeFImg[];
+
 void ATMSpikes(void);
 void CheckImpale(void);
 void CheckSpikes(void);

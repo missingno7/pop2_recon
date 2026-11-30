@@ -1,8 +1,5 @@
 /* CUSTCVCA */
 
-extern int carpet_x;
-extern int carpet_y;
-
 void AnimCaveBars(void);
 Handle CheckCarpetImg(int index);
 void DrawCarpet(DRAWCELL *cell);

@@ -6,8 +6,8 @@
 #include "graf.h"
 #include "dissolve.h"
 #include "init.h"
-#include "util.h"
 #include "intrface.h"
+#include "util.h"
 
 
 static const char dissolve_option[] = "NODIS";
@@ -89,7 +89,7 @@ void DissolveSetIncAmt(DISSOLVE *record)
     if (DissolveEnv.mode == record->mode && DissolveEnv.area == area) {
         elapsed = DissolveEnv.time;
     } else {
-        start = TimeVal;
+        start = Timer.TimeVal;
         saved_destination = record->destination;
         record->destination = record->source;
         record->level = 255;
@@ -100,7 +100,7 @@ void DissolveSetIncAmt(DISSOLVE *record)
         }
         record->destination = saved_destination;
         record->level = 0;
-        elapsed = TimeVal - start;
+        elapsed = Timer.TimeVal - start;
         if (!elapsed)
             elapsed = 1;
         DissolveEnv.mode = record->mode;
@@ -129,10 +129,10 @@ int DissolveStep(DISSOLVE *record)
 
     finished = 0;
     if (record->level == finished) {
-        record->start = TimeVal;
+        record->start = Timer.TimeVal;
         record->level = record->increment;
     } else {
-        long elapsed = TimeVal - record->start;
+        long elapsed = Timer.TimeVal - record->start;
 
         if (record->duration - record->half_step_time / 2 >= elapsed) {
             record->level = (int)((unsigned long)(255L * elapsed) / record->duration);

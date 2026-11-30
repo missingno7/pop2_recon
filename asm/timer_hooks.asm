@@ -1,6 +1,6 @@
 .MODEL MEDIUM
 .DATA
-PUBLIC timer_rate, Timer, TimeVal
+PUBLIC timer_rate, Timer
 timer_rate DW 0
 Timer DW 0, 0, 0, 0
 TimeVal LABEL DWORD

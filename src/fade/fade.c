@@ -2,13 +2,14 @@
 #include <string.h>
 #include "types.h"
 #include "system.h"
-#include "english.h"
 #include "graf.h"
 #include "level.h"
+#include "movescyt.h"
 #include "heap.h"
-#include "char.h"
-#include "fade.h"
 #include "intrface.h"
+#include "english.h"
+#include "fade.h"
+#include "char.h"
 
 
 int FadeInPort(PORT *port, word blocks)
@@ -34,7 +35,7 @@ FADESTATE far *InitFadeIn(PORT *port, const Rect far *rect, word blocks)
     SetDACBlocks(blocks, 0);
     _fmemset(state->work, 0, sizeof(state->work));
     CopyBits(Graf, port, &state->rect, &state->rect, 0);
-    Timer[3] = 0;
+    Timer.count[3] = 0;
     return state;
 }
 int FadeInStep(FADESTATE far *state)
@@ -46,8 +47,8 @@ int FadeInStep(FADESTATE far *state)
     RGB far *dst;
     int done = 0;
 
-    if (!Timer[3]) {
-        Timer[3] = state->delay;
+    if (!Timer.count[3]) {
+        Timer.count[3] = state->delay;
         elapsed = ++state->elapsed;
         bit = 1;
         for (bank = 0; bank < 16; ++bank, bit <<= 1) {
@@ -162,7 +163,7 @@ FADESTATE far *InitFadeTo(Handle colors, int blocks, int delay)
         _fmemcpy(state->first, h2p(colors), 768);
     else
         _fmemset(state->first, 0, 768);
-    Timer[3] = 0;
+    Timer.count[3] = 0;
     return state;
 }
 
@@ -181,8 +182,8 @@ int FadeToStep(FADESTATE far *state)
     RGB far *target;
     int done = 0;
 
-    if (!Timer[3]) {
-        Timer[3] = state->delay;
+    if (!Timer.count[3]) {
+        Timer.count[3] = state->delay;
         elapsed = ++state->elapsed;
         bit = 1;
         for (bank = 0; bank < 16; ++bank, bit <<= 1) {
@@ -206,10 +207,10 @@ int FadeToStep(FADESTATE far *state)
 
 void ForceFadeOut(void)
 {
-    int (*saved)(void) = WaitFunc;
+    int (*saved)(void) = WaitFunc.poll;
 
-    WaitFunc = 0;
+    WaitFunc.poll = 0;
     FadeTo(0, 0xffff, 0);
     FillRect(&ScreenPortRect, 0);
-    WaitFunc = saved;
+    WaitFunc.poll = saved;
 }

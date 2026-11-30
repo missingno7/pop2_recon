@@ -11,6 +11,7 @@ extern int TopEdge;
 extern int ExitEdge;
 extern Directions Dir;
 extern Directions SelDir;
+extern CELLREC Cell;
 extern JoyState Joy;
 
 void AddCharVel(void);

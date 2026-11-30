@@ -13,10 +13,7 @@ extern int debug_show_meters;
 extern int show_ruler;
 extern int pause_on_frame;
 extern POINT DebugKid;
-extern int debug_position_1;
-extern int debug_position_2;
-extern int debug_position_3;
-extern int debug_position_4;
+extern Rect debug_rect;
 extern char volume_format[];
 
 int check_far_heap(void);

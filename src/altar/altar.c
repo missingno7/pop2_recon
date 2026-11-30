@@ -1,28 +1,32 @@
 /* ALTAR.C, overlay 15. DOS entry order. */
 #include "types.h"
 #include "snd.h"
-#include "graf.h"
 #include "shape.h"
+#include "graf.h"
 #include "level.h"
-#include "hnewshpi.h"
 #include "heap.h"
 #include "char.h"
-#include "movescyt.h"
 #include "game.h"
 #include "draw.h"
 #include "custom.h"
-#include "custcvca.h"
 #include "act.h"
 #include "altar.h"
 #include "auto.h"
 #include "collide.h"
 #include "ctrl.h"
+#include "top.h"
 #include "fade.h"
+#include "hnewshpi.h"
 #include "load.h"
+#include "system.h"
+#include "autoshad.h"
 #include "move.h"
+#include "desert.h"
+#include "add.h"
+#include "custcvca.h"
+#include "movescyt.h"
 #include "prince.h"
 #include "sound.h"
-#include "top.h"
 
 
                         /* DS:0a16 */
@@ -31,7 +35,7 @@
             /* DS:5e48 */
 
 
-byte flame_image_map[6] = {0x24, 0x24, 0x25, 0x26, 0x26, 0x24};
+static byte flame_image_map[6] = {0x24, 0x24, 0x25, 0x26, 0x26, 0x24};
 
 
              /* DS:6268 */

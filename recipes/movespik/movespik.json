@@ -1,6 +1,6 @@
 {
   "binding": "evidence/bindings/movespik/movespik.json",
-  "binding_sha256": "4e7a8c21276cb32e120be410f9e00b903efef39cdaa31edcbdb37a5b1f4de3f6",
+  "binding_sha256": "8641dda2af3985743aafcac8ad082eeda043d4cf2f197aff244c5f342ecb0160",
   "claims": [
     {
       "fixup_count": 23,
@@ -129,6 +129,24 @@
       "target_id": "root:1047:0532"
     }
   ],
+  "data_publics": [
+    {
+      "address": 3284,
+      "name": "SPIKEBIMG",
+      "offset": 0,
+      "segment": "_DATA",
+      "span": 18,
+      "unique": true
+    },
+    {
+      "address": 3302,
+      "name": "SPIKEFIMG",
+      "offset": 18,
+      "segment": "_DATA",
+      "span": 18,
+      "unique": true
+    }
+  ],
   "drafts": [],
   "emitted_size": 1504,
   "flags": [
@@ -142,37 +160,37 @@
   "frame": 4167,
   "group_id": "group:movespik/movespik",
   "includes": {
-    "act.h": "13e42853b028301ff61b1e8fda7624a02bde0b4a6b8a3fd0f971aba2c705009b",
-    "add.h": "47d3ae2c04c73e9acadb51fa20631a41330a202844a94717b5b9b880092e9056",
+    "act.h": "567204db3fa7ec6560b605faabc8108a46802a293b869ccb1025ffc635c0518d",
+    "add.h": "df5a8ac9985e6dce9fbe4fda959054bdcfbce0b25d5a8194d8189629d188c912",
     "autoguar.h": "66ee542a8778ee60923840660c863386eb8666f9135545444770b8f9d668eda2",
     "char.h": "19463e2082491a12a23bea2b9d1ac9e762c1de4b7141185113e493689e464994",
     "collide.h": "98dc5d38b70f39366eb8df91a2bfbd15b595c0f7f4840a90a374bc68696a611b",
-    "ctrl.h": "28972bab2c934cd5f027fffe1963391a0d751100116ad2ea526f2c5bc2aa83f9",
-    "draw.h": "de3b2f0a209e7eed231f7799596e67715414a597d4849dd7020812b37927a11e",
+    "ctrl.h": "43cf58934483ac991a05f5270ef39e742c2c7d692ba2ae36556406e662d15cdd",
+    "draw.h": "721999f00083685958039e552d3cf92eeda674b6b00d4f225cf0fb7ca9b027b3",
     "fade.h": "f84c6ddfd782af5238166defe72d4efe13aba21be201976380308b1bb872af55",
-    "game.h": "819c9e2fe393cc4a7677eace403db6e5efa02f7789e9818a9a84950743b00658",
+    "game.h": "91052a57ac2f12cd404e5780897fa04c1f02f4576da9efbd71696b85efcf8727",
     "graf.h": "9ad22bdfec1ce8d18a0f61a9a4b220000302c76326733940c6d9ce1fb6dc8344",
     "level.h": "35d4755238b3dc3ea79b75221e22127b40323bc6af99e9ed8bad4dfe26062dd0",
-    "misc.h": "89a57d8111821a21879d5013119a384ed0b8135f12ae8a0274edd80c9aa23e20",
+    "misc.h": "1a89d7877eb8635a8c762c9aa0f83506eb70d4f51e893a411f839f7d7a192128",
     "move.h": "4f76c5560a0650a151f3c4ab40280b3e0ee56b8c22d6181da10d08d85bc07bee",
-    "movespik.h": "a4b1577d1dd478e3bc88d83fbb83ac290d0707f6709e5f81da049640335045d9",
+    "movespik.h": "2742d2683c3f86f8ca46042fc13c071c27b9394f65de5cc5214bb958c9ba3e55",
     "movetemp.h": "80a82e7c69994135f28a86736179f257a3bc04163a28b8bac197269bac132225",
-    "prince.h": "18d94aaa0a536996e94f56fed6236470115d4415941393c0f91dadc65274026e",
+    "prince.h": "f3f2172c46e092620b76e11ca5b6cc99f95a92eac53a76e9f6c4f7538d6c8145",
     "shape.h": "6332e9721e97664bc508ce37aeada1d70d3f95357378024e101f98b7e8a11339",
     "sound.h": "d96b327ebd86426df216d0ae08ce7d75a83755a0d502f6660fe2ededbd8742e3",
     "tables.h": "25ed5468ab49028bc07579fac3d83e7552239c952584de704e475e621167ac90",
-    "top.h": "6d7873aa1bcede18d7b245901919c97528163f677321defe01a31cfd21a7af55",
+    "top.h": "db4b2b966c9f88b1474143a1830efaabacce8217f8b0495e8df9901680443402",
     "types.h": "529950ea85dfc01bf0a19510b352e10a8f0ab0e6df3580d52d68fe7e2205320d"
   },
   "kind": "same_source_group",
   "language": "c",
   "name": "movespik/movespik",
-  "object_sha256": "87d66ec3b7e4811a16f303e6fa6622042765a41391c9fddabf2743da991724de",
+  "object_sha256": "0460151ca83c231f38f3e8b3cec2aaa2aacd0ec80a1389c895e8d587e34b7e1d",
   "origin": 66680,
   "profile": "msc600a_bound",
   "proof_scope": "Complete code of each claimed function at one shared placement from one compilation; same-object near calls inside the witnessed original CS window and external DGROUP offset16 equations proven; original file boundary, unclaimed drafts, data placement and natural link placement unproved",
   "schema": 1,
   "source": "src/movespik/movespik.c",
-  "source_sha256": "fbf8bdad28b6cab4962a4f335bb30bfdc027ddd9600e1c4d6049b2119e2ef646",
+  "source_sha256": "1333dd366bb4b4ad9665259e50315b6743a83d2e839295ed5fdf73779c2b2988",
   "space": "root"
 }

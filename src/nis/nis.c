@@ -2,29 +2,33 @@
 #include <stdio.h>
 #include "types.h"
 #include "resc.h"
-#include "snd.h"
 #include "system.h"
 #include "graf.h"
 #include "shape.h"
 #include "level.h"
+#include "snd.h"
 #include "heap.h"
 #include "char.h"
 #include "game.h"
+#include "draw.h"
+#include "movecave.h"
+#include "autoshad.h"
 #include "checknis.h"
-#include "lgraf.h"
+#include "dissolve.h"
+#include "drawruin.h"
+#include "bridge.h"
 #include "fade.h"
 #include "anim.h"
+#include "gfxerr.h"
 #include "hnewshpi.h"
-#include "dissolve.h"
 #include "init.h"
 #include "intrface.h"
+#include "lgraf.h"
 #include "nis.h"
+#include "move.h"
 #include "prince.h"
-#include "draw.h"
-#include "autoshad.h"
 #include "throne.h"
 #include "top.h"
-#include "drawruin.h"
 #include "util.h"
 
 
@@ -34,13 +38,13 @@ char caverns_file[] = "CAVERNS.DAT";
 char ruins_file[] = "RUINS.DAT";
 int nis_skip_requested = 0;
 char *nis_data_files[6] = { "NISIBM.DAT", "NISDIGI.DAT", "NISMIDI.DAT", 0, 0, "NIS3VC.DAT" };
-Rect dialog_rect = { 157, 23, 197, 296 }, extended_dialog_rect = { 10, 23, 50, 296 };
-Rect nis_clip = { 32, 40, 152, 280 };
-Rect small_throne_bounds = { 126, 140, 175, 180 };
-POINT princess_shadow = { 137, 90 };
-Rect ending_fill_bounds = { 0, 0, 8, 320 };
-word alternate_dialog = 0;
-word extended_dialog = 0;
+static Rect dialog_rect = { 157, 23, 197, 296 }, extended_dialog_rect = { 10, 23, 50, 296 };
+static Rect nis_clip = { 32, 40, 152, 280 };
+static Rect small_throne_bounds = { 126, 140, 175, 180 };
+static POINT princess_shadow = { 137, 90 };
+static Rect ending_fill_bounds = { 0, 0, 8, 320 };
+static word alternate_dialog = 0;
+static word extended_dialog = 0;
 
 typedef struct {
     unsigned long animation_key;
@@ -79,7 +83,7 @@ void SetWaitSnd(int sound, word duration)
 {
     if (Midi.channels & 1) SetSnd(sound);
     else
-        music_deadline = TimeVal + duration;
+        music_deadline = Timer.TimeVal + duration;
 }
 
 
@@ -98,7 +102,7 @@ int WaitCue(int sound)
     } else {
         do {
             if (CheckWaitFunc()) interrupted = 1;
-        } while (!interrupted && TimeVal < music_deadline);
+        } while (!interrupted && Timer.TimeVal < music_deadline);
     }
     return interrupted;
 }
@@ -113,7 +117,7 @@ int WaitMidiPlayTime(byte time)
             return 0;
         if ((interrupted = CheckWaitFunc()) != 0)
             return 1;
-    } while (time > midi_cue);
+    } while (time > Midi.cue);
     return 0;
 }
 
@@ -130,7 +134,7 @@ void far *pFont;
 Handle hFlyingPal, hBorderSL, hRosyPal, hIrisPal, hWitchPal, hTreePal;
 int WhichTree, NISButtonDown;
 Handle hTransPalP, hTransPalS;
-int pending_decoration, decoration_shape, decoration_x, decoration_y;
+DECORATION decoration;
 
 
 void GetDialog(void)
@@ -189,9 +193,9 @@ void NISTextDraw(int resource_id, int line)
             PaintRLEShapeItem(hBorderSL, 2, 0, 157, 0);
     }
 
-    if (pending_decoration) {
-        PaintRLEShapeItem(hBorderSL, decoration_shape, decoration_x, decoration_y, 0);
-        pending_decoration = 0;
+    if (decoration.pending) {
+        PaintRLEShapeItem(hBorderSL, decoration.shape, decoration.x, decoration.y, 0);
+        decoration.pending = 0;
     }
 
     hSetFont(hFont);
@@ -272,7 +276,7 @@ int TreeFunc(ANIMATION *playback, int frame)
 {
     int interrupted;
 
-    midi_cue = 0;
+    Midi.cue = 0;
     SetSnd(TREE_VOICE_BASE + WhichTree);
     interrupted = FadeTo(hTreePal, -1, 0);
     if (!interrupted) {
@@ -340,7 +344,7 @@ void TreeCheck(int scene)
 
     FreeDialog(); hFree(sheet); hFree(hBorderSL);
     CloseRsrcFile(nis_file);
-    WaitFunc = SaveWaitFunc;
+    WaitFunc.poll = SaveWaitFunc;
     close_level_resources(nis_data_files);
 }
 
@@ -536,7 +540,7 @@ int Transition(int scene)
         ResetSound(0L);
     }
     hFree(hTranSL);
-    WaitFunc = SaveWaitFunc;
+    WaitFunc.poll = SaveWaitFunc;
     if (scene != 5)
         CloseRsrcFile(transition_file);
     if (scene != 6)
@@ -916,10 +920,10 @@ int AboardShip(void)
     if (!aborted) aborted = FadeTo(hNISPal, -1, 2);
     if (!aborted) aborted = WaitMidiPlayTime(98);
     if (!aborted) {
-        decoration_shape = 5;
-        decoration_x = 88;
-        decoration_y = 159;
-        pending_decoration = 1;
+        decoration.shape = 5;
+        decoration.x = 88;
+        decoration.y = 159;
+        decoration.pending = 1;
         aborted = NISDialog(SHIP_SCENE, 1, 1, 186);
         if (!aborted)
             aborted = Wait(0, 20);
@@ -1045,7 +1049,7 @@ int AboardShip(void)
     }
     if (!aborted) {
         SetDACBlock(16, 240, white, 1);
-        Timer[0] = 12;
+        Timer.count[0] = 12;
         aborted = Wait(0, 12);
     }
     if (!aborted) {
@@ -1112,7 +1116,7 @@ int Opening1(void)
     Handle shapes_handle;
     Rect bounds;
     PORT game_port;
-    midi_cue = 0;
+    Midi.cue = 0;
     SetSnd(25010);
     BackPort(&game_port, &nis_clip);
     hBorderSL = hGetSL(25000, 1);
@@ -1154,10 +1158,10 @@ int Opening1(void)
     }
     if (!interrupted) {
         SetWaitSnd(OPENING_SCENE + 1, 257);
-        decoration_shape = 4;
-        decoration_x = 88;
-        decoration_y = 167;
-        NISTextDraw(OPENING_SCENE, pending_decoration = 1);
+        decoration.shape = 4;
+        decoration.x = 88;
+        decoration.y = 167;
+        NISTextDraw(OPENING_SCENE, decoration.pending = 1);
         if (!interrupted)
             interrupted = Wait(0, 90);
     }
@@ -1166,17 +1170,17 @@ int Opening1(void)
         interrupted = WaitCue(OPENING_SCENE + 1);
     }
     if (!interrupted) {
-        Timer[0] = 45;
+        Timer.count[0] = 45;
         hGetSnd(OPENING_SCENE + 2);
         interrupted = WaitTimer(0);
         if (!interrupted) interrupted = NISDialog(OPENING_SCENE, 3, 2, 184);
     }
     if (!interrupted) {
-        Timer[0] = 85;
+        Timer.count[0] = 85;
         hGetSnd(OPENING_SCENE + 3);
         WaitTimer(0);
         SetWaitSnd(OPENING_SCENE + 3, 254);
-        Timer[0] = 170;
+        Timer.count[0] = 170;
         NISTextDraw(OPENING_SCENE, 4);
         hFree(hNISPal);
         hNISPal = hGetRsrc(0x50414c54UL, OPENING_SCENE + 2);
@@ -1242,7 +1246,7 @@ int Opening1(void)
         if (!interrupted) {
             NISTextDraw(0, 0);
             interrupted = FadeNIS(&game_port, 0);
-            midi_cue = 0;
+            Midi.cue = 0;
             if (!interrupted) {
                 SetSnd(25011);
             }
@@ -1317,16 +1321,16 @@ int Opening2(void)
             was_interrupted = WaitSnd(25011);
         }
         if (!was_interrupted) {
-            midi_cue = 0;
+            Midi.cue = 0;
             SetSnd(25012);
             was_interrupted = FadeTo(hNISPal, -1, 0);
         }
     }
     if (!was_interrupted) {
-        decoration_shape = 3;
-        decoration_x = 99;
-        decoration_y = 167;
-        pending_decoration = 1;
+        decoration.shape = 3;
+        decoration.x = 99;
+        decoration.y = 167;
+        decoration.pending = 1;
         hGetSnd(OPENING_SCENE + 15);
         was_interrupted = WaitMidiPlayTime(97);
         if (!was_interrupted) {
@@ -1363,7 +1367,7 @@ int Opening2(void)
         SetSnd(30503);
         for (slide_step = 1; slide_step < 17; ++slide_step) {
             if (!was_interrupted) {
-                Timer[0] = 14 - slide_step < 0 ? 0 : 14 - slide_step;
+                Timer.count[0] = 14 - slide_step < 0 ? 0 : 14 - slide_step;
                 Graf = &temporary_port;
                 PaintRLEShape_asm(h2p(background), 39, 32, 0);
                 PaintRLEShape_asm(h2p(left_actor), 9 - (slide_step << 3), 31, 0);
@@ -1381,7 +1385,7 @@ int Opening2(void)
         if (!was_interrupted) was_interrupted = WaitSnd(30503);
     }
     if (!was_interrupted) {
-        midi_cue = 0; SetSnd(25013);
+        Midi.cue = 0; SetSnd(25013);
         SetWaitSnd(OPENING_SCENE + 17, 240);
         NISTextDraw(OPENING_SCENE, 20);
     }
@@ -1517,7 +1521,7 @@ int Opening2(void)
         ClearNIS(&temporary_port, 0);
         AddNIS(&temporary_port, anim_table, 35, 40, 32, 0);
         CopyNIS(&temporary_port);
-        midi_cue = 0;
+        Midi.cue = 0;
         SetSnd(25014);
         was_interrupted = NISDialog(OPENING_SCENE, 25, 21, 174);
     }
@@ -1529,7 +1533,7 @@ int Opening2(void)
         CopyNIS(&temporary_port);
     }
     if (!was_interrupted) {
-        Timer[0] = 12;
+        Timer.count[0] = 12;
         ClearNIS(&temporary_port, 0);
         AddNIS(&temporary_port, anim_table, 33, 39, 32, 0);
         AddNIS(&temporary_port, anim_table, 37, 46, 38, 10);
@@ -1580,7 +1584,7 @@ int Opening2(void)
         AddNIS(&temporary_port, anim_table, 43, 40, 32, 0);
         AddNIS(&temporary_port, anim_table, 41, 125, 28, 10);
         GetSRect(&next_rect, anim_table, 41, 125, 28);
-        midi_cue = 0;
+        Midi.cue = 0;
         SetSnd(25015);
         SetWaitSnd(OPENING_SCENE + 26, 93);
         NISTextDraw(OPENING_SCENE, 30);
@@ -1720,7 +1724,7 @@ int NIS(int sequence)
         if (opened_nis_file)
             CloseRsrcFile(nis_file);
     }
-    WaitFunc = SaveWaitFunc;
+    WaitFunc.poll = SaveWaitFunc;
     close_level_resources(nis_data_files);
     return interrupted;
 }
@@ -1787,9 +1791,9 @@ int HappyEnding(void)
     }
     if (!interrupted) interrupted = WaitMidiPlayTime(98);
     if (!interrupted) {
-        decoration_shape = 7;
-        decoration_x = 77; decoration_y = 159;
-        pending_decoration = 1;
+        decoration.shape = 7;
+        decoration.x = 77; decoration.y = 159;
+        decoration.pending = 1;
         SetWaitSnd(ENDING_SCENE + 1, 181);
         NISTextDraw(ENDING_SCENE, 1);
         AddNIS(&game_port, hHappySL, 7, 40, 32, 0);
@@ -1797,7 +1801,7 @@ int HappyEnding(void)
         portrait_patch = SaveRect(&bounds);
         hGetSnd(ENDING_SCENE + 2);
         PaintRLEShapeItem(hHappySL, 44, 161, 64, 10);
-        Timer[0] = 6; interrupted = WaitTimer(0);
+        Timer.count[0] = 6; interrupted = WaitTimer(0);
         RestoreRect(portrait_patch);
         if (!interrupted) interrupted = Wait(0, 60);
         if (!interrupted) interrupted = FadeNIS(&game_port, 0);
@@ -1931,8 +1935,8 @@ int HappyFunc(ANIMATION *playback, int frame)
         GetSRect(&bounds, hHappySL, 44, 161, 64);
         patch = SaveRect(&bounds);
         PaintRLEShapeItem(hHappySL, 44, 161, 64, 10);
-        Timer[0] = 6;
-        while (Timer[0])
+        Timer.count[0] = 6;
+        while (Timer.count[0])
             ;
         RestoreRect(patch);
         Graf = saved_port;
@@ -1981,8 +1985,8 @@ int NISInput(void)
 
 void InitNISInput(void)
 {
-    SaveWaitFunc = WaitFunc;
-    WaitFunc = NISInput;
+    SaveWaitFunc = WaitFunc.poll;
+    WaitFunc.poll = NISInput;
     read_controls();
     NISButtonDown = joystick_state.button != 0;
 }
@@ -2009,10 +2013,10 @@ int discovery(void)
         aborted = Wait(0, 240);
     if (!aborted) {
         SetWaitSnd(DISCOVERY_SCENE + 1, 270);
-        decoration_shape = 6;
-        decoration_x = 96;
-        decoration_y = 168;
-        NISTextDraw(DISCOVERY_SCENE, pending_decoration = 1);
+        decoration.shape = 6;
+        decoration.x = 96;
+        decoration.y = 168;
+        NISTextDraw(DISCOVERY_SCENE, decoration.pending = 1);
         if (!aborted)
             aborted = Wait(0, 60);
     }
@@ -2195,19 +2199,19 @@ int TitleFunc(ANIMATION *playback, int frame)
         InitFadeToPrimary((ANIMATION *)playback, 1);
         interrupted = WaitMidiPlayTime(100);
     } else if (frame == 2) {
-        switch (midi_cue) {
+        switch (Midi.cue) {
         case 101:
             Graf = &ScreenPort;
             PaintRLEShape_asm(h2p(hTitleShp1), 43, 68, 10);
             Graf = saved_port;
-            midi_cue = 114;
+            Midi.cue = 114;
         case 114:
             PaintRLEShape_asm(h2p(hTitleShp1), 43 - playback->background.rect.left,
                       68 - playback->background.rect.top, 10);
             break;
         case 102:
         case 104:
-            while (TimeVal <
+            while (Timer.TimeVal <
                    playback->deadline_base + playback->delay)
                 ;
             CopyBits(Graf = &ScreenPort, SkyMS,
@@ -2218,24 +2222,24 @@ int TitleFunc(ANIMATION *playback, int frame)
             ForceFuncParam = 0;
             DrawFrame(playback);
             ForceFuncParam = old_frame_suppression;
-            midi_cue = 120;
+            Midi.cue = 120;
             break;
         case 103:
             Graf = &ScreenPort;
             PaintRLEShape_asm(h2p(hTitleShp2), 58, 53, 10);
             Graf = saved_port;
-            midi_cue = 115;
+            Midi.cue = 115;
         case 115:
             PaintRLEShape_asm(h2p(hTitleShp2), 58 - playback->background.rect.left,
                       53 - playback->background.rect.top, 10);
             break;
         case 105:
             InitFadeToBlack((ANIMATION *)playback, 1);
-            midi_cue = 98;
+            Midi.cue = 98;
             break;
         }
     }
-    if (midi_cue == 98 && !playback->fade)
+    if (Midi.cue == 98 && !playback->fade)
         interrupted = 1;
     return interrupted;
 }

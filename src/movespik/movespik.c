@@ -8,13 +8,13 @@
 #include "act.h"
 #include "add.h"
 #include "autoguar.h"
-#include "ctrl.h"
+#include "movespik.h"
 #include "movetemp.h"
 #include "fade.h"
 #include "misc.h"
 #include "move.h"
 #include "collide.h"
-#include "movespik.h"
+#include "ctrl.h"
 #include "prince.h"
 #include "sound.h"
 #include "tables.h"
@@ -44,8 +44,8 @@ typedef union {
 #pragma pack()
 
 
-static const int spike_images_a[] = {0, 116, 117, 118, 119, 120, 117, 116, 120};
-static const int spike_images_b[] = {0, 121, 122, 123, 124, 125, 122, 121, 126};
+const int SpikeBImg[] = {0, 116, 117, 118, 119, 120, 117, 116, 120};
+const int SpikeFImg[] = {0, 121, 122, 123, 124, 125, 122, 121, 126};
 
 
 /* ATMSpikes */
@@ -212,9 +212,9 @@ void DrawObjSpikes(byte object)
         FChar.image &= 0xff;
 
     if (object == 0x84)
-        image = spike_images_a[FChar.image];
+        image = SpikeBImg[FChar.image];
     else if (object == 0x85)
-        image = spike_images_b[FChar.image];
+        image = SpikeFImg[FChar.image];
     else
         return;
 

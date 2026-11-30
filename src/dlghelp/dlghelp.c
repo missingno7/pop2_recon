@@ -83,9 +83,9 @@ void clear_flags_of_far_block(void far *block)
 
 void blink_edit_caret(EDITFIELD far *field)
 {
-    if ((timer_rate >> 1) < TimeVal - field->last_blink) {
+    if ((timer_rate >> 1) < Timer.TimeVal - field->last_blink) {
         paint_edit_caret(field, field->visible = !field->visible);
-        field->last_blink = TimeVal;
+        field->last_blink = Timer.TimeVal;
     }
 }
 
@@ -228,7 +228,7 @@ EDITFIELD far * create_edit_field(Rect far *bounds, Rect far *clip,
     field->x = bounds->left - 1;
     field->y = clip->top;
     field->visible = 0;
-    field->last_blink = TimeVal;
+    field->last_blink = Timer.TimeVal;
     field->paint = 0;
     replace_edit_text(field, text);
     return field;

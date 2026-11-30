@@ -1,14 +1,21 @@
 #include <string.h>
 #include "types.h"
+#include "recorder.h"
 #include "unpack.h"
 #include "graf.h"
 #include "shape.h"
 #include "level.h"
-#include "auto.h"
 #include "heap.h"
+#include "auto.h"
 #include "fade.h"
 #include "anim.h"
+#include "misc.h"
+#include "system.h"
+#include "char.h"
+#include "draw.h"
 #include "xlatgraf.h"
+#include "final.h"
+#include "custom.h"
 word BankStatus = 1;
 
 word AllocBanks(byte request)

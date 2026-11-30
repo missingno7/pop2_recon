@@ -1,7 +1,5 @@
 /* AUTO */
 
-extern int unused_auto_flag;
-
 void AddOpponent(void);
 void AddOppToRoom(int room, OPPONENT *record);
 void AutoCtrl(void);

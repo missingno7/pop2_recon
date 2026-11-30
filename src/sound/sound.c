@@ -1,31 +1,37 @@
 #include <string.h>
 #include "types.h"
 #include "snd.h"
-#include "graf.h"
 #include "shape.h"
+#include "graf.h"
 #include "level.h"
 #include "heap.h"
 #include "char.h"
 #include "game.h"
 #include "draw.h"
 #include "act.h"
-#include "custcvca.h"
+#include "prince.h"
 #include "autoguar.h"
-#include "ctrl.h"
-#include "dlghelp.h"
-#include "auto.h"
 #include "autoshad.h"
+#include "checknis.h"
+#include "ctrl.h"
+#include "custcvca.h"
+#include "sound.h"
+#include "dlghelp.h"
 #include "dialog.h"
 #include "english.h"
 #include "fade.h"
-#include "prince.h"
+#include "init.h"
 #include "drawruin.h"
 #include "load.h"
-#include "sound.h"
-#include "checknis.h"
+#include "throne.h"
+#include "auto.h"
+#include "autohead.h"
+#include "recorder.h"
 #include "tables.h"
+#include "dissolve.h"
 #include "top.h"
 #include "util.h"
+#include "move.h"
 
 
 #pragma pack(1)
@@ -200,7 +206,7 @@ int GetLeaveLevelSongId(void)
 
 void InitAmbient(AmbientState *state)
 {
-    memset(state, 0, sizeof(*state));
+    memset(state, 0, 8);
     state->enabled = Midi.channels & 2;
 }
 

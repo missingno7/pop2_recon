@@ -34,8 +34,8 @@ typedef unsigned long (*MemoryDriver)(void);
 
 static Rect message_port = { 50, 50, 150, 270 };
 
-static const char *extended_memory_name = "extended";
-static const char *expanded_memory_name = "expanded";
+const char *extended_memory_name = "extended";
+const char *expanded_memory_name = "expanded";
 static const char *device_filenames[] = {
     "IBMSND.DAT", "DIGISND.DAT", "MIDISND.DAT", 0, 0, 0
 };
@@ -49,11 +49,11 @@ void show_init_message(const char *message)
     FrameRect(&message_port);
     InsetRect(&rect, &message_port, 5, 8);
     StringRect(&rect, 0, 0, message);
-    saved_input = WaitFunc;
-    WaitFunc = PollUser0;
+    saved_input = WaitFunc.poll;
+    WaitFunc.poll = PollUser0;
     WaitKey();
     EraseRect(&message_port);
-    WaitFunc = saved_input;
+    WaitFunc.poll = saved_input;
 }
 
 
@@ -130,8 +130,8 @@ void InitSystem(void)
     allocation_handler = report_fatal_memory;
     interface_buffer = _nmalloc(500);
     heap_state->release_discardable = release_discardable_images;
-    resource_error = report_resource_path;
-    WaitFunc = Input;
+    WaitFunc.resource_error = report_resource_path;
+    WaitFunc.poll = Input;
     BPort = 0;
     snapshot_null_area();
     OpenRsrcVerify("PRINCE.DAT");

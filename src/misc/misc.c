@@ -5,22 +5,24 @@
 #include "shape.h"
 #include "level.h"
 #include "heap.h"
-#include "char.h"
 #include "game.h"
+#include "char.h"
 #include "draw.h"
 #include "custom.h"
-#include "ctrl.h"
-#include "english.h"
 #include "act.h"
+#include "checknis.h"
+#include "ctrl.h"
+#include "diag.h"
+#include "english.h"
 #include "fade.h"
 #include "intrface.h"
-#include "moveruin.h"
-#include "diag.h"
-#include "checknis.h"
 #include "load.h"
 #include "misc.h"
 #include "move.h"
+#include "moveruin.h"
 #include "prince.h"
+#include "recorder.h"
+#include "sound.h"
 #include "tables.h"
 #include "top.h"
 #pragma pack(1)
@@ -367,7 +369,7 @@ void SetSideRoomInfo(void)
 
 
 Handle hOppFrames = 0;
-static const char fatal_memory_message[] = "Insufficient near Memory.";
+const char fatal_memory_message[] = "Insufficient near Memory.";
 
 
 int release_discardable_images(void)

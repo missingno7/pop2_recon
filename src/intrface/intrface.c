@@ -34,8 +34,7 @@ static const char message_format[] = "%s\n";
 Rect ScreenPortRect = { 0, 0, 200, 320 };
 
 
-int (*WaitFunc)(void) = PollUser0;
-void (*resource_error)(const char far *) = StdRsrcVerify;
+WAITFUNCS WaitFunc = { PollUser0, StdRsrcVerify };
 static const char resource_error_message[] = "StdRsrcError().";
 static const char resource_verify_message[] = "StdRsrcVerify().";
 
@@ -52,7 +51,7 @@ void abort_with_message(int status, const char far *message)
 
 void ResetAll(void)
 {
-    if (TimeVal) {
+    if (Timer.TimeVal) {
         ResetSound(0L);
         reset_sound_drivers();
         reset_timer_hook();
@@ -68,8 +67,8 @@ void ResetAll(void)
 int CheckWaitFunc(void)
 {
     int result;
-    if (WaitFunc)
-        result = WaitFunc();
+    if (WaitFunc.poll)
+        result = WaitFunc.poll();
     else
         result = 0;
     return result;
@@ -102,19 +101,19 @@ int WaitTimer(int timer)
     int key;
     do {
         key = CheckWaitFunc();
-    } while (Timer[timer] && !key);
+    } while (Timer.count[timer] && !key);
     return key;
 }
 
 void WaitTimerNoPoll(int timer)
 {
-    while (Timer[timer])
+    while (Timer.count[timer])
         ;
 }
 
 int Wait(int timer, word ticks)
 {
-    Timer[timer] = ticks;
+    Timer.count[timer] = ticks;
     WaitTimer(timer);
 }
 
@@ -151,7 +150,7 @@ word OpenRsrcVerify(const char *name)
     if (!map) {
         map = OpenMap(name);
         if (!map)
-            resource_error(name);
+            WaitFunc.resource_error(name);
     }
     return map;
 }

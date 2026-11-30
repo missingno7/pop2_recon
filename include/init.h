@@ -1,5 +1,7 @@
 /* INIT */
 
+extern const char *extended_memory_name;
+extern const char *expanded_memory_name;
 extern PORT ScreenPort;
 
 unsigned long choose_memory_pool(int *memory_class);

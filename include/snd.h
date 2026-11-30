@@ -10,6 +10,7 @@ typedef struct {                        /* the settings file */
 
 typedef struct {
     byte channels, volume;              /* 1: digital sound, 2: music */
+    byte cue;                           /* the song has reached it */
 } MIDISTATE;
 
 #pragma pack(1)
@@ -22,7 +23,6 @@ typedef struct {
 typedef int (*SOUNDDRIVER)(void);
 
 extern MIDISTATE Midi;
-extern byte midi_cue;
 extern word digital_rate;
 extern word digital_type;
 extern JOYSTICK joystick_state;

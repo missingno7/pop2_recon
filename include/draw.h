@@ -91,7 +91,6 @@ extern FCHARREC FChar;
 extern SHAPELIST *Pics[5];
 extern sbyte ColNo;
 extern int XCo;
-extern POINT horse_level14_origin;
 extern DRAWPROC *LevelDrawFuncs[];
 extern DRAWPROC LevelDrawGateMoveFuncs[];
 

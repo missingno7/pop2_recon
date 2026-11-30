@@ -1,6 +1,10 @@
 /* Keyboard, mouse, timer, interrupts and directories. */
-extern volatile unsigned long TimeVal;  /* counts timer_rate times a second */
-extern volatile int Timer[4];
+typedef struct {
+    int count[4];                       /* each counts down to 0 */
+    unsigned long TimeVal;              /* counts timer_rate times a second */
+} TIMERS;
+
+extern volatile TIMERS Timer;
 extern word timer_rate;
 extern int interrupt_vectors_installed;
 

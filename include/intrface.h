@@ -1,11 +1,14 @@
 /* INTRFACE */
+typedef struct {
+    int (*poll)(void);                  /* while the game waits */
+    void (*resource_error)(const char far *name);
+} WAITFUNCS;
 
 extern int dos_vectors_installed;
 extern void *interface_buffer;
 extern int backing_driver_active;
 extern Rect ScreenPortRect;
-extern int (*WaitFunc)(void);
-extern void (*resource_error)(const char far *);
+extern WAITFUNCS WaitFunc;
 
 void abort_program(void);
 void abort_with_message(int status, const char far *message);

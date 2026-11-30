@@ -80,11 +80,11 @@ int AnimIdle(ANIMATION *animation)
         event = animation->commands;
         switch (*event) {
         case 0:
-            if (animation->deadline_base + animation->delay <= TimeVal)
+            if (animation->deadline_base + animation->delay <= Timer.TimeVal)
                 status = 1;
             break;
         case 1:
-            if (animation->deadline_base + animation->delay <= TimeVal) {
+            if (animation->deadline_base + animation->delay <= Timer.TimeVal) {
                 advance_animation_frame(animation);
                 if (!animation->timing.repeats) {
                     animation->timing.repeats = EVENT_WORD(event, 0);
@@ -96,16 +96,16 @@ int AnimIdle(ANIMATION *animation)
             break;
         case 2:
             if (!animation->timing.deadline) {
-                animation->timing.deadline = EVENT_WORD(event, 0) + TimeVal;
+                animation->timing.deadline = EVENT_WORD(event, 0) + Timer.TimeVal;
                 if (animation->deadline_base)
                     animation->deadline_base += EVENT_WORD(event, 0);
-            } else if (animation->timing.deadline <= TimeVal) {
+            } else if (animation->timing.deadline <= Timer.TimeVal) {
                 animation->timing.deadline = 0;
                 animation->commands += 3;
             }
             break;
         case 3:
-            if (animation->deadline_base + animation->delay <= TimeVal) {
+            if (animation->deadline_base + animation->delay <= Timer.TimeVal) {
                 SetSnd(EVENT_WORD(event, 0));
                 animation->commands += 3;
             }
@@ -121,7 +121,7 @@ int AnimIdle(ANIMATION *animation)
         case 6:
             if (!animation->timing.wait_level)
                 animation->timing.wait_level = event[1];
-            if (!midi_cue || animation->timing.wait_level <= midi_cue) {
+            if (!Midi.cue || animation->timing.wait_level <= Midi.cue) {
                 animation->timing.wait_level = 0;
                 animation->commands += 2;
             }
@@ -362,7 +362,7 @@ ANIMATION *near advance_animation_frame(ANIMATION *animation)
     int count;
     sbyte tick;
 
-    ++animation->frame_index; animation->deadline_base = TimeVal;
+    ++animation->frame_index; animation->deadline_base = Timer.TimeVal;
     if (!animation->skip_draw)
         DrawFrame(animation);
     animation->skip_draw = 0;

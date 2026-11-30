@@ -22,7 +22,6 @@ extern int AlertGuard;
 extern int DroppedOut;
 extern int Screamed;
 extern int Stunned;
-extern CELLREC Cell;
 extern sbyte StartLevel;
 extern byte CutRoom;
 extern sbyte OrigLifePts;

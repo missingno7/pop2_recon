@@ -1,25 +1,29 @@
 /* ROOFTOPS.C: DOS overlay 4. Descriptive names mark unresolved symbols. */
 #include "types.h"
-#include "graf.h"
 #include "system.h"
 #include "snd.h"
-#include "level.h"
+#include "graf.h"
 #include "shape.h"
+#include "level.h"
 #include "heap.h"
-#include "lgraf.h"
 #include "char.h"
-#include "game.h"
 #include "draw.h"
+#include "game.h"
 #include "custom.h"
 #include "act.h"
 #include "add.h"
+#include "auto.h"
 #include "ctrl.h"
+#include "dlghelp.h"
+#include "dialog.h"
 #include "fade.h"
+#include "intrface.h"
+#include "move.h"
 #include "moveruin.h"
 #include "prince.h"
-#include "intrface.h"
+#include "lgraf.h"
+#include "recorder.h"
 #include "rooftops.h"
-#include "move.h"
 #include "sound.h"
 #include "top.h"
 #include "util.h"
@@ -156,13 +160,13 @@ void RoofKillKidOnWharf(void)
             return;
         }
         WaitSnd(10032);
-        Timer[0] = 30;
+        Timer.count[0] = 30;
         WaitTimer(0);
         play_song(47);
         hp = Char.life_points;
         if (hp > 0) {
             do {
-                Timer[0] = 48;
+                Timer.count[0] = 48;
                 DecLifePts(1);
                 Kid = Char;
                 ChangeMeters();

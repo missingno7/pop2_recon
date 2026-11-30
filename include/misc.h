@@ -1,6 +1,7 @@
 /* MISC */
 
 extern Handle hOppFrames;
+extern const char fatal_memory_message[];
 
 sbyte CellToCol(byte room, int cell);
 sbyte CellToRow(byte room, int cell);

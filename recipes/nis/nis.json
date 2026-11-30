@@ -1,6 +1,6 @@
 {
   "binding": "evidence/bindings/nis/nis.json",
-  "binding_sha256": "3d8079c193602d9a4609586f3e1a361c60ef31255fc4cb474776666897d902fd",
+  "binding_sha256": "5f3c518d36834b6f3390da4c09a4829d1e7b1a2bb67ef4cf8b5939892b986bfa",
   "claims": [
     {
       "fixup_count": 63,
@@ -1315,71 +1315,7 @@
       "name": "NIS_DATA_FILES",
       "offset": 100,
       "segment": "_DATA",
-      "span": 12,
-      "unique": true
-    },
-    {
-      "address": 5024,
-      "name": "DIALOG_RECT",
-      "offset": 112,
-      "segment": "_DATA",
-      "span": 8,
-      "unique": true
-    },
-    {
-      "address": 5032,
-      "name": "EXTENDED_DIALOG_RECT",
-      "offset": 120,
-      "segment": "_DATA",
-      "span": 8,
-      "unique": true
-    },
-    {
-      "address": 5040,
-      "name": "NIS_CLIP",
-      "offset": 128,
-      "segment": "_DATA",
-      "span": 8,
-      "unique": true
-    },
-    {
-      "address": 5048,
-      "name": "SMALL_THRONE_BOUNDS",
-      "offset": 136,
-      "segment": "_DATA",
-      "span": 8,
-      "unique": true
-    },
-    {
-      "address": 5056,
-      "name": "PRINCESS_SHADOW",
-      "offset": 144,
-      "segment": "_DATA",
-      "span": 4,
-      "unique": true
-    },
-    {
-      "address": 5060,
-      "name": "ENDING_FILL_BOUNDS",
-      "offset": 148,
-      "segment": "_DATA",
-      "span": 8,
-      "unique": true
-    },
-    {
-      "address": 5068,
-      "name": "ALTERNATE_DIALOG",
-      "offset": 156,
-      "segment": "_DATA",
-      "span": 2,
-      "unique": true
-    },
-    {
-      "address": 5070,
-      "name": "EXTENDED_DIALOG",
-      "offset": 158,
-      "segment": "_DATA",
-      "span": 2,
+      "span": 60,
       "unique": true
     }
   ],
@@ -1400,40 +1336,44 @@
     "<string.h>": "ff36b60adcf99a547032981a149cc6d37f48cfa2f556cebe327c59d79c93823e",
     "anim.h": "adeb7e0cf1f1de04e83e12449c8cede815436082504039e91ee6f9c7d60b0e4f",
     "autoshad.h": "a86e1ef953ae22a6f7447458d4e15132c1fddeb6bb25d1a4dfe68831013403d4",
+    "bridge.h": "4d5aa336b3a373ffedb44535a5bb3b79bec63ac65cde1de918ca2fb98e97063d",
     "char.h": "19463e2082491a12a23bea2b9d1ac9e762c1de4b7141185113e493689e464994",
     "checknis.h": "42cb2c67716ca9456545c9d46f05b8613c3117bd103f5b1b2d2bd15a47657b44",
     "dissolve.h": "5a5ca13b70271bef9192933cfd5be6e7abe4053c0924c40fcddf4f5e365132ad",
-    "draw.h": "de3b2f0a209e7eed231f7799596e67715414a597d4849dd7020812b37927a11e",
+    "draw.h": "721999f00083685958039e552d3cf92eeda674b6b00d4f225cf0fb7ca9b027b3",
     "drawruin.h": "5a77af1e22bd20ad6dbff09a930797a7c88c60d16d75010b5f7a39b85c3d56db",
     "fade.h": "f84c6ddfd782af5238166defe72d4efe13aba21be201976380308b1bb872af55",
-    "game.h": "819c9e2fe393cc4a7677eace403db6e5efa02f7789e9818a9a84950743b00658",
+    "game.h": "91052a57ac2f12cd404e5780897fa04c1f02f4576da9efbd71696b85efcf8727",
+    "gfxerr.h": "94febf7ed1be5820ba0e0e89735a232af13ef5b62dc1749ded4e5b41ae138dfe",
     "graf.h": "9ad22bdfec1ce8d18a0f61a9a4b220000302c76326733940c6d9ce1fb6dc8344",
     "heap.h": "9327c8fff542adccc093f1ff4033abb046170a544a8629be6c2beab674445552",
     "hnewshpi.h": "858800fb00c101a44744dce693d391f93ecb16789ae355828e5dcaf7b74f574d",
-    "init.h": "494dc65cf6a459fdc706cb1423f2603c13523bdb5cf2cc37ea4b124968199db5",
-    "intrface.h": "e059a0eaefd5a4740935945703e0708b933a282f159309d211bfa3570862b095",
+    "init.h": "a5e2a6f32fef3a6ef790d861d43ed294196e3ed6ebc3712bd42dbe1ff3ecd2b4",
+    "intrface.h": "a4de0d238a262312f07d86671a8385954ca0a13102813b7920d654671e92b9ce",
     "level.h": "35d4755238b3dc3ea79b75221e22127b40323bc6af99e9ed8bad4dfe26062dd0",
     "lgraf.h": "4f0525eab67f1e173633aa4e9ebb39de49ad5518c1a7a1a857a1ea2c075a63b2",
-    "nis.h": "4df4c835dbfcce8522731025bd28af14530e37c54ca72677e51fd003400e6a32",
-    "prince.h": "18d94aaa0a536996e94f56fed6236470115d4415941393c0f91dadc65274026e",
+    "move.h": "4f76c5560a0650a151f3c4ab40280b3e0ee56b8c22d6181da10d08d85bc07bee",
+    "movecave.h": "dc44bc826cb8702ec78e7b5d4e712a5191cebad806578785571545608c767108",
+    "nis.h": "deb31232db9031f03b007edab916f6a10a26b25fc2cec8fc11fdf8d8aa32dcea",
+    "prince.h": "f3f2172c46e092620b76e11ca5b6cc99f95a92eac53a76e9f6c4f7538d6c8145",
     "resc.h": "b81de428c1b7f74aee726f976d651eb0b278b0395ee4931929da5db3ff2f7891",
     "shape.h": "6332e9721e97664bc508ce37aeada1d70d3f95357378024e101f98b7e8a11339",
-    "snd.h": "620d857e4dfabcc9b920903de0504b401957f7f7ae3ab2b3106497ef87f81b6e",
-    "system.h": "72325308c84bbb800e61b363aed60272402d7e38da594cd4136a8dc109972333",
+    "snd.h": "1c2b846b3a0c377b4e0737ef62726ac74f23af32a12f8fe500b84aeada099eda",
+    "system.h": "b46fc0ae5e41315351b95e0ea2ab9f686fb69f3db68bf68ad5bca33506ad25f9",
     "throne.h": "545184691e3430639738e03a7e71d42bd09189dfe7388b52f2eb9edd9d9d840a",
-    "top.h": "6d7873aa1bcede18d7b245901919c97528163f677321defe01a31cfd21a7af55",
+    "top.h": "db4b2b966c9f88b1474143a1830efaabacce8217f8b0495e8df9901680443402",
     "types.h": "529950ea85dfc01bf0a19510b352e10a8f0ab0e6df3580d52d68fe7e2205320d",
     "util.h": "017a3ba04ff32a44804af39236e5838ebb2ef29ae27d111515044e3092c47420"
   },
   "kind": "same_source_group",
   "language": "c",
   "name": "nis/nis",
-  "object_sha256": "c22ee3ddb087f58510684a3c0f9b01573f4f7f90335bba7eb1767a505fba26f3",
+  "object_sha256": "404dce52e781092dfffcd18cbf6f2c21f902b2802a1670f60cc1b3a0fdba4650",
   "origin": 1022,
   "profile": "msc600a_bound",
   "proof_scope": "Complete code of each claimed function at one shared placement from one compilation; same-object near calls inside the witnessed original CS window and external DGROUP offset16 equations proven; original file boundary, unclaimed drafts, data placement and natural link placement unproved",
   "schema": 1,
   "source": "src/nis/nis.c",
-  "source_sha256": "0f2b635dd206bc51860bf7e637ab7a84a7ebb434883eb315d72d8e32c58dbcfc",
+  "source_sha256": "7b789080c1757f4ebcd037ffb853d53ebfd5b17cca21b5a29d6fcdff945c7d0a",
   "space": "overlay-2"
 }

@@ -1,31 +1,34 @@
 #include <string.h>
 #include <stdlib.h>
 #include "types.h"
-#include "snd.h"
 #include "graf.h"
+#include "autoshad.h"
 #include "shape.h"
 #include "level.h"
 #include "heap.h"
 #include "char.h"
 #include "game.h"
-#include "util.h"
+#include "misc.h"
+#include "snd.h"
 #include "draw.h"
 #include "custom.h"
+#include "act.h"
 #include "add.h"
-#include "auto.h"
-#include "autoshad.h"
 #include "checknis.h"
 #include "ctrl.h"
 #include "fade.h"
+#include "anim.h"
 #include "final.h"
+#include "intrface.h"
 #include "load.h"
-#include "act.h"
-#include "prince.h"
-#include "tables.h"
 #include "move.h"
-#include "misc.h"
+#include "nis.h"
+#include "prince.h"
 #include "sound.h"
+#include "tables.h"
+#include "auto.h"
 #include "top.h"
+#include "util.h"
 
 
 #pragma pack(1)
@@ -460,13 +463,13 @@ static PositionRule position_rules[4] = {
     { 6, 0,  0, 360, 368, {0, 1}, {1, 6}, {18, 10}}
 };
 
-static int jaffar_motion_disabled = 0;
+int GlobalFleeOff = 0;
 static byte blink_frame_order[6] = {0, 1, 2, 2, 1, 0};
 
 
 void JaffarGoToPos(sbyte *stance)
 {
-    if (!jaffar_motion_disabled) {
+    if (!GlobalFleeOff) {
         int move;
         switch (stance[1]) {
         case 0:

@@ -1,6 +1,6 @@
 {
   "binding": "evidence/bindings/init/init.json",
-  "binding_sha256": "243382367e8b69805ab5e40a4528e6308bb33e9cf4ed94e028ad2c0c9c7b97f4",
+  "binding_sha256": "cedd2a2bc6d9a7728fad12c624bb3f4a8193709ff5cc0b3589dc7b23e94fa939",
   "claims": [
     {
       "fixup_count": 18,
@@ -131,6 +131,24 @@
       "target_id": "overlay-2:251b:03ee"
     }
   ],
+  "data_publics": [
+    {
+      "address": 4772,
+      "name": "EXTENDED_MEMORY_NAME",
+      "offset": 62,
+      "segment": "_DATA",
+      "span": 2,
+      "unique": true
+    },
+    {
+      "address": 4774,
+      "name": "EXPANDED_MEMORY_NAME",
+      "offset": 64,
+      "segment": "_DATA",
+      "span": 137,
+      "unique": true
+    }
+  ],
   "drafts": [],
   "emitted_size": 1022,
   "flags": [
@@ -149,26 +167,26 @@
     "<stdlib.h>": "ff3c7aee2170b511396284608e61e11fb55c2976d4bf90d3ea58a539e55c9476",
     "<string.h>": "ff36b60adcf99a547032981a149cc6d37f48cfa2f556cebe327c59d79c93823e",
     "char.h": "19463e2082491a12a23bea2b9d1ac9e762c1de4b7141185113e493689e464994",
-    "diag.h": "57fa1057463bfacb253e14027be76541e26e0423c9d4a41db18b5fbb24c18933",
-    "draw.h": "de3b2f0a209e7eed231f7799596e67715414a597d4849dd7020812b37927a11e",
+    "diag.h": "d3d3ca15647706f46b74e185173f36ce76a58c75215e1e4f1b5ab6d2d3d7398c",
+    "draw.h": "721999f00083685958039e552d3cf92eeda674b6b00d4f225cf0fb7ca9b027b3",
     "english.h": "09d4625007987f528ba11c466323e0a68cd780196fcee2b78e7e4addc2fd4c33",
     "fade.h": "f84c6ddfd782af5238166defe72d4efe13aba21be201976380308b1bb872af55",
-    "game.h": "819c9e2fe393cc4a7677eace403db6e5efa02f7789e9818a9a84950743b00658",
+    "game.h": "91052a57ac2f12cd404e5780897fa04c1f02f4576da9efbd71696b85efcf8727",
     "gameport.h": "301321c18930ea54233e7f09cb35f84c5e467c6bd365a3d37dfb2d768c6cb133",
     "gfxerr.h": "94febf7ed1be5820ba0e0e89735a232af13ef5b62dc1749ded4e5b41ae138dfe",
     "graf.h": "9ad22bdfec1ce8d18a0f61a9a4b220000302c76326733940c6d9ce1fb6dc8344",
     "heap.h": "9327c8fff542adccc093f1ff4033abb046170a544a8629be6c2beab674445552",
-    "init.h": "494dc65cf6a459fdc706cb1423f2603c13523bdb5cf2cc37ea4b124968199db5",
-    "intrface.h": "e059a0eaefd5a4740935945703e0708b933a282f159309d211bfa3570862b095",
+    "init.h": "a5e2a6f32fef3a6ef790d861d43ed294196e3ed6ebc3712bd42dbe1ff3ecd2b4",
+    "intrface.h": "a4de0d238a262312f07d86671a8385954ca0a13102813b7920d654671e92b9ce",
     "level.h": "35d4755238b3dc3ea79b75221e22127b40323bc6af99e9ed8bad4dfe26062dd0",
     "load.h": "8a3a98b45fa9c7babe3d6ad26dbad7fca862dce3df9ff66b43a6aeb3a9c8d49c",
-    "misc.h": "89a57d8111821a21879d5013119a384ed0b8135f12ae8a0274edd80c9aa23e20",
-    "prince.h": "18d94aaa0a536996e94f56fed6236470115d4415941393c0f91dadc65274026e",
+    "misc.h": "1a89d7877eb8635a8c762c9aa0f83506eb70d4f51e893a411f839f7d7a192128",
+    "prince.h": "f3f2172c46e092620b76e11ca5b6cc99f95a92eac53a76e9f6c4f7538d6c8145",
     "resc.h": "b81de428c1b7f74aee726f976d651eb0b278b0395ee4931929da5db3ff2f7891",
     "shape.h": "6332e9721e97664bc508ce37aeada1d70d3f95357378024e101f98b7e8a11339",
-    "snd.h": "620d857e4dfabcc9b920903de0504b401957f7f7ae3ab2b3106497ef87f81b6e",
+    "snd.h": "1c2b846b3a0c377b4e0737ef62726ac74f23af32a12f8fe500b84aeada099eda",
     "sound.h": "d96b327ebd86426df216d0ae08ce7d75a83755a0d502f6660fe2ededbd8742e3",
-    "system.h": "72325308c84bbb800e61b363aed60272402d7e38da594cd4136a8dc109972333",
+    "system.h": "b46fc0ae5e41315351b95e0ea2ab9f686fb69f3db68bf68ad5bca33506ad25f9",
     "types.h": "529950ea85dfc01bf0a19510b352e10a8f0ab0e6df3580d52d68fe7e2205320d",
     "util.h": "017a3ba04ff32a44804af39236e5838ebb2ef29ae27d111515044e3092c47420",
     "window.h": "b5b3c9aca92adf784dbf30e356ec91264069008134a9dd762ecf79d4f5ae0c3b"
@@ -176,12 +194,12 @@
   "kind": "same_source_group",
   "language": "c",
   "name": "init/init",
-  "object_sha256": "5d2d3d16ec2d198dc7da684027afcd0857adce6bac96b1aa724e0ca2e9ca0d76",
+  "object_sha256": "015a6166956b404ca3d68bfcb0e8dd5f9df297533ad473a96845c841c0f2f015",
   "origin": 0,
   "profile": "msc600a_bound",
   "proof_scope": "Complete code of each claimed function at one shared placement from one compilation; same-object near calls inside the witnessed original CS window and external DGROUP offset16 equations proven; original file boundary, unclaimed drafts, data placement and natural link placement unproved",
   "schema": 1,
   "source": "src/init/init.c",
-  "source_sha256": "ce4601b139a6e2cd7e43a92586996b496ce6137c7afdc23db2af3cd5c4809b76",
+  "source_sha256": "295a04d7dec40d3a7030d096b981f8dbbc805848cf167c306a64a6e36c4e2a9a",
   "space": "overlay-2"
 }

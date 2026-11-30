@@ -35,7 +35,7 @@ static Carpet *carpet;                /* DS:2cdc */
 
 
 #define CARPET_SHAPE_ID 0x62d7
-int carpet_x = 0xb0, carpet_y = 0x55;
+static int carpet_x = 0xb0, carpet_y = 0x55;
 static struct {
     int images[10];
     sbyte scroll[10];

@@ -1,7 +1,5 @@
 /* ALTAR */
 
-extern byte flame_image_map[6];
-
 void AltarKidRisesFromDeath(void);
 void AltarShadowProg(void);
 void AltarWatchKid(void);

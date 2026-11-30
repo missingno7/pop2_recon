@@ -7,11 +7,15 @@
 #include "shape.h"
 #include "level.h"
 #include "heap.h"
+#include "auto.h"
 #include "fade.h"
 #include "anim.h"
 #include "hnewshpi.h"
+#include "system.h"
 #include "intrface.h"
+#include "nis.h"
 #include "xlatgraf.h"
+#include "recorder.h"
 #pragma pack(1)
 
 

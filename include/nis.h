@@ -1,4 +1,7 @@
 /* NIS */
+typedef struct {                        /* painted once with the next text */
+    int pending, shape, x, y;
+} DECORATION;
 
 extern char nis_file[];
 extern char transition_file[];
@@ -6,14 +9,6 @@ extern char caverns_file[];
 extern char ruins_file[];
 extern int nis_skip_requested;
 extern char *nis_data_files[6];
-extern Rect dialog_rect;
-extern Rect extended_dialog_rect;
-extern Rect nis_clip;
-extern Rect small_throne_bounds;
-extern POINT princess_shadow;
-extern Rect ending_fill_bounds;
-extern word alternate_dialog;
-extern word extended_dialog;
 extern Handle hTranSL;
 extern Handle hRuinsSL;
 extern Handle hTitleShp1;
@@ -37,10 +32,7 @@ extern int WhichTree;
 extern int NISButtonDown;
 extern Handle hTransPalP;
 extern Handle hTransPalS;
-extern int pending_decoration;
-extern int decoration_shape;
-extern int decoration_x;
-extern int decoration_y;
+extern DECORATION decoration;
 
 int AboardShip(void);
 void AddNIS(PORT *port, Handle shapes, int item, int x, int y, int mode);

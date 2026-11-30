@@ -48,7 +48,7 @@ channel_map DB 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
 ; Playback state shared by the three device routes.
 EVEN
 driver_status DB 0
-PUBLIC Midi, MIDI_CUE
+PUBLIC Midi
 Midi LABEL BYTE
 ACTIVE_SOUND_CHANNELS DB 0
 SOUND_VOLUME DB 0

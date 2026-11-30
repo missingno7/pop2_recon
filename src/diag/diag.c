@@ -16,8 +16,10 @@
 #include "ctrl.h"
 #include "diag.h"
 #include "fade.h"
+#include "anim.h"
 #include "init.h"
 #include "intrface.h"
+#include "nis.h"
 #include "prince.h"
 #include "tables.h"
 #include "util.h"
@@ -53,10 +55,7 @@ int debug_show_meters = 0;
 int show_ruler = 0;
 int pause_on_frame = 0;
 POINT DebugKid = { 63, 140 };
-int debug_position_1 = 20;
-int debug_position_2 = 79;
-int debug_position_3 = 34;
-int debug_position_4 = 109;
+Rect debug_rect = { 20, 79, 34, 109 };
 
 
 void limit_frame_rate(void)
@@ -83,7 +82,7 @@ void report_ticks(const char *label)
     char message[100];
 
     if (log_ticks) {
-        sprintf(message, "%s. Ticks = %ld", label, TimeVal);
+        sprintf(message, "%s. Ticks = %ld", label, Timer.TimeVal);
         dump_heap(0, message, 1);
     }
 }

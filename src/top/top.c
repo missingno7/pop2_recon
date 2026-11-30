@@ -1,46 +1,48 @@
 #include <string.h>
 #include <stdlib.h>
 #include "types.h"
+#include "system.h"
+#include "char.h"
+#include "graf.h"
+#include "shape.h"
 #include "level.h"
 #include "snd.h"
-#include "system.h"
-#include "shape.h"
-#include "util.h"
-#include "graf.h"
-#include "char.h"
-#include "movescyt.h"
-#include "draw.h"
 #include "game.h"
+#include "draw.h"
+#include "custom.h"
+#include "autoguar.h"
+#include "top.h"
+#include "add.h"
+#include "move.h"
+#include "bridge.h"
+#include "ctrl.h"
+#include "diag.h"
+#include "autoshad.h"
 #include "movecave.h"
 #include "act.h"
-#include "add.h"
-#include "auto.h"
-#include "autoguar.h"
-#include "autoshad.h"
-#include "checknis.h"
-#include "collide.h"
-#include "ctrl.h"
-#include "movetemp.h"
 #include "dlghelp.h"
+#include "collide.h"
 #include "dialog.h"
-#include "fade.h"
-#include "intrface.h"
-#include "custom.h"
-#include "diag.h"
-#include "lgraf.h"
-#include "movespik.h"
 #include "load.h"
+#include "fade.h"
 #include "anim.h"
+#include "drawruin.h"
 #include "final.h"
+#include "intrface.h"
+#include "lgraf.h"
+#include "movescyt.h"
+#include "init.h"
+#include "auto.h"
+#include "util.h"
+#include "movespik.h"
+#include "recorder.h"
+#include "nis.h"
 #include "misc.h"
 #include "prince.h"
 #include "sound.h"
-#include "move.h"
-#include "nis.h"
-#include "recorder.h"
-#include "drawruin.h"
 #include "tables.h"
-#include "top.h"
+#include "checknis.h"
+#include "movetemp.h"
 
 int Minutes;
 int RestartLevel;
@@ -74,28 +76,8 @@ sbyte OrigLifePts;
 typedef void (*frame_proc)(void);
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 static char level_option[] = "LEVEL";
 Rect GamePlayRect = { 0, 0, 192, 320 };
-
 
 
               /* far:0a5c:004e */
@@ -215,8 +197,6 @@ Rect GamePlayRect = { 0, 0, 192, 320 };
                  /* far:078a:2830 */
                /* far:078a:28c8 */
                /* far:078a:29a6 */
-
-
 
 
 int Start(sbyte requested)
@@ -407,8 +387,8 @@ int FirstFrame(sbyte requested)
         MsgTimer = MsgTimerStart = 0;
         DoCleanCut();
         DrawKidMeter(Kid.life_points, Kid.life_initial);
-        Timer[1] = 5;
-        while (Timer[1]) {
+        Timer.count[1] = 5;
+        while (Timer.count[1]) {
             ClearKeyboard();
         }
     }
@@ -472,7 +452,7 @@ int MainLoop(void)
             } else {
                 request = FrameAdv();
                 if (request == -2) {
-                    if (Timer[1]) {
+                    if (Timer.count[1]) {
                         if (GameState.fade_active)
                             --GameState.fade_active;
                         WaitTimerNoPoll(1);
@@ -761,7 +741,7 @@ void ResetFrameVars(void)
 {
     sbyte index, count;
 
-    Timer[1] = Kid.stance == 1 ? 6 : 5;
+    Timer.count[1] = Kid.stance == 1 ? 6 : 5;
     Kid.life_delta = 0;
     Kid.previous_bounds = Kid.bounds;
     if (Kid.sequence_group == 8 && (Kid.sequence_id != 52 || Kid.sequence_position))

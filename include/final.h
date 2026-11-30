@@ -1,5 +1,6 @@
 /* FINAL */
 
+extern int GlobalFleeOff;
 extern DRAWPROC DrawFinlFunc[];
 
 void AllOtherJaffarsShimmerAway(void);

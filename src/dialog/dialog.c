@@ -5,9 +5,8 @@
 #include <dos.h>
 #include <io.h>
 #include "types.h"
-#include "system.h"
 #include "resc.h"
-#include "throne.h"
+#include "system.h"
 #include "snd.h"
 #include "graf.h"
 #include "shape.h"
@@ -23,23 +22,28 @@
 #include "dissolve.h"
 #include "dlghelp.h"
 #include "dialog.h"
+#include "drawruin.h"
+#include "drawtemp.h"
 #include "english.h"
-#include "gfxerr.h"
 #include "fade.h"
+#include "tables.h"
 #include "anim.h"
+#include "gfxerr.h"
 #include "hnewshpi.h"
 #include "init.h"
 #include "intrface.h"
 #include "lgraf.h"
 #include "load.h"
 #include "move.h"
+#include "movescyt.h"
 #include "nis.h"
-#include "xlatgraf.h"
 #include "prince.h"
 #include "rooftops.h"
 #include "sound.h"
+#include "throne.h"
 #include "top.h"
 #include "util.h"
+#include "xlatgraf.h"
 
 
 static Rect save_heading = {14, 16, 37, 304};
@@ -212,7 +216,7 @@ void DialogResetToGamePlay(int restart_input)
     }
     RestoreGamePlayPalette();
     SetKidPalette(Level.environment_kind);
-    WaitFunc = Input;
+    WaitFunc.poll = Input;
 }
 
 int DialogWaitFunc(void)
@@ -265,7 +269,7 @@ void InitDialog(void)
 {
     ResetSnd(0);
     SaveGamePlayPalette();
-    WaitFunc = DialogWaitFunc;
+    WaitFunc.poll = DialogWaitFunc;
     Graf = &ScreenPort;
     ClrLifeBar();
     SetFont(11);
@@ -1459,9 +1463,9 @@ int DoCreditsDialog(void)
         if (!key) {
             if (!page && find_option(credits_blink_key)) {
                 SAVEDRECT *port;
-                Timer[0] = 480;
+                Timer.count[0] = 480;
                 port = SaveRect(&credits_blink_box);
-                while (!key && Timer[0]) {
+                while (!key && Timer.count[0]) {
                     RestoreRectKeep(port);
                     key = Wait(1, 15);
                     if (!key) {

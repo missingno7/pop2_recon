@@ -2,8 +2,9 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
-#include "gameport.h"
+#include "english.h"
 #include "types.h"
+#include "resc.h"
 #include "snd.h"
 #include "graf.h"
 #include "shape.h"
@@ -17,29 +18,29 @@
 #include "act.h"
 #include "add.h"
 #include "altar.h"
-#include "movespik.h"
-#include "custcvca.h"
+#include "auto.h"
 #include "autoguar.h"
 #include "autoshad.h"
 #include "bridge.h"
 #include "checknis.h"
 #include "ctrl.h"
+#include "custcvca.h"
 #include "desert.h"
 #include "diag.h"
+#include "dissolve.h"
+#include "system.h"
 #include "dlghelp.h"
 #include "dialog.h"
-#include "english.h"
 #include "fade.h"
-#include "system.h"
+#include "anim.h"
 #include "final.h"
-#include "auto.h"
+#include "gameport.h"
 #include "init.h"
 #include "intrface.h"
 #include "load.h"
 #include "misc.h"
 #include "move.h"
-#include "anim.h"
-#include "resc.h"
+#include "movespik.h"
 #include "nis.h"
 #include "prince.h"
 #include "recorder.h"
@@ -53,7 +54,6 @@ int DoBlackOut, BlackOut;
 PORT *main_port;
 int Pause;
 AmbientState ambient_state;
-int unused_state;                       /* never referenced */
 GAMESTATE GameState;
 LEVELREC Level;
 REBIRTHREC far *hRebirthSaved;
