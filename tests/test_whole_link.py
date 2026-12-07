@@ -52,10 +52,9 @@ class LinkPlanTests(unittest.TestCase):
         self.assertEqual(len(files), len(set(files)))
         self.assertTrue(all(f.replace("_", "").isalnum() and f == f.upper() and len(f) <= 8 for f in files))
 
-    def test_fills_name_linked_modules(self):
-        placed = set(self.placed())
-        for fill in self.plan["fills"]:
-            self.assertIn(fill.get("after") or fill["before"], placed)
+    def test_link_needs_no_forced_or_generated_symbols(self):
+        self.assertFalse({"force", "fills", "variables"} & set(self.plan))
+        self.assertFalse(hasattr(whole_link, "variables"))
 
     def test_rebuilt_modules_are_replaced_by_the_library_manager_not_spliced(self):
         import re
@@ -87,7 +86,6 @@ class LinkPlanTests(unittest.TestCase):
         self.assertTrue({"RTCOMMON"} <= changed <= rebuilt)
 
     def test_building_needs_no_original_executable(self):
-        self.assertNotIn("oracle", inspect.signature(whole_link.variables).parameters)
         self.assertNotIn("Oracle", inspect.getsource(whole_link.link))
         out = ROOT / "build/workers/tests/whole_link_build_only"
         shutil.rmtree(out, ignore_errors=True)

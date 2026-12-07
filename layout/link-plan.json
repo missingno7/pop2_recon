@@ -53,6 +53,9 @@
   "ANIMSACREDFLAME",
   "ISALTARSHADOWACTIVE"
  ],
+ "undefine": [
+  "ALERT_20"
+ ],
  "root": [
   "prince/prince",
   "add/add",
@@ -251,14 +254,25 @@
    ]
   },
   {
-   "name": "MLIBCR",
-   "path": "C:/tools/msc-6.00/LIB/mlibcr.lib",
-   "sha256": "03a85ba8ac1752b64c82eff829bd2de34f776630e1aa90874155b55f187d64f0"
-  },
-  {
-   "name": "LIBH",
-   "path": "C:/tools/msc-6.00/LIB/libh.lib",
-   "sha256": "a4492e8f63da409d949643fd448f29e65e2cc9a8f2deea977372177bbe0ad818"
+   "name": "MLIBCE",
+   "components": [
+    {
+     "path": "C:/tools/msc-6.00/LIB/mlibcr.lib",
+     "sha256": "03a85ba8ac1752b64c82eff829bd2de34f776630e1aa90874155b55f187d64f0"
+    },
+    {
+     "path": "C:/tools/msc-6.00/LIB/libh.lib",
+     "sha256": "a4492e8f63da409d949643fd448f29e65e2cc9a8f2deea977372177bbe0ad818"
+    },
+    {
+     "path": "C:/tools/msc-6.00/LIB/em.lib",
+     "sha256": "17ead93f491138793e6c410d24169ad2a72953f1940d17be26f7d676df5b75e0"
+    },
+    {
+     "path": "C:/tools/msc-6.00/LIB/mlibfp.lib",
+     "sha256": "8052895657d55c142d96662bc3e85cf026df4cbd17b658b6e352737ace6d2439"
+    }
+   ]
   },
   {
    "name": "GAMEB",
@@ -933,14 +947,6 @@
    "basename": "OFFSET"
   }
  },
- "variables": {
-  "library": [
-   "__nheap_desc",
-   "___argc",
-   "___argv",
-   "__psp"
-  ]
- },
  "rtlutils": [
   {
    "module": "rtlutils/rtcommon",
@@ -951,10 +957,5 @@
    "basename": "EXPAND"
   }
  ],
- "force": [
-  "ALERT_20",
-  "__aFahdiff"
- ],
- "fills": [],
- "unknown_prefix_names": 5
+ "unknown_prefix_names": 4
 }

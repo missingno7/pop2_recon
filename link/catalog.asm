@@ -12,19 +12,16 @@
 ; resident_handle_flags (its flags word and the segment of this catalog, defined in catalog_lookup.asm), and two zero words.
 ; The types are those of the Macintosh resource manager: sounds, dialogs, string lists, cursors, fonts and the
 ; control, window and menu definition procedures ('CDEF', 'WDEF', 'MDEF').
+;
+; The data in RESOURCE_DATA is addressed from its first label. The original MZ relocation table of overlay 17 keeps the
+; seven pointers with a displacement together as one group in descending order and the first apart: RTLink keys a
+; symbol with a displacement apart from the same symbol without one (probe: build/workers/w1_linkaids, h4/h5).
 
 DGROUP GROUP _DATA
 _DATA SEGMENT WORD PUBLIC 'DATA'
 EXTRN ALERT_20:BYTE, ALERT_30:BYTE, ALERT_40:BYTE, resident_handle_flags:WORD
 _DATA ENDS
 EXTRN RES_SND_1:BYTE
-EXTRN RES_SND_2:BYTE
-EXTRN RES_DLOG_100:BYTE
-EXTRN RES_STRL_100:BYTE
-EXTRN RES_DLOG_200:BYTE
-EXTRN RES_DLOG_201:BYTE
-EXTRN RES_DLOG_202:BYTE
-EXTRN RES_DLOG_203:BYTE
 EXTRN DEFAULT_CURSOR:BYTE
 EXTRN SYSTEM_FONT:BYTE
 EXTRN ITEM_PROC_0:BYTE
@@ -57,13 +54,13 @@ PUBLIC LEGACY_CATALOG
 LEGACY_CATALOG DW 0C005h, 0
     DW OFFSET DGROUP:resident_handle_flags, 0, 0
     RESOURCE 'S','ND',  -1,   RES_SND_1,     8,    IN_MEMORY
-    RESOURCE 'S','ND',  -2,   RES_SND_2,     14,   IN_MEMORY
-    RESOURCE 'DL','OG', -100, RES_DLOG_100,  80,   IN_MEMORY
-    RESOURCE 'ST','RL', -100, RES_STRL_100,  193,  IN_MEMORY
-    RESOURCE 'DL','OG', -200, RES_DLOG_200,  55,   IN_MEMORY
-    RESOURCE 'DL','OG', -201, RES_DLOG_201,  86,   IN_MEMORY
-    RESOURCE 'DL','OG', -202, RES_DLOG_202,  131,  IN_MEMORY
-    RESOURCE 'DL','OG', -203, RES_DLOG_203,  120,  IN_MEMORY
+    RESOURCE 'S','ND',  -2,   RES_SND_1+08h, 14,   IN_MEMORY
+    RESOURCE 'DL','OG', -100, RES_SND_1+016h,  80,   IN_MEMORY
+    RESOURCE 'ST','RL', -100, RES_SND_1+066h,  193,  IN_MEMORY
+    RESOURCE 'DL','OG', -200, RES_SND_1+0127h,  55,   IN_MEMORY
+    RESOURCE 'DL','OG', -201, RES_SND_1+015Eh,  86,   IN_MEMORY
+    RESOURCE 'DL','OG', -202, RES_SND_1+01B4h,  131,  IN_MEMORY
+    RESOURCE 'DL','OG', -203, RES_SND_1+0237h,  120,  IN_MEMORY
     RESOURCE 'DL','OG', -20,  DGROUP:ALERT_20, 57, <IN_MEMORY OR PURGEABLE>
     RESOURCE 'DL','OG', -30,  DGROUP:ALERT_30, 38, <IN_MEMORY OR PURGEABLE>
     RESOURCE 'DL','OG', -40,  DGROUP:ALERT_40, 54, <IN_MEMORY OR PURGEABLE>
