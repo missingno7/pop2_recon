@@ -1,6 +1,11 @@
 """The whole-link plan stays complete and consistent (the link itself is `python tools/whole_link.py --check`)."""
+import contextlib
+import inspect
+import io
+import shutil
 import sys
 import unittest
+from unittest import mock
 from collections import Counter
 from pathlib import Path
 
@@ -52,19 +57,54 @@ class LinkPlanTests(unittest.TestCase):
         for fill in self.plan["fills"]:
             self.assertIn(fill.get("after") or fill["before"], placed)
 
-    def test_rebuilt_modules_replace_whole_members_of_the_shipped_library(self):
-        out = ROOT / "build/workers/tests/whole_link"
-        shipped = Path(self.plan["tools"]["rtlutils"]["path"]).read_bytes()
-        library = whole_link.rtlutils(self.plan, out)
-        self.assertEqual(len(library), len(shipped))
-        changed = [i for i in range(len(shipped)) if shipped[i] != library[i]]
-        self.assertTrue(all(any(r["at"] <= i < r["at"] + r["length"] for r in self.plan["rtlutils"]) for i in changed))
-        for row in self.plan["rtlutils"]:
-            self.assertEqual({shipped[row["at"]], library[row["at"]]}, {0x80})            # a THEADR, before and after
-            self.assertIn(shipped[row["at"] + row["length"]], (0, 0x80))                  # padding or the next member
-        for change in ({"old_sha256": "0" * 64}, {"length": 16}):
-            with self.assertRaises(ValueError):
-                whole_link.rtlutils(dict(self.plan, rtlutils=[dict(self.plan["rtlutils"][0], **change)]), out)
+    def test_rebuilt_modules_are_replaced_by_the_library_manager_not_spliced(self):
+        import re
+        self.assertNotIn("bytearray", inspect.getsource(whole_link.rtlutils))
+        stage = ROOT / "build/workers/tests/whole_link_rtlutils"
+        shutil.rmtree(stage, ignore_errors=True)
+        stage.mkdir(parents=True)
+        whole_link.rtlutils(self.plan, ROOT / "build/workers/tests/whole_link", stage)
+        shipped = whole_link.pinned(self.plan["tools"]["rtlutils"])
+        library = (stage / "RTLUTILS.LIB").read_bytes()
+        self.assertNotEqual(library, shipped)
+        self.assertEqual(sorted(p.name for p in stage.iterdir()), ["LIB.EXE", "LIB.RSP", "RTLUTILS.LIB"])
+
+        def modules(data, name):
+            work = stage / name
+            work.mkdir()
+            (work / "LIB.EXE").write_bytes(whole_link.pinned(self.plan["tools"]["lib"]))
+            (work / "X.LIB").write_bytes(data)
+            whole_link.dos([str((work / "LIB.EXE").resolve()), "X,LISTING.TXT;"], work, 300)
+            text = (work / "LISTING.TXT").read_text(encoding="latin1")
+            return {m[0].upper(): int(m[2], 16) for m in re.findall(r"^(\S+)\s+Offset: ([0-9a-f]+)H\s+Code and data size: ([0-9a-f]+)H",
+                                                                   text, re.M | re.I)}, [m[0].upper() for m in re.findall(
+                r"^(\S+)\s+Offset: ([0-9a-f]+)H", text, re.M | re.I)]
+        old_sizes, old_order = modules(shipped, "old")
+        new_sizes, new_order = modules(library, "new")
+        self.assertEqual(new_order, old_order)                                    # the link takes members in library order
+        rebuilt = {row["basename"] for row in self.plan["rtlutils"]}
+        changed = {n for n in old_sizes if old_sizes[n] != new_sizes[n]}       # `expand` keeps its size (two immediates)
+        self.assertTrue({"RTCOMMON"} <= changed <= rebuilt)
+
+    def test_building_needs_no_original_executable(self):
+        self.assertNotIn("oracle", inspect.signature(whole_link.variables).parameters)
+        self.assertNotIn("Oracle", inspect.getsource(whole_link.link))
+        out = ROOT / "build/workers/tests/whole_link_build_only"
+        shutil.rmtree(out, ignore_errors=True)
+
+        def forbidden(*args, **kwargs):
+            raise AssertionError("the original executable was read")
+        with mock.patch.object(whole_link, "Oracle", mock.Mock(load=forbidden)), \
+                mock.patch("oracle.Oracle.load", forbidden), \
+                mock.patch.object(whole_link, "link", lambda target: (b"EXE", "MAP", 0)), \
+                mock.patch.object(sys, "argv", ["whole_link.py", "--build-only", "--output", str(out)]):
+            with contextlib.redirect_stdout(io.StringIO()):
+                whole_link.main()
+        self.assertEqual(((out / "POP.EXE").read_bytes(), (out / "POP.MAP").read_text()), (b"EXE", "MAP"))
+        for flag in ("--check", "--record"):
+            with mock.patch.object(sys, "argv", ["whole_link.py", "--build-only", flag]):
+                with self.assertRaises(ValueError):
+                    whole_link.main()
 
     def test_comparison_of_the_original_with_itself(self):
         from oracle import Oracle

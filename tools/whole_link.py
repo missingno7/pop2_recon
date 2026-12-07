@@ -3,8 +3,12 @@
 Every accepted component is compiled under its module basename, the modules of `link/` (data no component owns yet)
 are added, the game libraries are built from `layout/link-plan.json`, the Microsoft libraries are used unmodified, and
 the linker's output is loaded by the same oracle reader as the original. Nothing is patched: the run-time library is
-the shipped RTLUTILS.LIB 6.10 with the two accepted modules rebuilt for the original's older revision in their members' places
-(`rtlutils` in the plan), and the generated `VARIABLES` module, which gives the variables no accepted source defines yet their original addresses.
+the shipped RTLUTILS.LIB 6.10 in which the pinned Microsoft LIB replaces the two accepted modules rebuilt for the
+original's older revision (`rtlutils` in the plan). The small generated `VARIABLES` module only holds the variables
+that no accepted source defines and that an accepted binding places (none at present).
+
+Build and Verify are separate: `--build-only` compiles, assembles and links POP.EXE and POP.MAP without the original
+EXE (the oracle is not even loaded); the default and `--check` also compare the result with the original.
 
 The report grants no ownership. It says which bytes of a real link differ, so a wrong name, data order, alignment or
 missing definition shows up as a difference."""
@@ -95,7 +99,7 @@ def build(name, module, out):
     return data
 
 
-def variables(objects, oracle, plan):
+def variables(objects, plan):
     """MASM source that defines every variable no object defines, at its accepted address (plain labels: names inside
     another module's data). Communals are defined by their modules and placed by RTLink itself."""
     defined, used = {n.upper() for n in plan["variables"]["library"]}, set()
@@ -131,21 +135,41 @@ def make_library(stage, name, members):
         (stage / f"{m}.OBJ").unlink()           # only reachable through the library
 
 
-def rtlutils(plan, out):
-    """The shipped RTLUTILS.LIB with each accepted rebuilt module (`tools/manager_asm.py`) in its member's place."""
-    data = bytearray(pinned(plan["tools"]["rtlutils"]))
+def lib_run(stage, name, operations):
+    """One LIB run on `name`.LIB with the given operations, through an answer file (the command line is too short)."""
+    lines = [f"{name}.LIB"] + [f"{op} &" for op in operations[:-1]] + [operations[-1], "NUL", ";"]
+    (stage / "LIB.RSP").write_bytes(("\r\n".join(lines) + "\r\n").encode("ascii"))
+    log = dos([str((stage / "LIB.EXE").resolve()), "@LIB.RSP"], stage, 300)
+    (stage / f"{name}.BAK").unlink(missing_ok=True)
+    return log
+
+
+def rtlutils(plan, out, stage):
+    """RTLUTILS.LIB in `stage`: the shipped 6.10 library in which each accepted rebuilt module (`tools/manager_asm.py`)
+    replaces its member, built with the pinned Microsoft LIB. LIB appends a replaced module, and the linker takes library
+    members in library order, so the members from the first replaced one onward are taken out and put back in their
+    original order (`LIB RTLUTILS -+RTCOMMON -+EXPAND;` would move both behind everything else and change the link)."""
+    (stage / "LIB.EXE").write_bytes(pinned(plan["tools"]["lib"]))
+    (stage / "RTLUTILS.LIB").write_bytes(pinned(plan["tools"]["rtlutils"]))
+    dos([str((stage / "LIB.EXE").resolve()), "RTLUTILS,LISTING.TXT;"], stage, 300)
+    listing = (stage / "LISTING.TXT").read_text(encoding="latin1")
+    members = [m.group(1).upper() for m in re.finditer(r"^(\S+)\s+Offset: ([0-9a-f]+)H", listing, re.M | re.I)]
+    (stage / "LISTING.TXT").unlink()
+    replaced = {row["basename"].upper() for row in plan["rtlutils"]}
+    require(replaced <= set(members) and len(members) == len(set(members)), "RTLUTILS.LIB lacks a rebuilt module")
+    tail = members[min(members.index(n) for n in replaced):]
     for row in plan["rtlutils"]:
-        at, length = row["at"], row["length"]
-        new = build(row["module"], row["basename"], out)
-        require(sha(bytes(data[at:at + length])) == row["old_sha256"] and len(new) <= length, "RTLUTILS member does not fit")
-        data[at:at + length] = new.ljust(length, b"\0")
-    return bytes(data)
+        (stage / f"{row['basename']}.OBJ").write_bytes(build(row["module"], row["basename"], out))
+    lib_run(stage, "RTLUTILS", [f"-{'' if m in replaced else '*'}{m}" for m in tail])
+    log = lib_run(stage, "RTLUTILS", [f"+{m}.OBJ" for m in tail])
+    for m in tail:
+        (stage / f"{m}.OBJ").unlink()
+    require((stage / "RTLUTILS.LIB").is_file(), "LIB failed: " + log[-400:])
 
 
 def link(out):
     """Compile, build the libraries, link once; returns (EXE bytes, MAP text, number of generated variables)."""
     plan = read_json(PLAN)
-    oracle = Oracle.load()
     stage = out / "stage"
     if stage.exists():
         shutil.rmtree(stage)
@@ -161,7 +185,7 @@ def link(out):
     library_names = {n for lib in plan["libraries"] for n in lib.get("members", [])}
     plan["force"] += [f"LINK_FILL_{k}" for k, f in enumerate(plan["fills"])
                       if (f.get("after") or f["before"]) in library_names]
-    source, generated = variables(objects, oracle, plan)
+    source, generated = variables(objects, plan)
     (out / "VARIABLES.ASM").write_bytes(source)
     (stage / "VARS.OBJ").write_bytes(assemble(source, "VARS", out / "compile/variables"))
     for name, data in objects.items():
@@ -208,7 +232,7 @@ def link(out):
         else:
             (stage / f"{library['name']}.LIB").write_bytes(pinned(library))
     (stage / "LINK.ARF").write_bytes(("\r\n".join(lines) + "\r\n").encode("ascii"))
-    (stage / "RTLUTILS.LIB").write_bytes(rtlutils(plan, out))
+    rtlutils(plan, out, stage)
     pinned(plan["tools"]["rtlink"])
     log = dos([plan["tools"]["rtlink"]["path"], "@LINK.ARF"], stage, 900)
     (out / "link.log").write_text(log, encoding="latin1")
@@ -295,13 +319,20 @@ KEPT = ("bytes_total", "bytes_equal", "generated_variables", "mz_header_equal", 
         "file_bytes_different_outside_relocations", "relocation_tables_same_records")
 
 
-def relink(out, oracle):
-    """Link into `out` and compare; objects compiled earlier in `out` are reused when source, flags and name are equal."""
+def build_only(out):
+    """Compile and link into `out` without the original: POP.EXE and POP.MAP; returns the number of generated variables.
+    Objects compiled earlier in `out` are reused when source, flags and name are equal."""
     out.mkdir(parents=True, exist_ok=True)
     exe, text, generated = link(out)
     (out / "POP.EXE").write_bytes(exe)
     (out / "POP.MAP").write_text(text, encoding="latin1")
-    report = compare(exe, oracle)
+    return generated
+
+
+def relink(out, oracle):
+    """Link into `out` and compare with the oracle."""
+    generated = build_only(out)
+    report = compare((out / "POP.EXE").read_bytes(), oracle)
     report["generated_variables"] = generated
     (out / "report.json").write_text(json.dumps(report, indent=1) + "\n")
     return report
@@ -342,7 +373,13 @@ def main():
     parser.add_argument("--output", default="build/workers/whole_link", help="working directory (under build/workers/)")
     parser.add_argument("--check", action="store_true", help="fail if the result is worse than evidence/whole-link.json")
     parser.add_argument("--record", action="store_true", help="write evidence/whole-link.json (integrating writer)")
+    parser.add_argument("--build-only", action="store_true", help="compile and link only; the original EXE is not read")
     args = parser.parse_args()
+    if args.build_only:
+        require(not (args.check or args.record), "--build-only does not compare, so it cannot --check or --record")
+        generated = build_only(project_path(args.output))
+        print(f"built {args.output}/POP.EXE and POP.MAP ({generated} generated variables); not compared")
+        return
     report = relink(project_path(args.output), Oracle.load())
     for name, row in report["spaces"].items():
         print(f"{name:11} {row['size']:6} bytes, {row['different']:5} differ; relocations {row['relocations']:4}, "
