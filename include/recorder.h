@@ -21,13 +21,13 @@ typedef struct {                        /* Directions + 1, packed */
 #pragma pack()
 
 int CheckForEndOfRecording(void);
+void StartPlayingRecordedGame(void);
 void CheckRecordedDirForChar(void);
-void CheckRecordedGamePlayer(void);
 void ConvertDirToRecDir(PackedDirection far *direction);
 void ConvertRecDirToDir(PackedDirection far *direction);
 RecordedFrame far *IncRecordedGameToNextFrame(Recording far *recording);
 Handle LoadRecordedGameFromDisk(void);
-void StartPlayingRecordedGame(void);
 int ToggleRecorder(void);
 void TurnRecordedGamePlayerOff(void);
+void CheckRecordedGamePlayer(void);
 void TurnRecordedGamePlayerOn(void);

@@ -2,6 +2,14 @@
 
 extern DRAWPROC DrawCaveFunc[];
 
+void DrawCaveRevPlate(DRAWCELL *cell);
+void DrawCaveRubble(DRAWCELL *cell);
+void DrawCaveTopEdge(DRAWCELL *cell);
+void DrawCaveRubbleTorch(DRAWCELL *cell);
+void DrawCaveSpace(DRAWCELL *cell);
+void DrawCaveSpikes(DRAWCELL *cell);
+void DrawCaveRubblePieces(DRAWCELL *cell);
+void DrawCaveTorch(DRAWCELL *cell);
 void DrawCaveBlock(DRAWCELL *cell);
 void DrawCaveBotEdge(DRAWCELL *cell);
 void DrawCaveDart(DRAWCELL *cell);
@@ -21,13 +29,5 @@ void DrawCaveLoose(DRAWCELL *cell);
 void DrawCavePillarBot(DRAWCELL *cell);
 void DrawCavePillarTop(DRAWCELL *cell);
 void DrawCavePosts(DRAWCELL *cell);
-void DrawCaveRevPlate(DRAWCELL *cell);
-void DrawCaveRubble(DRAWCELL *cell);
-void DrawCaveRubblePieces(DRAWCELL *cell);
-void DrawCaveRubbleTorch(DRAWCELL *cell);
-void DrawCaveSpace(DRAWCELL *cell);
-void DrawCaveSpikes(DRAWCELL *cell);
-void DrawCaveTopEdge(DRAWCELL *cell);
-void DrawCaveTorch(DRAWCELL *cell);
 int _fastcall IsRoundCaveBlock(word modifier);
 void load_cave_drawing(void);

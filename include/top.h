@@ -32,6 +32,7 @@ extern int NeedShadow;
 extern sbyte LevelIdx;
 extern int unused_flag;
 
+void InitGuards(void);
 void CheckAlert(void);
 void CheckLevelFrameFunc(void);
 void CheckRebirthPts(void);
@@ -42,7 +43,6 @@ void Entrance(void);
 int FirstFrame(sbyte requested);
 void FirstGuard(void);
 int FrameAdv(void);
-void InitGuards(void);
 void InitLevelSpecific(void);
 int MainLoop(void);
 void MiscTimers(void);
