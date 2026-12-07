@@ -32,7 +32,7 @@ typedef struct {                        /* what a kind of room does when it is e
 extern CUSTOMROOM *CustomRoom;
 extern ROOMTEMPLATE CVCarpetPlate;
 extern ROOMTEMPLATE CVBridgePlate;
-int RestoreKeepCustomPeel(byte id);
+void DrawCustomRoomImgAtInfo(byte index, DRAWCELL *cell);
 extern ROOMTEMPLATE DSExitPlate;
 void GetCustomAboveAry(void);
 void far *GetCustomPieceShape(CUSTOMPIECE *piece);
@@ -40,7 +40,7 @@ SHAPEINFO *_fastcall GetCustomPieceShpInfo(int index, SHAPEINFO *info);
 SHAPESIZE far *GetCustomPieceSize(byte index, SHAPESIZE far *size);
 int IsCustomizedRoom(byte room);
 int NeedDrawRoomBelowCustom(void);
-void DrawCustomRoomImgAtInfo(byte index, DRAWCELL *cell);
+int RestoreKeepCustomPeel(byte id);
 void SaveCustomRoomPeels(void);
 extern ROOMTEMPLATE RNThronePlate;
 
