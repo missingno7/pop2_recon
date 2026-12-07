@@ -31,10 +31,10 @@ and `tools/metrics.py` at the date given.
 | 1 | Relocation order, headers | Opus (supervisor) | Finding: prototype order inside a header never changes code (all 64 files exact with the 21 solved orders applied); only the include position of the own header does. Residues re-measured. | Solve each own-header prototype order from the original tables, then include position where needed; gate + whole link; relocation records in place must rise. |
 | 2 | Link scaffolding | Opus | running (w1_linkaids) | Each aid removed or explained; whole link unchanged. |
 | 3 | `link/` data ownership | Sonnet | running (w1_dataown) | Owner module, type, language per contribution; typed source where strong. |
-| 4 | EmptyRect C-origin debt | Opus -> Fable | Opus blocked after about 110 compiles (MSC 5.10/6.00/6.00A, best 36/34 bytes): 3B compare form with dead CX/DX and `mov ax,1` before `les` never occur in accepted C (99 vs 4 census). Escalated to Fable (w2_emptyrect_fable). | Exact C, or independent evidence of DOS assembly origin, or documented limit. |
+| 4 | EmptyRect C-origin debt | Opus -> Fable | **Resolved: DOS assembly.** Fable found independent evidence (sibling idioms, census of 77,390 C instructions, 3,305 compiles); reclassified `dos_native_asm`. Earlier: Opus blocked after about 110 compiles (MSC 5.10/6.00/6.00A, best 36/34 bytes): 3B compare form with dead CX/DX and `mov ax,1` before `les` never occur in accepted C (99 vs 4 census). Escalated to Fable (w2_emptyrect_fable). | Exact C, or independent evidence of DOS assembly origin, or documented limit. |
 | 5 | `__NHEAP_DESC@20ec` | Opus | **Resolved**: the operand is an address. The pinned nheapchk, nmemmax and crt0 members carry DGROUP fixups to `__nheap_desc` at 0x20ec; nmalloc's own two equal fields give internal consensus; debt ledger emptied. | done |
 | 6 | Cross-platform names | Sonnet | running (w1_xplat) | Strong pairings renamed with tools/relocate.py. |
-| 7 | Natural source | Haiku inventory done; Sonnet next | inventory done | Per-construct plain-form trials gated by the strict compare. |
+| 7 | Natural source | Haiku inventory; Sonnet | FINAL's 2 `goto` removed (gate exact); 24 kept with reasons: GetFwdDist shared blocks, AnimNew error exit and mid-loop entries, xlatgraf exits (label ids) (build/workers/w2_goto) | Per-construct plain-form trials gated by the strict compare. |
 | 8 | Semantics | Sonnet | running (w1_semantic) | Field classification with uses; renames that do not change code. |
 | 9 | Build and proof audit | Opus | done (w1_audit), findings below | |
 
@@ -48,6 +48,11 @@ and `tools/metrics.py` at the date given.
 6. Per-component placement rules grant ownership while the whole link that places everything grants none. -> check claimed publics against POP.MAP addresses in validation.
 7. Stale: manifest `structural_link_status` UNRECOVERED, acceptance.md pre-1.0 numbers (DGROUP 30f3, runtime counts, overlay facts, "no hybrid executable", 12 C-origin owners), whole_link.py docstring, roadmap overlay-17 row.
 8. Whole-link equality proves addresses, not names (aliases): state the limit.
+
+## Open hypotheses
+
+- Move (root:1129:50c0, accepted C msc600 /Oes) may be hand-assembled too: it ends with a linker pad like the odd-length assembly routines, while the /Oe C modules beside it end in the compiler's own nop (w2_emptyrect_fable).
+- ASM origin re-review (w2_origin): 347 of 381 ASM owners have decisive markers; 23 (559 bytes) are hypotheses, several shaped like MSC output (pascal wrappers 1129:0316, 4c20, c0ce, 8cb0, b954, c124; frameless a51a, b9af, c14c; case conversion 1000:ac68, ad69). Pending integration with a two-direction origin check.
 
 ## Negative results
 

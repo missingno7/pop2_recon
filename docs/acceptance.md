@@ -388,11 +388,11 @@ them. It also lists the FM-confirmed genuine assembly. ASM owners without an FM 
 (DOS-only platform code) are under source-language review.
 
 Revision after the byte-level review (evidence/asm-origin-review.json). The DOS bytes are the
-stronger evidence about the DOS source: 11 routines paired with FM `.C` modules carry markers no
+stronger evidence about the DOS source: 12 routines paired with FM `.C` modules carry markers no
 accepted MSC 6.00 C component produces (odd entries, `add sp,-n`, `pop di; pop bp` without
 `mov sp,bp`, lodsw/stosw, plain near calls to register-ABI helpers). The DOS build hand-assembled
 them, while the later FM port has C versions. They are recorded as `dos_native_asm` with evidence.
-Only EmptyRect (4d6e) remains C-origin debt. An ASM claim is accepted only with an FM `.ASM` pair,
+EmptyRect was the last C-origin debt; a 2026-12-07 review found independent byte evidence (its idioms match the hand-assembled rectangle siblings, and no accepted C or MSC 5.10/6.00/6.00A compile shows them), so it is `dos_native_asm` too. An ASM claim is accepted only with an FM `.ASM` pair,
 a recorded `dos_native_asm` entry, or (for unpaired routines) a reviewed `asm` verdict.
 A LOC2 base field whose target is a DGROUP member segment (for example
 `mov ax, seg _DATA`), framed by group DGROUP, links to the DGROUP paragraph like

@@ -550,8 +550,10 @@ int JaffarGoToPos0(sbyte *stance)
         }
     } else if (Char.row == 2) {
         if (Char.frame == 15) {
-            if (Char.direction != 0) goto turn;
-            DoJumpUp();
+            if (Char.direction == 0)
+                DoJumpUp();
+            else
+                sequence = 5;
         } else if (Char.frame == 91)
             ClimbUp();
     } else if (Char.row == 1) {
@@ -559,13 +561,11 @@ int JaffarGoToPos0(sbyte *stance)
             if (Char.direction == 0) {
                 if (x < 17) DoStartRun();
                 else
-                    goto turn;
-            } else if (x >= 17)
-                DoJumpUp();
-            else {
-turn:
+                    sequence = 5;
+            } else if (x < 17)
                 sequence = 5;
-            }
+            else
+                DoJumpUp();
         } else if (Char.frame == 7 && x >= 17)
             sequence = 13;
         else if (Char.frame == 91) ClimbUp();
