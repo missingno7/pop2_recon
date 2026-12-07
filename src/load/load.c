@@ -11,6 +11,7 @@
 #include "resc.h"
 #include "heap.h"
 #include "window.h"
+#include "gfxerr.h"
 #include "draw.h"
 #include "game.h"
 #include "custom.h"
@@ -130,16 +131,16 @@ static const int kid_image_last[8] = { 32, 79, 111, 129, 144, 215, 220, 299 };
 static const char map_option[] = "GAMEPLAY\0%s%s";
 
 
-void LoadBGOverlays(void);
 void LoadKidSet(void);
-void LoadKidSetOverlays(void);
+void SetKidSwordKind(void);
 void LoadOppOverlays(sbyte kind);
 void LoadSet(int set, word id, word mapping, int modes, int prepare);
 Handle LoadSwordFrames(byte kind);
 int NeedKidSetOverlay(int index);
+void LoadKidSetOverlays(void);
 int NeedSwordOverlay(sbyte index);
+void LoadBGOverlays(void);
 void SetInitials(void);
-void SetKidSwordKind(void);
 void switch_background_overlay(byte current, byte previous);
 void UnloadOppOverlays(sbyte previous, sbyte current);
 
