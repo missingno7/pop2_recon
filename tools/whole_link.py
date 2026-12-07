@@ -314,11 +314,36 @@ def build_only(out):
     return generated
 
 
+def claims_at_map_addresses(text):
+    """Every accepted claim's public lies at its target address in the linker map (same space, same linear address):
+    the whole link places each claimed public where the component's acceptance put it. Returns the number checked."""
+    names = text[text.index("Publics by Name"):text.index("Publics by Value")]
+    placed = {}
+    for seg, off, kind, name, overlay in re.findall(
+            r"^ ([0-9A-F]{4}):([0-9A-F]{4})  (Res|Ovl)  (\S+)(?: \(([0-9A-F]+)H\))?", names, re.M):
+        space = "root" if kind == "Res" else f"overlay-{int(overlay, 16)}"
+        placed.setdefault(name.upper(), set()).add((space, int(seg, 16) * 16 + int(off, 16)))
+    checked, wrong = 0, []
+    for owner in read_json(ROOT / "layout/manifest.json")["owners"]:
+        for claim in read_json(project_path(owner["recipe"])).get("claims", []):
+            if claim["target_id"] != owner["target_id"]:
+                continue
+            space, seg, off = claim["target_id"].split(":")
+            public = claim["public"].upper()
+            at = set().union(*(placed.get(p, set()) for p in (public, "_" + public, "@" + public)))
+            checked += 1
+            if (space, int(seg, 16) * 16 + int(off, 16)) not in at:
+                wrong.append(f"{claim['public']} {claim['target_id']}")
+    require(not wrong, f"Claimed publics not at their accepted address in POP.MAP: {wrong[:10]}")
+    return checked
+
+
 def relink(out, oracle):
     """Link into `out` and compare with the oracle."""
     generated = build_only(out)
     report = compare((out / "POP.EXE").read_bytes(), oracle)
     report["generated_variables"] = generated
+    report["claims_at_map_address"] = claims_at_map_addresses((out / "POP.MAP").read_text(encoding="latin1"))
     (out / "report.json").write_text(json.dumps(report, indent=1) + "\n")
     return report
 

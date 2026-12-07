@@ -64,6 +64,21 @@ class LinkPlanTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "initializes code segments"):
             whole_link.no_link_code("link:t", data)
 
+    def test_claimed_publics_must_sit_at_their_map_address(self):
+        rows = []
+        for owner in read_json(ROOT / "layout/manifest.json")["owners"]:
+            for claim in read_json(ROOT / owner["recipe"]).get("claims", []):
+                if claim["target_id"] == owner["target_id"]:
+                    space, seg, off = claim["target_id"].split(":")
+                    kind = "Res" if space == "root" else "Ovl"
+                    suffix = "" if space == "root" else f" ({int(space.split('-')[1]):X}H)"
+                    rows.append(f" {seg.upper()}:{off.upper()}  {kind}  {claim['public']}{suffix}")
+        text = "  Address         Publics by Name\n\n" + "\n".join(rows) + "\n\n  Address         Publics by Value\n"
+        self.assertEqual(whole_link.claims_at_map_addresses(text), len(rows))
+        moved = rows[0][:6] + f"{(int(rows[0][6:10], 16) + 2) & 0xFFFF:04X}" + rows[0][10:]
+        with self.assertRaisesRegex(ValueError, "not at their accepted address"):
+            whole_link.claims_at_map_addresses(text.replace(rows[0], moved))
+
     def test_link_needs_no_forced_or_generated_symbols(self):
         self.assertFalse({"force", "fills", "variables"} & set(self.plan))
         self.assertFalse(hasattr(whole_link, "variables"))
