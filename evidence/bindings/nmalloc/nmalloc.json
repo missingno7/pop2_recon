@@ -57,8 +57,8 @@
     "externals": [
       "__NHEAP_DESC",
       "__GROWSEG",
-      "__SEARCHSEG",
-      "ALLOCATION_HANDLER"
+      "HEAP_STATE",
+      "__SEARCHSEG"
     ]
   },
   "fixups": [
@@ -121,7 +121,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 3,
+        "index": 4,
         "name": "__SEARCHSEG",
         "method": 6,
         "zero_displacement": true
@@ -165,7 +165,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 3,
+        "index": 4,
         "name": "__SEARCHSEG",
         "method": 6,
         "zero_displacement": true
@@ -187,12 +187,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 4,
-        "name": "ALLOCATION_HANDLER",
-        "method": 6,
-        "zero_displacement": true
+        "index": 3,
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": null
+      "displacement": 18
     },
     {
       "kind": "fixup",
@@ -209,11 +208,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 4,
-        "name": "ALLOCATION_HANDLER",
+        "index": 3,
+        "name": "HEAP_STATE",
         "method": 2
       },
-      "displacement": 2
+      "displacement": 20
     },
     {
       "kind": "fixup",
@@ -230,12 +229,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 4,
-        "name": "ALLOCATION_HANDLER",
-        "method": 6,
-        "zero_displacement": true
+        "index": 3,
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": null
+      "displacement": 18
     }
   ],
   "frame": {
@@ -254,34 +252,6 @@
   "mode": "external-dgroup-offset16-v4",
   "schema": 1,
   "symbols": {
-    "ALLOCATION_HANDLER": {
-      "group": "DGROUP",
-      "kind": "dgroup-offset",
-      "offset": 8046,
-      "witnesses": [
-        {
-          "operand_offset": 2,
-          "space": "root",
-          "image_offset": 119399,
-          "bytes_hex": "87066e1f",
-          "entry": "root:1129:8d32"
-        }
-      ],
-      "members": [
-        {
-          "offset": 2,
-          "witnesses": [
-            {
-              "bytes_hex": "8716701f",
-              "entry": "root:1129:bfcb",
-              "image_offset": 119403,
-              "operand_offset": 2,
-              "space": "root"
-            }
-          ]
-        }
-      ]
-    },
     "__GROWSEG": {
       "entry_sha256": "5c789f7625fc2e017dd158a02bce73cb3576d4b4ca055c17ea15b1047a6081c8",
       "entry_target_id": "root:1fef:14c8",
@@ -305,6 +275,46 @@
       "segment": 8175,
       "space": "root",
       "witnesses": []
+    },
+    "HEAP_STATE": {
+      "group": "DGROUP",
+      "kind": "dgroup-offset",
+      "offset": 8028,
+      "witnesses": [
+        {
+          "operand_offset": 2,
+          "space": "root",
+          "image_offset": 69272,
+          "bytes_hex": "c41e5c1f",
+          "entry": "root:10a5:033c"
+        }
+      ],
+      "members": [
+        {
+          "offset": 18,
+          "witnesses": [
+            {
+              "operand_offset": 2,
+              "space": "root",
+              "image_offset": 119399,
+              "bytes_hex": "87066e1f",
+              "entry": "root:1129:8d32"
+            }
+          ]
+        },
+        {
+          "offset": 20,
+          "witnesses": [
+            {
+              "operand_offset": 2,
+              "space": "root",
+              "image_offset": 119403,
+              "bytes_hex": "8716701f",
+              "entry": "root:1129:8d32"
+            }
+          ]
+        }
+      ]
     }
   },
   "target_id": "group:nmalloc/nmalloc",

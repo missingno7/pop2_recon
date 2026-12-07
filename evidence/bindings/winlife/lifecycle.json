@@ -344,8 +344,7 @@
       "HFREE",
       "CLIPRESTORE",
       "RESTORERECT",
-      "READ_QUEUED_EVENT",
-      "ALLOCATION_HANDLER"
+      "READ_QUEUED_EVENT"
     ]
   },
   "dgroup_segment": {
@@ -3468,12 +3467,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 39,
-        "name": "ALLOCATION_HANDLER",
-        "method": 6,
-        "zero_displacement": true
+        "index": 31,
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": null
+      "displacement": 18
     },
     {
       "kind": "fixup",
@@ -3490,11 +3488,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 39,
-        "name": "ALLOCATION_HANDLER",
+        "index": 31,
+        "name": "HEAP_STATE",
         "method": 2
       },
-      "displacement": 2
+      "displacement": 20
     },
     {
       "kind": "fixup",
@@ -3577,12 +3575,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 39,
-        "name": "ALLOCATION_HANDLER",
-        "method": 6,
-        "zero_displacement": true
+        "index": 31,
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": null
+      "displacement": 18
     },
     {
       "kind": "fixup",
@@ -3599,11 +3596,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 39,
-        "name": "ALLOCATION_HANDLER",
+        "index": 31,
+        "name": "HEAP_STATE",
         "method": 2
       },
-      "displacement": 2
+      "displacement": 20
     },
     {
       "kind": "fixup",
@@ -4157,34 +4154,6 @@
       "provider": "group:graf/graphics_mode",
       "offset": 9342
     },
-    "ALLOCATION_HANDLER": {
-      "kind": "dgroup-offset",
-      "group": "DGROUP",
-      "offset": 8046,
-      "witnesses": [
-        {
-          "bytes_hex": "a16e1f",
-          "entry": "root:1fef:003b",
-          "image_offset": 130890,
-          "operand_offset": 1,
-          "space": "root"
-        }
-      ],
-      "members": [
-        {
-          "offset": 2,
-          "witnesses": [
-            {
-              "bytes_hex": "0b06701f",
-              "entry": "root:1fef:003b",
-              "image_offset": 130893,
-              "operand_offset": 2,
-              "space": "root"
-            }
-          ]
-        }
-      ]
-    },
     "HEAP_STATE": {
       "kind": "dgroup-offset",
       "group": "DGROUP",
@@ -4196,6 +4165,32 @@
           "image_offset": 76340,
           "operand_offset": 3,
           "space": "root"
+        }
+      ],
+      "members": [
+        {
+          "offset": 18,
+          "witnesses": [
+            {
+              "bytes_hex": "a16e1f",
+              "entry": "root:1fef:003b",
+              "image_offset": 130890,
+              "operand_offset": 1,
+              "space": "root"
+            }
+          ]
+        },
+        {
+          "offset": 20,
+          "witnesses": [
+            {
+              "bytes_hex": "0b06701f",
+              "entry": "root:1fef:003b",
+              "image_offset": 130893,
+              "operand_offset": 2,
+              "space": "root"
+            }
+          ]
         }
       ]
     }

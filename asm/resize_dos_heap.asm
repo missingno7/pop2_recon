@@ -1,7 +1,13 @@
 .MODEL MEDIUM
 .DATA
+; The heap's variables, HEAPVARS heap_state in heap.h.
 PUBLIC HEAP_STATE
-HEAP_STATE DD 0
+HEAP_STATE DD 0                 ; the HEAPSTATE pointer
+           DD 0                 ; backing driver (XMS or EMS), or none
+           DD 0                 ; backing position
+           DD 0                 ; backing bytes free
+           DW 0                 ; backing full flag
+           DD 0                 ; allocation handler: called when memory runs out
 .CODE
 PUBLIC RESIZE_DOS_HEAP, HEAPINIT
 EXTRN ROUND_BYTES_TO_PARAGRAPHS:NEAR

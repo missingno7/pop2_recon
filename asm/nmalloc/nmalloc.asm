@@ -7,8 +7,9 @@ MAX_REQUEST     EQU 0FFE8h
 
 _DATA SEGMENT WORD PUBLIC 'DATA'
 EXTRN __nheap_desc:BYTE
-; Two separately bound words of the same far callback slot.
-EXTRN allocation_handler:DWORD
+; The far callback called when the near heap is exhausted: a field of HEAP_STATE.
+EXTRN HEAP_STATE:DWORD
+allocation_handler EQU HEAP_STATE+12h  ; HEAPVARS heap_state (heap.h)
 _DATA ENDS
 DGROUP GROUP _DATA
 

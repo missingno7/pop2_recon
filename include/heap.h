@@ -11,10 +11,18 @@ typedef struct {
     int (*release_discardable)(void);   /* when memory is short */
 } HEAPSTATE;
 
-extern HEAPSTATE far *heap_state;
-extern int (*allocation_handler)(void); /* when there is not enough memory */
+typedef struct {                        /* the heap's variables in DGROUP */
+    HEAPSTATE far *state;
+    unsigned long (*backing_driver)(void);  /* XMS or EMS backing store, or none */
+    unsigned long backing_position;
+    unsigned long backing_free;
+    int backing_full;
+    int (*allocation_handler)(void);    /* when there is not enough memory */
+} HEAPVARS;
 
-void far *allocate_pinned_payload(long bytes);
+extern HEAPVARS heap_state;
+
+void far *allocate_pinned_payload(long);
 int attach_handle_payload(Handle handle, void far *payload);
 word banked_pointer_capacity(const HEAPBLOCK far *block);
 int check_heap_chain(void);

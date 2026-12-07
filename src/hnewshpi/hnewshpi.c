@@ -15,9 +15,9 @@ Handle hNewShpItem(Handle list, int item)
     Handle result = 0, shape;
     int list_flags, shape_flags;
     SHAPELISTRSRC far *resource;
-    int (*release_discardable)(void) = heap_state->release_discardable;
+    int (*release_discardable)(void) = heap_state.state->release_discardable;
 
-    heap_state->release_discardable = 0;
+    heap_state.state->release_discardable = 0;
     for (;;) {
         list_flags = hGetState(list);
         resource = hLock(list);
@@ -36,10 +36,10 @@ Handle hNewShpItem(Handle list, int item)
         hSetState(shape, shape_flags);
         relocate_handle_payload(list);
         relocate_handle_payload(shape);
-        heap_state->release_discardable = release_discardable;
+        heap_state.state->release_discardable = release_discardable;
     }
     hSetState(list, list_flags);
-    heap_state->release_discardable = release_discardable;
+    heap_state.state->release_discardable = release_discardable;
     return result;
 }
 
@@ -48,9 +48,9 @@ Handle hNewShpItem1(Handle list, int item, int mode)
     Handle result = 0, shape;
     int list_flags, shape_flags;
     SHAPELISTRSRC far *resource;
-    int (*release_discardable)(void) = heap_state->release_discardable;
+    int (*release_discardable)(void) = heap_state.state->release_discardable;
 
-    heap_state->release_discardable = 0;
+    heap_state.state->release_discardable = 0;
     for (;;) {
         list_flags = hGetState(list);
         resource = hLock(list);
@@ -69,9 +69,9 @@ Handle hNewShpItem1(Handle list, int item, int mode)
         hSetState(shape, shape_flags);
         relocate_handle_payload(list);
         relocate_handle_payload(shape);
-        heap_state->release_discardable = release_discardable;
+        heap_state.state->release_discardable = release_discardable;
     }
     hSetState(list, list_flags);
-    heap_state->release_discardable = release_discardable;
+    heap_state.state->release_discardable = release_discardable;
     return result;
 }

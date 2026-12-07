@@ -127,9 +127,9 @@ void InitSystem(void)
         choose_memory_pool(&memory_class);
 
     catalog_callback = load_resource_error;
-    allocation_handler = report_fatal_memory;
+    heap_state.allocation_handler = report_fatal_memory;
     interface_buffer = _nmalloc(500);
-    heap_state->release_discardable = release_discardable_images;
+    heap_state.state->release_discardable = release_discardable_images;
     WaitFunc.resource_error = report_resource_path;
     WaitFunc.poll = Input;
     BPort = 0;

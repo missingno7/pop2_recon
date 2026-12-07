@@ -273,7 +273,8 @@ def _validate(run_tests=True):
     # segments must be pairwise disjoint. Overlaps accepted before 2026-11-22 are recorded in
     # evidence/placement-overlap-debt.json; that list may only shrink.
     placed = sorted((p["placement"], p["placement"] + p["length"], f"{path}:{seg}")
-                    for path, g in groups.items() for seg, p in (g.get("placements") or {}).items())
+                    for path, g in groups.items() for seg, p in (g.get("placements") or {}).items()
+                    if p["length"])  # an empty segment (EXTRNs only) defines no bytes
     by_recipe = {owner.get("recipe"): r for owner, r in recipes}
 
     def common(key):

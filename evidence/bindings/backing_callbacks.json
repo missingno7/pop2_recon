@@ -17,7 +17,7 @@
         "name": "_DATA",
         "class": "DATA",
         "overlay": "",
-        "length": 4,
+        "length": 0,
         "alignment": 2,
         "combine": 2,
         "big": false,
@@ -79,22 +79,10 @@
         "group_index": 0,
         "frame": null,
         "type_index": 0
-      },
-      {
-        "name": "ALLOCATION_HANDLER",
-        "segment": "_DATA",
-        "segment_index": 2,
-        "offset": 0,
-        "group_index": 1,
-        "frame": null,
-        "type_index": 0
       }
     ],
     "externals": [
-      "BACKING_DRIVER",
-      "BACKING_POSITION",
-      "BACKING_FREE",
-      "BACKING_FULL"
+      "HEAP_STATE"
     ]
   },
   "fixups": [
@@ -114,11 +102,10 @@
       "target": {
         "kind": "external",
         "index": 1,
-        "name": "BACKING_DRIVER",
-        "method": 6,
-        "zero_displacement": true
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": null
+      "displacement": 4
     },
     {
       "kind": "fixup",
@@ -136,10 +123,10 @@
       "target": {
         "kind": "external",
         "index": 1,
-        "name": "BACKING_DRIVER",
+        "name": "HEAP_STATE",
         "method": 2
       },
-      "displacement": 2
+      "displacement": 6
     },
     {
       "kind": "fixup",
@@ -156,12 +143,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 2,
-        "name": "BACKING_POSITION",
-        "method": 6,
-        "zero_displacement": true
+        "index": 1,
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": null
+      "displacement": 8
     },
     {
       "kind": "fixup",
@@ -179,11 +165,10 @@
       "target": {
         "kind": "external",
         "index": 1,
-        "name": "BACKING_DRIVER",
-        "method": 6,
-        "zero_displacement": true
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": null
+      "displacement": 4
     },
     {
       "kind": "fixup",
@@ -452,12 +437,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 2,
-        "name": "BACKING_POSITION",
-        "method": 6,
-        "zero_displacement": true
+        "index": 1,
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": null
+      "displacement": 8
     },
     {
       "kind": "fixup",
@@ -474,11 +458,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 2,
-        "name": "BACKING_POSITION",
+        "index": 1,
+        "name": "HEAP_STATE",
         "method": 2
       },
-      "displacement": 2
+      "displacement": 10
     },
     {
       "kind": "fixup",
@@ -516,12 +500,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 3,
-        "name": "BACKING_FREE",
-        "method": 6,
-        "zero_displacement": true
+        "index": 1,
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": null
+      "displacement": 12
     },
     {
       "kind": "fixup",
@@ -538,11 +521,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 3,
-        "name": "BACKING_FREE",
+        "index": 1,
+        "name": "HEAP_STATE",
         "method": 2
       },
-      "displacement": 2
+      "displacement": 14
     },
     {
       "kind": "fixup",
@@ -559,12 +542,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 2,
-        "name": "BACKING_POSITION",
-        "method": 6,
-        "zero_displacement": true
+        "index": 1,
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": null
+      "displacement": 8
     },
     {
       "kind": "fixup",
@@ -581,12 +563,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 4,
-        "name": "BACKING_FULL",
-        "method": 6,
-        "zero_displacement": true
+        "index": 1,
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": null
+      "displacement": 16
     },
     {
       "kind": "fixup",
@@ -687,12 +668,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 2,
-        "name": "BACKING_POSITION",
-        "method": 6,
-        "zero_displacement": true
+        "index": 1,
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": null
+      "displacement": 8
     },
     {
       "kind": "fixup",
@@ -709,11 +689,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 2,
-        "name": "BACKING_POSITION",
+        "index": 1,
+        "name": "HEAP_STATE",
         "method": 2
       },
-      "displacement": 2
+      "displacement": 10
     },
     {
       "kind": "fixup",
@@ -751,12 +731,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 3,
-        "name": "BACKING_FREE",
-        "method": 6,
-        "zero_displacement": true
+        "index": 1,
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": null
+      "displacement": 12
     },
     {
       "kind": "fixup",
@@ -773,11 +752,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 3,
-        "name": "BACKING_FREE",
+        "index": 1,
+        "name": "HEAP_STATE",
         "method": 2
       },
-      "displacement": 2
+      "displacement": 14
     },
     {
       "kind": "fixup",
@@ -836,12 +815,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 4,
-        "name": "BACKING_FULL",
-        "method": 6,
-        "zero_displacement": true
+        "index": 1,
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": null
+      "displacement": 16
     },
     {
       "kind": "fixup",
@@ -858,11 +836,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 3,
-        "name": "BACKING_FREE",
+        "index": 1,
+        "name": "HEAP_STATE",
         "method": 2
       },
-      "displacement": 2
+      "displacement": 14
     },
     {
       "kind": "fixup",
@@ -879,12 +857,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 3,
-        "name": "BACKING_FREE",
-        "method": 6,
-        "zero_displacement": true
+        "index": 1,
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": null
+      "displacement": 12
     },
     {
       "kind": "fixup",
@@ -901,12 +878,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 2,
-        "name": "BACKING_POSITION",
-        "method": 6,
-        "zero_displacement": true
+        "index": 1,
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": null
+      "displacement": 8
     },
     {
       "kind": "fixup",
@@ -923,11 +899,11 @@
       },
       "target": {
         "kind": "external",
-        "index": 2,
-        "name": "BACKING_POSITION",
+        "index": 1,
+        "name": "HEAP_STATE",
         "method": 2
       },
-      "displacement": 2
+      "displacement": 10
     },
     {
       "kind": "fixup",
@@ -966,11 +942,10 @@
       "target": {
         "kind": "external",
         "index": 1,
-        "name": "BACKING_DRIVER",
-        "method": 6,
-        "zero_displacement": true
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": null
+      "displacement": 4
     },
     {
       "kind": "fixup",
@@ -988,11 +963,10 @@
       "target": {
         "kind": "external",
         "index": 1,
-        "name": "BACKING_DRIVER",
-        "method": 6,
-        "zero_displacement": true
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": null
+      "displacement": 4
     },
     {
       "kind": "fixup",
@@ -1010,11 +984,10 @@
       "target": {
         "kind": "external",
         "index": 1,
-        "name": "BACKING_DRIVER",
-        "method": 6,
-        "zero_displacement": true
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": null
+      "displacement": 4
     },
     {
       "kind": "fixup",
@@ -1032,11 +1005,10 @@
       "target": {
         "kind": "external",
         "index": 1,
-        "name": "BACKING_DRIVER",
-        "method": 6,
-        "zero_displacement": true
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": null
+      "displacement": 4
     }
   ],
   "frame": {
@@ -1055,22 +1027,34 @@
   "mode": "external-dgroup-offset16-v4",
   "schema": 1,
   "symbols": {
-    "BACKING_DRIVER": {
+    "HEAP_STATE": {
       "group": "DGROUP",
       "kind": "dgroup-offset",
-      "offset": 8032,
+      "offset": 8028,
       "witnesses": [
         {
-          "operand_offset": 1,
+          "operand_offset": 2,
           "space": "root",
-          "image_offset": 80360,
-          "bytes_hex": "a1601f",
-          "entry": "root:1129:2758"
+          "image_offset": 69272,
+          "bytes_hex": "c41e5c1f",
+          "entry": "root:10a5:033c"
         }
       ],
       "members": [
         {
-          "offset": 2,
+          "offset": 4,
+          "witnesses": [
+            {
+              "operand_offset": 1,
+              "space": "root",
+              "image_offset": 80360,
+              "bytes_hex": "a1601f",
+              "entry": "root:1129:2758"
+            }
+          ]
+        },
+        {
+          "offset": 6,
           "witnesses": [
             {
               "bytes_hex": "0b06621f",
@@ -1080,53 +1064,39 @@
               "space": "root"
             }
           ]
-        }
-      ]
-    },
-    "BACKING_FULL": {
-      "group": "DGROUP",
-      "kind": "dgroup-offset",
-      "offset": 8044,
-      "witnesses": []
-    },
-    "BACKING_POSITION": {
-      "group": "DGROUP",
-      "kind": "dgroup-offset",
-      "offset": 8036,
-      "witnesses": [],
-      "members": [
+        },
         {
-          "offset": 2,
+          "offset": 8,
+          "witnesses": [],
+          "extent": {
+            "kind": "pointer",
+            "length": 4,
+            "witness": {
+              "space": "root",
+              "image_offset": 80489,
+              "bytes_hex": "c416641f",
+              "entry": "root:1129:27af"
+            }
+          }
+        },
+        {
+          "offset": 10,
           "witnesses": []
-        }
-      ],
-      "extent": {
-        "kind": "pointer",
-        "length": 4,
-        "witness": {
-          "space": "root",
-          "image_offset": 80489,
-          "bytes_hex": "c416641f",
-          "entry": "root:1129:27af"
-        }
-      }
-    },
-    "BACKING_FREE": {
-      "kind": "dgroup-offset",
-      "group": "DGROUP",
-      "offset": 8040,
-      "witnesses": [
+        },
         {
-          "bytes_hex": "0116681f",
-          "entry": "root:1129:6f4c",
-          "image_offset": 80143,
-          "operand_offset": 2,
-          "space": "root"
-        }
-      ],
-      "members": [
+          "offset": 12,
+          "witnesses": [
+            {
+              "bytes_hex": "0116681f",
+              "entry": "root:1129:6f4c",
+              "image_offset": 80143,
+              "operand_offset": 2,
+              "space": "root"
+            }
+          ]
+        },
         {
-          "offset": 2,
+          "offset": 14,
           "witnesses": [
             {
               "bytes_hex": "11066a1f",
@@ -1136,6 +1106,10 @@
               "space": "root"
             }
           ]
+        },
+        {
+          "offset": 16,
+          "witnesses": []
         }
       ]
     }

@@ -223,7 +223,7 @@ void dump_heap(const char *name, const char far *heading, int summary_only)
         if (!summary_only)
             fprintf(out, "BTYPE\tBYTES\tLOCK\tPURGE\tRSRC?\tRTYPE\tID\n");
 
-        block = heap_state->first;
+        block = heap_state.state->first;
         type.end = '\0';
         while ((block->size & 0xc000) != 0x4000) {
             size = banked_pointer_capacity(block);

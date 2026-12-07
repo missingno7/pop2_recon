@@ -17,7 +17,7 @@
         "name": "_DATA",
         "class": "DATA",
         "overlay": "",
-        "length": 14,
+        "length": 0,
         "alignment": 2,
         "combine": 2,
         "big": false,
@@ -45,38 +45,11 @@
         "type_index": 0
       },
       {
-        "name": "BACKING_DRIVER",
-        "segment": "_DATA",
-        "segment_index": 2,
-        "offset": 0,
-        "group_index": 1,
-        "frame": null,
-        "type_index": 0
-      },
-      {
         "name": "RELEASE_BACKING_RECORD",
         "segment": "UNIT_TEXT",
         "segment_index": 1,
         "offset": 0,
         "group_index": 0,
-        "frame": null,
-        "type_index": 0
-      },
-      {
-        "name": "BACKING_POSITION",
-        "segment": "_DATA",
-        "segment_index": 2,
-        "offset": 4,
-        "group_index": 1,
-        "frame": null,
-        "type_index": 0
-      },
-      {
-        "name": "BACKING_FREE",
-        "segment": "_DATA",
-        "segment_index": 2,
-        "offset": 8,
-        "group_index": 1,
         "frame": null,
         "type_index": 0
       },
@@ -88,20 +61,12 @@
         "group_index": 0,
         "frame": null,
         "type_index": 0
-      },
-      {
-        "name": "BACKING_FULL",
-        "segment": "_DATA",
-        "segment_index": 2,
-        "offset": 12,
-        "group_index": 1,
-        "frame": null,
-        "type_index": 0
       }
     ],
     "externals": [
       "READ_BACKING_HEADER",
       "WRITE_BACKING_HEADER",
+      "HEAP_STATE",
       "SELECT_BACKING_EXTENDED",
       "SELECT_BACKING_POSITION"
     ]
@@ -121,13 +86,12 @@
         "name": "DGROUP"
       },
       "target": {
-        "kind": "segment",
-        "index": 2,
-        "name": "_DATA",
-        "method": 4,
-        "zero_displacement": true
+        "kind": "external",
+        "index": 3,
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": null
+      "displacement": 4
     },
     {
       "kind": "fixup",
@@ -143,12 +107,12 @@
         "name": "DGROUP"
       },
       "target": {
-        "kind": "segment",
-        "index": 2,
-        "name": "_DATA",
-        "method": 0
+        "kind": "external",
+        "index": 3,
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": 2
+      "displacement": 6
     },
     {
       "kind": "fixup",
@@ -165,7 +129,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 4,
+        "index": 5,
         "name": "SELECT_BACKING_POSITION",
         "method": 6,
         "zero_displacement": true
@@ -209,7 +173,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 3,
+        "index": 4,
         "name": "SELECT_BACKING_EXTENDED",
         "method": 6,
         "zero_displacement": true
@@ -252,12 +216,12 @@
         "name": "DGROUP"
       },
       "target": {
-        "kind": "segment",
-        "index": 2,
-        "name": "_DATA",
-        "method": 0
+        "kind": "external",
+        "index": 3,
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": 8
+      "displacement": 12
     },
     {
       "kind": "fixup",
@@ -273,12 +237,12 @@
         "name": "DGROUP"
       },
       "target": {
-        "kind": "segment",
-        "index": 2,
-        "name": "_DATA",
-        "method": 0
+        "kind": "external",
+        "index": 3,
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": 10
+      "displacement": 14
     },
     {
       "kind": "fixup",
@@ -294,13 +258,12 @@
         "name": "DGROUP"
       },
       "target": {
-        "kind": "segment",
-        "index": 2,
-        "name": "_DATA",
-        "method": 4,
-        "zero_displacement": true
+        "kind": "external",
+        "index": 3,
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": null
+      "displacement": 4
     },
     {
       "kind": "fixup",
@@ -316,12 +279,12 @@
         "name": "DGROUP"
       },
       "target": {
-        "kind": "segment",
-        "index": 2,
-        "name": "_DATA",
-        "method": 0
+        "kind": "external",
+        "index": 3,
+        "name": "HEAP_STATE",
+        "method": 2
       },
-      "displacement": 2
+      "displacement": 6
     },
     {
       "kind": "fixup",
@@ -338,7 +301,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 4,
+        "index": 5,
         "name": "SELECT_BACKING_POSITION",
         "method": 6,
         "zero_displacement": true
@@ -445,6 +408,70 @@
           "image_offset": 80589,
           "bytes_hex": "e83701",
           "entry": "root:1129:19dc"
+        }
+      ]
+    },
+    "HEAP_STATE": {
+      "group": "DGROUP",
+      "kind": "dgroup-offset",
+      "offset": 8028,
+      "witnesses": [
+        {
+          "operand_offset": 2,
+          "space": "root",
+          "image_offset": 69272,
+          "bytes_hex": "c41e5c1f",
+          "entry": "root:10a5:033c"
+        }
+      ],
+      "members": [
+        {
+          "offset": 4,
+          "witnesses": [
+            {
+              "operand_offset": 1,
+              "space": "root",
+              "image_offset": 80360,
+              "bytes_hex": "a1601f",
+              "entry": "root:1129:2758"
+            }
+          ]
+        },
+        {
+          "offset": 6,
+          "witnesses": [
+            {
+              "bytes_hex": "360b06621f",
+              "entry": "root:1129:00bd",
+              "image_offset": 80393,
+              "operand_offset": 3,
+              "space": "root"
+            }
+          ]
+        },
+        {
+          "offset": 12,
+          "witnesses": [
+            {
+              "bytes_hex": "2916681f",
+              "entry": "root:1129:00bd",
+              "image_offset": 80709,
+              "operand_offset": 2,
+              "space": "root"
+            }
+          ]
+        },
+        {
+          "offset": 14,
+          "witnesses": [
+            {
+              "bytes_hex": "19066a1f",
+              "entry": "root:1129:00bd",
+              "image_offset": 80713,
+              "operand_offset": 2,
+              "space": "root"
+            }
+          ]
         }
       ]
     }
