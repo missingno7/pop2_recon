@@ -80,24 +80,6 @@
         "type_index": 0
       },
       {
-        "name": "DRAWDEADKID",
-        "segment": "UNIT_TEXT",
-        "segment_index": 1,
-        "offset": 1076,
-        "group_index": 0,
-        "frame": null,
-        "type_index": 0
-      },
-      {
-        "name": "DRAWROOMFROMNIS",
-        "segment": "UNIT_TEXT",
-        "segment_index": 1,
-        "offset": 872,
-        "group_index": 0,
-        "frame": null,
-        "type_index": 0
-      },
-      {
         "name": "ERASESCREENAFTERNIS",
         "segment": "UNIT_TEXT",
         "segment_index": 1,
@@ -134,6 +116,24 @@
         "type_index": 0
       },
       {
+        "name": "DRAWROOMFROMNIS",
+        "segment": "UNIT_TEXT",
+        "segment_index": 1,
+        "offset": 872,
+        "group_index": 0,
+        "frame": null,
+        "type_index": 0
+      },
+      {
+        "name": "DRAWDEADKID",
+        "segment": "UNIT_TEXT",
+        "segment_index": 1,
+        "offset": 1076,
+        "group_index": 0,
+        "frame": null,
+        "type_index": 0
+      },
+      {
         "name": "PLAYNIS",
         "segment": "UNIT_TEXT",
         "segment_index": 1,
@@ -146,11 +146,10 @@
     "externals": [
       "HGETSL",
       "LOADLEVELMAP",
-      "REMOVEREBIRTHPT",
       "LOADPIECESDATA",
       "MINUTES",
       "TREECHECK",
-      "RESETSTDPALETTE",
+      "REMOVEREBIRTHPT",
       "NIS",
       "FIND_OPTION",
       "NIS_NOOP",
@@ -158,8 +157,8 @@
       "NEXTLEVEL",
       "ERASERECT",
       "ROOM",
-      "SETPALETTE",
       "PAINT_INDEXED_SHAPE",
+      "SETPALETTE",
       "SETKIDPALETTE",
       "SETPRINCELEVELSPECPTRS",
       "DEALLOCBACKPORT",
@@ -174,24 +173,25 @@
       "NOTICE_STATE",
       "CUTROOM",
       "KID",
+      "RESETSTDPALETTE",
       "RESUME",
       "CHECKPLAYNIS",
       "BPORT",
-      "DRAWDEADKID",
       "H2P",
       "LEVELIDX",
+      "ERASESCREENAFTERNIS",
       "HNEWSHPITEM1",
       "HFREE",
-      "DRAWROOMFROMNIS",
+      "ERASESCREENBEFORENIS",
+      "ISLEVELSTARTWITHNISSCREEN",
       "LEVELRSRCFILES",
       "GRAF",
       "DOCLEANCUT",
-      "ERASESCREENAFTERNIS",
-      "COPYPROTECTIONDIALOG",
-      "ERASESCREENBEFORENIS",
-      "SCREENPORTRECT",
-      "ISLEVELSTARTWITHNISSCREEN",
       "ISTIMEFORNIS",
+      "SCREENPORTRECT",
+      "DRAWROOMFROMNIS",
+      "DRAWDEADKID",
+      "COPYPROTECTIONDIALOG",
       "PLAYNIS",
       "_atoi",
       "MIRROR4BITBLOCK",
@@ -228,7 +228,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 47,
+          "index": 40,
           "name": "ISLEVELSTARTWITHNISSCREEN",
           "method": 6,
           "zero_displacement": true
@@ -236,7 +236,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 47,
+        "index": 40,
         "name": "ISLEVELSTARTWITHNISSCREEN",
         "method": 6,
         "zero_displacement": true
@@ -282,7 +282,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 40,
+          "index": 41,
           "name": "LEVELRSRCFILES",
           "method": 6,
           "zero_displacement": true
@@ -290,7 +290,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 40,
+        "index": 41,
         "name": "LEVELRSRCFILES",
         "method": 6,
         "zero_displacement": true
@@ -309,7 +309,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 21,
+          "index": 20,
           "name": "LEVEL",
           "method": 6,
           "zero_displacement": true
@@ -317,7 +317,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 21,
+        "index": 20,
         "name": "LEVEL",
         "method": 6,
         "zero_displacement": true
@@ -390,7 +390,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 41,
+          "index": 42,
           "name": "GRAF",
           "method": 6,
           "zero_displacement": true
@@ -398,7 +398,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 41,
+        "index": 42,
         "name": "GRAF",
         "method": 6,
         "zero_displacement": true
@@ -444,7 +444,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 12,
+          "index": 11,
           "name": "NEXTLEVEL",
           "method": 6,
           "zero_displacement": true
@@ -452,7 +452,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 12,
+        "index": 11,
         "name": "NEXTLEVEL",
         "method": 6,
         "zero_displacement": true
@@ -471,7 +471,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 36,
+          "index": 35,
           "name": "LEVELIDX",
           "method": 6,
           "zero_displacement": true
@@ -479,7 +479,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 36,
+        "index": 35,
         "name": "LEVELIDX",
         "method": 6,
         "zero_displacement": true
@@ -498,7 +498,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 21,
+          "index": 20,
           "name": "LEVEL",
           "method": 6,
           "zero_displacement": true
@@ -506,7 +506,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 21,
+        "index": 20,
         "name": "LEVEL",
         "method": 6,
         "zero_displacement": true
@@ -552,7 +552,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 20,
+          "index": 19,
           "name": "GAMESTATE",
           "method": 6,
           "zero_displacement": true
@@ -560,7 +560,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 20,
+        "index": 19,
         "name": "GAMESTATE",
         "method": 6,
         "zero_displacement": true
@@ -579,7 +579,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 17,
+          "index": 16,
           "name": "SETKIDPALETTE",
           "method": 6,
           "zero_displacement": true
@@ -587,7 +587,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 17,
+        "index": 16,
         "name": "SETKIDPALETTE",
         "method": 6,
         "zero_displacement": true
@@ -606,7 +606,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 7,
+          "index": 30,
           "name": "RESETSTDPALETTE",
           "method": 6,
           "zero_displacement": true
@@ -614,7 +614,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 7,
+        "index": 30,
         "name": "RESETSTDPALETTE",
         "method": 6,
         "zero_displacement": true
@@ -633,7 +633,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 13,
+          "index": 12,
           "name": "ERASERECT",
           "method": 6,
           "zero_displacement": true
@@ -641,7 +641,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 13,
+        "index": 12,
         "name": "ERASERECT",
         "method": 6,
         "zero_displacement": true
@@ -660,7 +660,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 46,
+          "index": 45,
           "name": "SCREENPORTRECT",
           "method": 6,
           "zero_displacement": true
@@ -668,7 +668,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 46,
+        "index": 45,
         "name": "SCREENPORTRECT",
         "method": 6,
         "zero_displacement": true
@@ -687,7 +687,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 43,
+          "index": 36,
           "name": "ERASESCREENAFTERNIS",
           "method": 6,
           "zero_displacement": true
@@ -695,7 +695,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 43,
+        "index": 36,
         "name": "ERASESCREENAFTERNIS",
         "method": 6,
         "zero_displacement": true
@@ -714,7 +714,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 8,
+          "index": 7,
           "name": "NIS",
           "method": 6,
           "zero_displacement": true
@@ -722,7 +722,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 8,
+        "index": 7,
         "name": "NIS",
         "method": 6,
         "zero_displacement": true
@@ -768,7 +768,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 6,
+          "index": 5,
           "name": "TREECHECK",
           "method": 6,
           "zero_displacement": true
@@ -776,7 +776,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 6,
+        "index": 5,
         "name": "TREECHECK",
         "method": 6,
         "zero_displacement": true
@@ -795,7 +795,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 44,
+          "index": 48,
           "name": "COPYPROTECTIONDIALOG",
           "method": 6,
           "zero_displacement": true
@@ -803,7 +803,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 44,
+        "index": 48,
         "name": "COPYPROTECTIONDIALOG",
         "method": 6,
         "zero_displacement": true
@@ -822,7 +822,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 13,
+          "index": 12,
           "name": "ERASERECT",
           "method": 6,
           "zero_displacement": true
@@ -830,7 +830,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 13,
+        "index": 12,
         "name": "ERASERECT",
         "method": 6,
         "zero_displacement": true
@@ -849,7 +849,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 46,
+          "index": 45,
           "name": "SCREENPORTRECT",
           "method": 6,
           "zero_displacement": true
@@ -857,7 +857,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 46,
+        "index": 45,
         "name": "SCREENPORTRECT",
         "method": 6,
         "zero_displacement": true
@@ -903,7 +903,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 45,
+          "index": 39,
           "name": "ERASESCREENBEFORENIS",
           "method": 6,
           "zero_displacement": true
@@ -911,7 +911,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 45,
+        "index": 39,
         "name": "ERASESCREENBEFORENIS",
         "method": 6,
         "zero_displacement": true
@@ -957,7 +957,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 19,
+          "index": 18,
           "name": "DEALLOCBACKPORT",
           "method": 6,
           "zero_displacement": true
@@ -965,7 +965,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 19,
+        "index": 18,
         "name": "DEALLOCBACKPORT",
         "method": 6,
         "zero_displacement": true
@@ -1038,7 +1038,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 3,
+          "index": 6,
           "name": "REMOVEREBIRTHPT",
           "method": 6,
           "zero_displacement": true
@@ -1046,7 +1046,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 3,
+        "index": 6,
         "name": "REMOVEREBIRTHPT",
         "method": 6,
         "zero_displacement": true
@@ -1065,7 +1065,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 22,
+          "index": 21,
           "name": "UNLOADLEVEL",
           "method": 6,
           "zero_displacement": true
@@ -1073,7 +1073,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 22,
+        "index": 21,
         "name": "UNLOADLEVEL",
         "method": 6,
         "zero_displacement": true
@@ -1092,7 +1092,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 21,
+          "index": 20,
           "name": "LEVEL",
           "method": 6,
           "zero_displacement": true
@@ -1100,7 +1100,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 21,
+        "index": 20,
         "name": "LEVEL",
         "method": 6,
         "zero_displacement": true
@@ -1119,7 +1119,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 20,
+          "index": 19,
           "name": "GAMESTATE",
           "method": 6,
           "zero_displacement": true
@@ -1127,7 +1127,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 20,
+        "index": 19,
         "name": "GAMESTATE",
         "method": 6,
         "zero_displacement": true
@@ -1195,7 +1195,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 9,
+          "index": 8,
           "name": "FIND_OPTION",
           "method": 6,
           "zero_displacement": true
@@ -1203,7 +1203,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 9,
+        "index": 8,
         "name": "FIND_OPTION",
         "method": 6,
         "zero_displacement": true
@@ -1244,7 +1244,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 40,
+          "index": 41,
           "name": "LEVELRSRCFILES",
           "method": 6,
           "zero_displacement": true
@@ -1252,7 +1252,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 40,
+        "index": 41,
         "name": "LEVELRSRCFILES",
         "method": 6,
         "zero_displacement": true
@@ -1298,7 +1298,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 40,
+          "index": 41,
           "name": "LEVELRSRCFILES",
           "method": 6,
           "zero_displacement": true
@@ -1306,7 +1306,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 40,
+        "index": 41,
         "name": "LEVELRSRCFILES",
         "method": 6,
         "zero_displacement": true
@@ -1352,7 +1352,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 40,
+          "index": 41,
           "name": "LEVELRSRCFILES",
           "method": 6,
           "zero_displacement": true
@@ -1360,7 +1360,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 40,
+        "index": 41,
         "name": "LEVELRSRCFILES",
         "method": 6,
         "zero_displacement": true
@@ -1379,7 +1379,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 26,
+          "index": 25,
           "name": "SETSND",
           "method": 6,
           "zero_displacement": true
@@ -1387,7 +1387,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 26,
+        "index": 25,
         "name": "SETSND",
         "method": 6,
         "zero_displacement": true
@@ -1433,7 +1433,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 40,
+          "index": 41,
           "name": "LEVELRSRCFILES",
           "method": 6,
           "zero_displacement": true
@@ -1441,7 +1441,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 40,
+        "index": 41,
         "name": "LEVELRSRCFILES",
         "method": 6,
         "zero_displacement": true
@@ -1487,7 +1487,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 9,
+          "index": 8,
           "name": "FIND_OPTION",
           "method": 6,
           "zero_displacement": true
@@ -1495,7 +1495,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 9,
+        "index": 8,
         "name": "FIND_OPTION",
         "method": 6,
         "zero_displacement": true
@@ -1536,7 +1536,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 11,
+          "index": 10,
           "name": "FRAME_DIAGNOSTICS",
           "method": 6,
           "zero_displacement": true
@@ -1544,7 +1544,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 11,
+        "index": 10,
         "name": "FRAME_DIAGNOSTICS",
         "method": 6,
         "zero_displacement": true
@@ -1607,7 +1607,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 5,
+          "index": 4,
           "name": "MINUTES",
           "method": 6,
           "zero_displacement": true
@@ -1615,7 +1615,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 5,
+        "index": 4,
         "name": "MINUTES",
         "method": 6,
         "zero_displacement": true
@@ -1991,7 +1991,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 25,
+          "index": 24,
           "name": "STARTLEVEL",
           "method": 6,
           "zero_displacement": true
@@ -1999,7 +1999,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 25,
+        "index": 24,
         "name": "STARTLEVEL",
         "method": 6,
         "zero_displacement": true
@@ -2018,7 +2018,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 28,
+          "index": 27,
           "name": "NOTICE_STATE",
           "method": 6,
           "zero_displacement": true
@@ -2026,7 +2026,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 28,
+        "index": 27,
         "name": "NOTICE_STATE",
         "method": 6,
         "zero_displacement": true
@@ -2045,7 +2045,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 25,
+          "index": 24,
           "name": "STARTLEVEL",
           "method": 6,
           "zero_displacement": true
@@ -2053,7 +2053,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 25,
+        "index": 24,
         "name": "STARTLEVEL",
         "method": 6,
         "zero_displacement": true
@@ -2072,7 +2072,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 21,
+          "index": 20,
           "name": "LEVEL",
           "method": 6,
           "zero_displacement": true
@@ -2080,7 +2080,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 21,
+        "index": 20,
         "name": "LEVEL",
         "method": 6,
         "zero_displacement": true
@@ -2099,7 +2099,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 30,
+          "index": 29,
           "name": "KID",
           "method": 6,
           "zero_displacement": true
@@ -2107,7 +2107,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 30,
+        "index": 29,
         "name": "KID",
         "method": 6,
         "zero_displacement": true
@@ -2126,7 +2126,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 20,
+          "index": 19,
           "name": "GAMESTATE",
           "method": 6,
           "zero_displacement": true
@@ -2134,7 +2134,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 20,
+        "index": 19,
         "name": "GAMESTATE",
         "method": 6,
         "zero_displacement": true
@@ -2180,7 +2180,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 23,
+          "index": 22,
           "name": "HREBIRTHSAVED",
           "method": 6,
           "zero_displacement": true
@@ -2188,7 +2188,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 23,
+        "index": 22,
         "name": "HREBIRTHSAVED",
         "method": 6,
         "zero_displacement": true
@@ -2207,7 +2207,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 23,
+          "index": 22,
           "name": "HREBIRTHSAVED",
           "method": 6,
           "zero_displacement": true
@@ -2215,7 +2215,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 23,
+        "index": 22,
         "name": "HREBIRTHSAVED",
         "method": 6,
         "zero_displacement": true
@@ -2234,7 +2234,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 29,
+          "index": 28,
           "name": "CUTROOM",
           "method": 6,
           "zero_displacement": true
@@ -2242,7 +2242,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 29,
+        "index": 28,
         "name": "CUTROOM",
         "method": 6,
         "zero_displacement": true
@@ -2261,7 +2261,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 21,
+          "index": 20,
           "name": "LEVEL",
           "method": 6,
           "zero_displacement": true
@@ -2269,7 +2269,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 21,
+        "index": 20,
         "name": "LEVEL",
         "method": 6,
         "zero_displacement": true
@@ -2288,7 +2288,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 21,
+          "index": 20,
           "name": "LEVEL",
           "method": 6,
           "zero_displacement": true
@@ -2296,7 +2296,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 21,
+        "index": 20,
         "name": "LEVEL",
         "method": 6,
         "zero_displacement": true
@@ -2315,7 +2315,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 21,
+          "index": 20,
           "name": "LEVEL",
           "method": 6,
           "zero_displacement": true
@@ -2323,7 +2323,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 21,
+        "index": 20,
         "name": "LEVEL",
         "method": 6,
         "zero_displacement": true
@@ -2342,7 +2342,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 21,
+          "index": 20,
           "name": "LEVEL",
           "method": 6,
           "zero_displacement": true
@@ -2350,7 +2350,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 21,
+        "index": 20,
         "name": "LEVEL",
         "method": 6,
         "zero_displacement": true
@@ -2369,7 +2369,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 21,
+          "index": 20,
           "name": "LEVEL",
           "method": 6,
           "zero_displacement": true
@@ -2377,7 +2377,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 21,
+        "index": 20,
         "name": "LEVEL",
         "method": 6,
         "zero_displacement": true
@@ -2396,7 +2396,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 21,
+          "index": 20,
           "name": "LEVEL",
           "method": 6,
           "zero_displacement": true
@@ -2404,7 +2404,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 21,
+        "index": 20,
         "name": "LEVEL",
         "method": 6,
         "zero_displacement": true
@@ -2423,7 +2423,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 20,
+          "index": 19,
           "name": "GAMESTATE",
           "method": 6,
           "zero_displacement": true
@@ -2431,7 +2431,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 20,
+        "index": 19,
         "name": "GAMESTATE",
         "method": 6,
         "zero_displacement": true
@@ -2477,7 +2477,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 23,
+          "index": 22,
           "name": "HREBIRTHSAVED",
           "method": 6,
           "zero_displacement": true
@@ -2485,7 +2485,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 23,
+        "index": 22,
         "name": "HREBIRTHSAVED",
         "method": 6,
         "zero_displacement": true
@@ -2504,7 +2504,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 23,
+          "index": 22,
           "name": "HREBIRTHSAVED",
           "method": 6,
           "zero_displacement": true
@@ -2512,7 +2512,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 23,
+        "index": 22,
         "name": "HREBIRTHSAVED",
         "method": 6,
         "zero_displacement": true
@@ -2531,7 +2531,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 20,
+          "index": 19,
           "name": "GAMESTATE",
           "method": 6,
           "zero_displacement": true
@@ -2539,7 +2539,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 20,
+        "index": 19,
         "name": "GAMESTATE",
         "method": 6,
         "zero_displacement": true
@@ -2585,7 +2585,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 48,
+          "index": 44,
           "name": "ISTIMEFORNIS",
           "method": 6,
           "zero_displacement": true
@@ -2593,7 +2593,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 48,
+        "index": 44,
         "name": "ISTIMEFORNIS",
         "method": 6,
         "zero_displacement": true
@@ -2693,7 +2693,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 16,
+          "index": 14,
           "name": "PAINT_INDEXED_SHAPE",
           "method": 6,
           "zero_displacement": true
@@ -2701,7 +2701,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 16,
+        "index": 14,
         "name": "PAINT_INDEXED_SHAPE",
         "method": 6,
         "zero_displacement": true
@@ -2720,7 +2720,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 35,
+          "index": 34,
           "name": "H2P",
           "method": 6,
           "zero_displacement": true
@@ -2728,7 +2728,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 35,
+        "index": 34,
         "name": "H2P",
         "method": 6,
         "zero_displacement": true
@@ -2855,7 +2855,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 16,
+          "index": 14,
           "name": "PAINT_INDEXED_SHAPE",
           "method": 6,
           "zero_displacement": true
@@ -2863,7 +2863,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 16,
+        "index": 14,
         "name": "PAINT_INDEXED_SHAPE",
         "method": 6,
         "zero_displacement": true
@@ -2882,7 +2882,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 30,
+          "index": 29,
           "name": "KID",
           "method": 6,
           "zero_displacement": true
@@ -2890,7 +2890,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 30,
+        "index": 29,
         "name": "KID",
         "method": 6,
         "zero_displacement": true
@@ -2936,7 +2936,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 30,
+          "index": 29,
           "name": "KID",
           "method": 6,
           "zero_displacement": true
@@ -2944,7 +2944,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 30,
+        "index": 29,
         "name": "KID",
         "method": 6,
         "zero_displacement": true
@@ -2963,7 +2963,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 35,
+          "index": 34,
           "name": "H2P",
           "method": 6,
           "zero_displacement": true
@@ -2971,7 +2971,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 35,
+        "index": 34,
         "name": "H2P",
         "method": 6,
         "zero_displacement": true
@@ -2990,7 +2990,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 30,
+          "index": 29,
           "name": "KID",
           "method": 6,
           "zero_displacement": true
@@ -2998,7 +2998,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 30,
+        "index": 29,
         "name": "KID",
         "method": 6,
         "zero_displacement": true
@@ -3071,7 +3071,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 10,
+          "index": 9,
           "name": "NIS_NOOP",
           "method": 6,
           "zero_displacement": true
@@ -3079,7 +3079,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 10,
+        "index": 9,
         "name": "NIS_NOOP",
         "method": 6,
         "zero_displacement": true
@@ -3125,7 +3125,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 21,
+          "index": 20,
           "name": "LEVEL",
           "method": 6,
           "zero_displacement": true
@@ -3133,7 +3133,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 21,
+        "index": 20,
         "name": "LEVEL",
         "method": 6,
         "zero_displacement": true
@@ -3179,7 +3179,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 40,
+          "index": 41,
           "name": "LEVELRSRCFILES",
           "method": 6,
           "zero_displacement": true
@@ -3187,7 +3187,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 40,
+        "index": 41,
         "name": "LEVELRSRCFILES",
         "method": 6,
         "zero_displacement": true
@@ -3206,7 +3206,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 21,
+          "index": 20,
           "name": "LEVEL",
           "method": 6,
           "zero_displacement": true
@@ -3214,7 +3214,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 21,
+        "index": 20,
         "name": "LEVEL",
         "method": 6,
         "zero_displacement": true
@@ -3233,7 +3233,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 24,
+          "index": 23,
           "name": "UNLOADPIECESDATA",
           "method": 6,
           "zero_displacement": true
@@ -3241,7 +3241,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 24,
+        "index": 23,
         "name": "UNLOADPIECESDATA",
         "method": 6,
         "zero_displacement": true
@@ -3260,7 +3260,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 27,
+          "index": 26,
           "name": "UNLOADSET",
           "method": 6,
           "zero_displacement": true
@@ -3268,7 +3268,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 27,
+        "index": 26,
         "name": "UNLOADSET",
         "method": 6,
         "zero_displacement": true
@@ -3287,7 +3287,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 27,
+          "index": 26,
           "name": "UNLOADSET",
           "method": 6,
           "zero_displacement": true
@@ -3295,7 +3295,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 27,
+        "index": 26,
         "name": "UNLOADSET",
         "method": 6,
         "zero_displacement": true
@@ -3314,7 +3314,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 42,
+          "index": 43,
           "name": "DOCLEANCUT",
           "method": 6,
           "zero_displacement": true
@@ -3322,7 +3322,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 42,
+        "index": 43,
         "name": "DOCLEANCUT",
         "method": 6,
         "zero_displacement": true
@@ -3368,7 +3368,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 29,
+          "index": 28,
           "name": "CUTROOM",
           "method": 6,
           "zero_displacement": true
@@ -3376,7 +3376,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 29,
+        "index": 28,
         "name": "CUTROOM",
         "method": 6,
         "zero_displacement": true
@@ -3395,7 +3395,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 14,
+          "index": 13,
           "name": "ROOM",
           "method": 6,
           "zero_displacement": true
@@ -3403,7 +3403,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 14,
+        "index": 13,
         "name": "ROOM",
         "method": 6,
         "zero_displacement": true
@@ -3422,7 +3422,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 18,
+          "index": 17,
           "name": "SETPRINCELEVELSPECPTRS",
           "method": 6,
           "zero_displacement": true
@@ -3430,7 +3430,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 18,
+        "index": 17,
         "name": "SETPRINCELEVELSPECPTRS",
         "method": 6,
         "zero_displacement": true
@@ -3449,7 +3449,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 21,
+          "index": 20,
           "name": "LEVEL",
           "method": 6,
           "zero_displacement": true
@@ -3457,7 +3457,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 21,
+        "index": 20,
         "name": "LEVEL",
         "method": 6,
         "zero_displacement": true
@@ -3503,7 +3503,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 21,
+          "index": 20,
           "name": "LEVEL",
           "method": 6,
           "zero_displacement": true
@@ -3511,7 +3511,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 21,
+        "index": 20,
         "name": "LEVEL",
         "method": 6,
         "zero_displacement": true
@@ -3530,7 +3530,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 21,
+          "index": 20,
           "name": "LEVEL",
           "method": 6,
           "zero_displacement": true
@@ -3538,7 +3538,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 21,
+        "index": 20,
         "name": "LEVEL",
         "method": 6,
         "zero_displacement": true
@@ -3557,7 +3557,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 4,
+          "index": 3,
           "name": "LOADPIECESDATA",
           "method": 6,
           "zero_displacement": true
@@ -3565,7 +3565,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 4,
+        "index": 3,
         "name": "LOADPIECESDATA",
         "method": 6,
         "zero_displacement": true
@@ -3584,7 +3584,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 21,
+          "index": 20,
           "name": "LEVEL",
           "method": 6,
           "zero_displacement": true
@@ -3592,7 +3592,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 21,
+        "index": 20,
         "name": "LEVEL",
         "method": 6,
         "zero_displacement": true
