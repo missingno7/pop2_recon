@@ -1,5 +1,5 @@
 ; DOS window and item dispatch, in original contribution order.
-; Procedure names are descriptive. Public fill labels delimit original alignment bytes.
+; Procedure names are descriptive.
 .MODEL MEDIUM
 
 .DATA
@@ -82,7 +82,6 @@ PUBLIC SELECT_ITEM_BY_INDEX
 PUBLIC SHOW_WINDOW_ITEM
 PUBLIC DISPATCH_ITEM_CHARACTER
 PUBLIC STROKE_ITEM_EDGES
-PUBLIC FILL_BEFORE_MODAL_WINDOW
 PUBLIC RUN_MODAL_RESOURCE_WINDOW
 PUBLIC DISPATCH_WINDOW_EVENT
 PUBLIC REPAINT_WINDOW_ITEM
@@ -98,7 +97,6 @@ PUBLIC TOGGLE_LIST_CURSOR
 PUBLIC REPAINT_LIST_ITEM
 PUBLIC REBUILD_LIST_TEXT_HANDLE
 PUBLIC COPY_LIST_TEXT
-PUBLIC FILL_BEFORE_GRID_HANDLER
 PUBLIC GRID_ITEM_HANDLER
 PUBLIC UPDATE_GRID_ITEM_BOUNDS
 
@@ -990,8 +988,7 @@ STROKE_ITEM_EDGES PROC NEAR
     ret
 STROKE_ITEM_EDGES ENDP
 
-FILL_BEFORE_MODAL_WINDOW LABEL BYTE
-    db 0  ; Original alignment byte between routines.
+    db 0  ; Word alignment before the next routine.
 
 RUN_MODAL_RESOURCE_WINDOW PROC FAR
     push bp
@@ -2091,8 +2088,7 @@ loc_9538:
     ret
 COPY_LIST_TEXT ENDP
 
-FILL_BEFORE_GRID_HANDLER LABEL BYTE
-    db 0  ; Original alignment byte between routines.
+    db 0  ; Word alignment before the next routine.
 
 ; Far callback for the grid item. Rectangle calculations share the caller frame.
 GRID_ITEM_HANDLER PROC FAR

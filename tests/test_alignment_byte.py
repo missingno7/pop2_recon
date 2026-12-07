@@ -54,6 +54,13 @@ class AlignmentByteTests(unittest.TestCase):
         erase = next(c for c in report["claims"] if c["public"] == "ERASERECT")
         self.assertEqual((erase["emitted_size"], erase["expected_size"]), (27, 27))  # the byte is not the claim's
 
+    def test_a_jump_to_a_label_before_the_byte_does_not_address_it(self):
+        # `jmp near ptr return_source` ends SCROLL_CONTEXT_RECTANGLE: MASM encodes 0 with a self-relative fixup to
+        # its own segment, so the raw decode points at the byte while the linked jump goes back to return_source.
+        report = self.judge("rectangle_text_trailer")
+        self.assertTrue(report["exact"])
+        self.assertIn({"object_offset": 595, "after": "root:1129:c188"}, report["alignment_bytes"])
+
     def test_a_nonzero_byte_is_refused(self):
         report = self.judge("ptool/frame_rect", lambda s: s.replace(PAD, "    DB 90h\n"), "nonzero")
         self.refused(report, "ERASERECT", "not zero")

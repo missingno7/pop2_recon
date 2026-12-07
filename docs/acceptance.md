@@ -172,7 +172,7 @@ bytes compare literally, except for these fixup fields:
   drafts. `module_gate._alignment_pad` and `_unreferenced_pads` refuse the claim unless: the byte is zero in the object
   and in the original; its link address is odd (so the following public is even); no fixup field or original relocation
   touches it; the claim decodes completely and its last instruction is a return or unconditional JMP; and no
-  own-segment field, placed data pointer or decoded branch of any claim addresses it. Two bytes, a byte before the
+  own-segment field, placed data pointer or decoded branch of any claim addresses it (a branch whose fixup names a symbol goes there; MASM's own-segment self-relative jump goes to displacement plus encoded field). Two bytes, a byte before the
   object end, or one after a table or data tail are not covered. MASM 5.10 `EVEN` in a code segment emits `90h`,
   while these originals hold `00h`, so the source form is `DB 0` with no label (the old synthetic `ALIGNMENT_XXXX`
   publics changed the object's symbol set). Bytes inside drafts stay unproven: only claims are scanned for branches.

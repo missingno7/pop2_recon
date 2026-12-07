@@ -869,8 +869,7 @@ copy_packed_item_rects LABEL NEAR
 loc_9da9:
     pop bp
     ret 8
-PUBLIC align_9dad
-align_9dad db 0   ; Inter-entry fill in the original image
+    db 0  ; Word alignment before the next routine.
 
 PUBLIC redraw_dialog_scroll
 redraw_dialog_scroll LABEL NEAR
@@ -1909,8 +1908,7 @@ loc_a508:
 loc_a520:
     pop word ptr [Graf]
     ret
-PUBLIC align_a525
-align_a525 db 0   ; Inter-entry fill in the original image
+    db 0  ; Word alignment before the next routine.
 
 PUBLIC grid_item_callback
 grid_item_callback LABEL NEAR
@@ -2987,8 +2985,7 @@ loc_ad20:
     call draw_slider_edges
 loc_ad34:
     ret
-PUBLIC align_ad35
-align_ad35 db 0   ; Inter-entry fill in the original image
+    db 0  ; Word alignment before the next routine.
 
 PUBLIC text_item_callback
 text_item_callback LABEL NEAR

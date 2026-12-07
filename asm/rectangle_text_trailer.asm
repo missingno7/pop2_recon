@@ -204,9 +204,7 @@ set_context_origin proc far
     retf 6
 set_context_origin endp
 
-public origin_alignment
-origin_alignment label byte
-    db 0
+    db 0  ; Word alignment before the next routine.
 
 public apply_default_pen_state
 apply_default_pen_state proc far
@@ -218,9 +216,7 @@ apply_default_pen_state proc far
     retf
 apply_default_pen_state endp
 
-public pen_alignment
-pen_alignment label byte
-    db 0
+    db 0  ; Word alignment before the next routine.
 
 
 
@@ -364,9 +360,7 @@ return_after_scroll:
     jmp near ptr return_source
 scroll_context_rectangle endp
 
-public scroll_alignment
-scroll_alignment label byte
-    db 0
+    db 0  ; Word alignment before the next routine.
 
 public check_context_cursor_overlap
 check_context_cursor_overlap proc far

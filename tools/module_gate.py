@@ -1625,7 +1625,7 @@ def _alignment_pad(actual, pad, origin, rows, size, code_fixes, space):
             "Control can reach the alignment byte: the claim does not end in a return or JMP")
 
 
-def _unreferenced_pads(states, addressed, data_fixes, module, publics, name):
+def _unreferenced_pads(states, addressed, data_fixes, code_fixes, module, publics, name):
     """Refuse a claim whose alignment byte any decoded branch of a claim, own-segment field or placed data pointer
     addresses."""
     cs, xc = _capstone()
@@ -1641,7 +1641,19 @@ def _unreferenced_pads(states, addressed, data_fixes, module, publics, name):
         for i in state["rows"] or ():
             if set(i.groups).intersection((cs.CS_GRP_JUMP, cs.CS_GRP_CALL)) and i.operands and \
                     i.operands[0].type == xc.X86_OP_IMM and not i.mnemonic.startswith("l"):
-                referenced.add((state["start"] + i.operands[0].imm) & 0xFFFF)
+                at = state["start"] + i.address
+                fixed = [f for f in code_fixes if at <= f["segment_offset"] < at + i.size]
+                # A branch whose fixup names a symbol goes to that symbol, and the byte has no name. MASM's jump to
+                # a label of its own segment carries a self-relative fixup to the segment: the linked target is the
+                # displacement plus the encoded field. Any other fixup-bearing branch counts both readings.
+                if fixed and all(f["target"].get("kind") == "external" for f in fixed):
+                    continue
+                if not (len(fixed) == 1 and fixed[0]["self_relative"] and fixed[0]["field_width"] == 2 and
+                        {k: fixed[0]["target"].get(k) for k in ("kind", "name")} == {"kind": "segment", "name": name}):
+                    referenced.add((state["start"] + i.operands[0].imm) & 0xFFFF)
+                referenced.update(((f["displacement"] or 0) + struct.unpack_from(
+                    "<H", state["piece"], f["segment_offset"] - state["start"])[0]) & 0xFFFF
+                    for f in fixed if f["segment_offset"] - state["start"] + 2 <= len(state["piece"]))
     for public, state in list(states.items()):
         if state["pad"] is not None and state["pad"] in referenced:
             state["report"].update(exact=False, state="REFUSED", reason="Something addresses the alignment byte")
@@ -2152,7 +2164,7 @@ def check_group(obj_data, claims, oracle, *, binding=None, group_id=None, code_t
             states[claim["public"]] = state
         except ValueError as error:
             report.update(exact=False, state="REFUSED", reason=str(error))
-    _unreferenced_pads(states, addressed, data_fixes, module, publics, name)
+    _unreferenced_pads(states, addressed, data_fixes, code_fixes, module, publics, name)
 
     # Original CS: a claim runs in the witnessed frame if a relocated CALL FAR names
     # it directly, or a claim already proven so reaches it by an equal near call whose
