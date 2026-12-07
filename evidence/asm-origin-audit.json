@@ -2,7 +2,6 @@
   "authority": "FM Towns debug source names (evidence/fmtowns/symbols.json) via reviewed DOS-FM function pairs (evidence/modules.json); 2026-11-21 audit after the rule that only genuine original assembly is matched as MASM",
   "c_origin_debt": [],
   "c_origin_debt_note": "None. EmptyRect (root:1129:4d50) was reclassified dos_native_asm on 2026-12-07 after a Fable review with independent byte evidence.",
-  "carried_from": "Addresses translated from the dos-1565 build (tag oracle-dos-1565) by instruction alignment; addresses inside prose refer to that build.",
   "dos_native_asm": {
     "root:1129:13b3": "MakeShapeRect: odd entry address and pushf/popf (never in MSC 6.00 C components)",
     "root:1129:4d50": "EmptyRect: result preloaded in AX before the pointer load (mov ax,1; les bx) and held across both compares; two dead compare temporaries in two different scratch registers (CX, then DX) with cmp r16,es:[m]. In 1,253 accepted C functions (77,390 instructions) no entry preloads AX before a load, cmp r16,es:[m] occurs twice (AX only, value computed earlier) against 25 cmp es:[m],r16; 3,300+ MSC 5.10/6.00/6.00A compiles never keep a result in AX or use DX as second scratch. Same idioms in the hand-assembled rectangle siblings SectRect 5266 (mov ax,1 / sub ax,ax result; mov dx,es:[bx+6]; cmp dx,[di+6]), UnionRect 647e (bx, cx, dx compare temporaries) and 5120 (mov cx,[bx+2]; cmp cx,[bx+6]). MSC 6.00 inline _asm container emits mov sp,bp (36 bytes), so it is a MASM PROC (reviewed 2026-12-07, build/workers/w2_emptyrect_fable)",
@@ -28,5 +27,30 @@
     "root:1129:77ce",
     "root:1129:7887"
   ],
-  "unpaired_asm_note": "Unpaired ASM owners must be listed with verdict asm in evidence/asm-origin-review.json (byte-level non-MSC evidence)."
+  "unpaired_asm_note": "Unpaired ASM owners must be listed with verdict asm in evidence/asm-origin-review.json (byte-level non-MSC evidence).",
+  "hypothesis_debt": [
+    "root:1000:ac68",
+    "root:1000:ad69",
+    "root:1129:0316",
+    "root:1129:198c",
+    "root:1129:19aa",
+    "root:1129:2758",
+    "root:1129:29a6",
+    "root:1129:44a8",
+    "root:1129:4c20",
+    "root:1129:591f",
+    "root:1129:5e5b",
+    "root:1129:6c63",
+    "root:1129:7a77",
+    "root:1129:7d5a",
+    "root:1129:8cb0",
+    "root:1129:a51a",
+    "root:1129:b954",
+    "root:1129:b9af",
+    "root:1129:c0ce",
+    "root:1129:c124",
+    "root:1129:c14c",
+    "root:1fef:001a"
+  ],
+  "hypothesis_debt_note": "MASM owners whose original bytes carry no decisive assembly marker (evidence/asm-origin-review.json verdict \"hypothesis\", 2026-12-07 recalibration on all v1.1 C and ASM owners). Shrink-only: each is to be rebuilt as C or given decisive evidence."
 }

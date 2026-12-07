@@ -5,6 +5,11 @@ The FM Towns build's debug data names each module's source file (`XLATTXT4.ASM`,
 modules. An ASM claim whose target is paired with an FM `.C` module is a MASM
 transcription of compiled C and is refused, except for owners listed as recorded
 debt in evidence/asm-origin-audit.json (to be replaced by C reconstructions).
+
+Unpaired ASM owners need a byte-level review (evidence/asm-origin-review.json): verdict `asm`
+rests on decisive markers calibrated on all v1.1 C and ASM owners; verdict `hypothesis` (no
+decisive marker) is accepted only while the owner is listed in the audit's shrink-only
+`hypothesis_debt`. The other direction holds too: a C claim paired with an FM `.ASM` module is refused.
 """
 from common import ROOT, read_json_shared, require
 
@@ -38,6 +43,7 @@ def require_genuine_asm(target_ids):
     pairs = _pairs()
     audit = read_json_shared(ROOT / "evidence/asm-origin-audit.json")
     debt, native = set(audit["c_origin_debt"]), set(audit.get("dos_native_asm", {}))
+    hypotheses = set(audit.get("hypothesis_debt", []))
     review = dict(read_json_shared(ROOT / "evidence/asm-origin-review.json").get("targets", {}), **EXTRA_REVIEW)
     for tid in target_ids:
         module, source = pairs.get(tid, (None, ""))
@@ -47,6 +53,18 @@ def require_genuine_asm(target_ids):
             require(tid in native or tid in debt,
                     f"{tid} belongs to original C module {source}: reconstruct it as C, not MASM")
             continue
-        require(review.get(tid, {}).get("verdict") == "asm",
+        verdict = review.get(tid, {}).get("verdict")
+        if verdict == "hypothesis" and tid in hypotheses:
+            continue
+        require(verdict == "asm",
                 f"{tid} has no reviewed evidence that its original source is assembly "
                 "(evidence/asm-origin-review.json): reconstruct it as C or record the review")
+
+
+def require_c_origin(target_ids):
+    """A C claim whose target is paired with an FM Towns `.ASM` module would be C imitating assembly: refused."""
+    pairs = _pairs()
+    for tid in target_ids:
+        module, source = pairs.get(tid, (None, ""))
+        require(not source.upper().endswith(".ASM"),
+                f"{tid} belongs to original assembly module {source}: reconstruct it as MASM, not C")

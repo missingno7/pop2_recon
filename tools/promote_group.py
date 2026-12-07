@@ -110,6 +110,9 @@ def main():
     if args.language == "asm":
         from origin import require_genuine_asm
         require_genuine_asm([c["target_id"] for c in args.claim])
+    else:
+        from origin import require_c_origin
+        require_c_origin([c["target_id"] for c in args.claim])
     conditional_ids = {c["target_id"] for c in args.conditional}
     matches = [c for c in report["claims"] if c["target_id"] in conditional_ids]
     report["claims"] = [c for c in report["claims"] if c["target_id"] not in conditional_ids]

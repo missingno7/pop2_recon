@@ -46,6 +46,9 @@ def main():
     if args.language == "asm":
         from origin import require_genuine_asm
         require_genuine_asm([args.target])
+    else:
+        from origin import require_c_origin
+        require_c_origin([args.target])
     frozen_source = stage / ("CAND.C" if args.language == "c" else "CAND.ASM")
     frozen_source.write_bytes(original_source)
     result, report = compile_and_check(frozen_source, args.profile, args.symbol, args.target,

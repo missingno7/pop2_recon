@@ -693,6 +693,25 @@ class GenuineAsmTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "no reviewed evidence"):
                 require_genuine_asm([unpaired])
 
+    def test_hypothesis_is_accepted_only_while_listed_as_debt(self):
+        from origin import require_genuine_asm
+        from common import ROOT, read_json
+        audit = read_json(ROOT / "evidence/asm-origin-audit.json")
+        target = audit["hypothesis_debt"][0]
+        require_genuine_asm([target])
+        with patch("origin.read_json_shared", side_effect=lambda p: dict(audit, hypothesis_debt=[])
+                   if str(p).endswith("asm-origin-audit.json") else read_json(p)):
+            with self.assertRaisesRegex(ValueError, "no reviewed evidence"):
+                require_genuine_asm([target])
+
+    def test_c_claim_from_an_asm_module_is_refused(self):
+        from origin import require_c_origin, _pairs
+        pairs = _pairs()
+        asm_target = next(t for t, (m, src) in pairs.items() if src.upper().endswith(".ASM"))
+        with self.assertRaisesRegex(ValueError, "reconstruct it as MASM"):
+            require_c_origin([asm_target])
+        require_c_origin([next(t for t, (m, src) in pairs.items() if src.upper().endswith(".C"))])
+
 
 class RuntimePublicEntryTests(unittest.TestCase):
     """A pinned runtime member's secondary PUBDEF entries are accepted entries; other interior

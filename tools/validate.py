@@ -89,6 +89,9 @@ def check_manifest(oracle, manifest):
             # Only genuine original assembly is matched as MASM (evidence/asm-origin-audit.json).
             from origin import require_genuine_asm
             require_genuine_asm([owner["target_id"]])
+        elif owner["kind"] == "MATCHING_C":
+            from origin import require_c_origin
+            require_c_origin([owner["target_id"]])
         require(sha(source.read_bytes()) == recipe["source_sha256"], "Canonical source changed without acceptance")
         if "binding" in recipe:
             binding_path = project_path(recipe["binding"])
@@ -331,6 +334,13 @@ def _validate(run_tests=True):
     immediate_debt = set(read_json(ROOT / "evidence/immediate-witness-debt.json")["violations"])
     require(immediate == immediate_debt, "evidence/immediate-witness-debt.json differs from the ambiguous immediate "
             f"witnesses: unlisted {sorted(immediate - immediate_debt)}, stale {sorted(immediate_debt - immediate)}")
+    # ASM owners without decisive assembly evidence (evidence/asm-origin-review.json "hypothesis").
+    review = read_json(ROOT / "evidence/asm-origin-review.json")["targets"]
+    asm_owners = {o["target_id"] for o in manifest["owners"] if o["kind"] == "MATCHING_ASM"}
+    hypotheses = {t for t in asm_owners if review.get(t, {}).get("verdict") == "hypothesis"}
+    hypothesis_debt = set(read_json(ROOT / "evidence/asm-origin-audit.json").get("hypothesis_debt", []))
+    require(hypotheses == hypothesis_debt, "evidence/asm-origin-audit.json hypothesis_debt differs from the reviewed "
+            f"hypotheses: unlisted {sorted(hypotheses - hypothesis_debt)}, stale {sorted(hypothesis_debt - hypotheses)}")
     # Placement debt may only shrink: every listed claim must still be owned and still need it.
     debt = {c["target_id"] for g in groups.values() for c in g.get("claims", []) if c.get("placement_debt")}
     listed = set(read_json(ROOT / "evidence/placement-debt.json")["targets"])
