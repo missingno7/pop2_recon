@@ -65,6 +65,8 @@ and `tools/metrics.py` at the date given.
 
 ## Negative results
 
+- Object-end zero bytes as linker alignment (align b9d38c1, not merged): ending banked16_mode, packed_video_modes and itemdlg one byte earlier is gate-exact and image-equal (next contributions are WORD-aligned), but records in place fall 4,103 -> 4,083 (root): the original registers names there; which of the three was not split.
+
 - Prototype order "changes code": mostly false (FRAME-7 keys depend on absolute ids), but act.c DoJumpHigh's call order does follow ctrl.h order (rule unknown; checked by compiling).
 - EmptyRect: see build/workers/w1_emptyrect and wave_1101 notes for all C forms and flags tried.
 
