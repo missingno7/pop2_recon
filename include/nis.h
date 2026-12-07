@@ -42,7 +42,7 @@ void CopyNIS(const void *source);
 void CutNIS(const void *source);
 void CutToPrimary(void);
 int DiscFunc(ANIMATION *playback, int frame);
-int discovery(void);
+int Discovery(void);
 int DissolveNIS(PORT *port, word duration, const Rect far *bounds);
 void DrawPrincessRoom(Handle shapes);
 void DrawRuinedThroneRoom(Handle shapes);

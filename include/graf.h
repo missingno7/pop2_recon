@@ -40,7 +40,7 @@ int EmptyRect(const Rect far *rect);
 void EraseRect(const void far *rect);
 void FillRect(const void far *rect, int color);
 void Finish_Port(PORT *port);
-void flip_rows(void far *pixels, word rows, word row_bytes);
+void InvertBlock(void far *pixels, word rows, word row_bytes);
 void FrameRect(const Rect far *rect);
 void initialize_graphics_mode(int mode);
 PORT *InitPort(void *port, const void far *rect);

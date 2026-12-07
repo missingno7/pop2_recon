@@ -162,7 +162,7 @@ void RoofKillKidOnWharf(void)
         WaitSnd(10032);
         Timer.count[0] = 30;
         WaitTimer(0);
-        play_song(47);
+        PrinceSetSnd(47);
         hp = Char.life_points;
         if (hp > 0) {
             do {
@@ -177,7 +177,7 @@ void RoofKillKidOnWharf(void)
         }
         ResetCharY();
         JumpSeq(71);
-        flag_sound_resource(10047);
+        ReleaseSnd(10047);
         WaitSnd(10047);
     }
 }

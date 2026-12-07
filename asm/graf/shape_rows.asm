@@ -2,9 +2,9 @@
 .MODEL MEDIUM
 .CODE
 
-PUBLIC FLIP_ROWS
+PUBLIC INVERTBLOCK
 
-FLIP_ROWS PROC FAR
+INVERTBLOCK PROC FAR
     push bp
     mov bp, sp
     add sp, -324
@@ -58,7 +58,7 @@ swap_rows:
     mov sp, bp
     pop bp
     retf 8
-FLIP_ROWS ENDP
+INVERTBLOCK ENDP
 
 PUBLIC MAKESHAPERECT
 

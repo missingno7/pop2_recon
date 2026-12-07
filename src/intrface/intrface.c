@@ -80,7 +80,7 @@ void report_system_error(void)
     abort_with_message(1, 0L);
 }
 
-void abort_program(void)
+void AbortProgram2(void)
 {
     ResetAll();
     exit(1);

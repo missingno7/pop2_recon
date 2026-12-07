@@ -293,7 +293,7 @@ void PlayAmbient(AmbientState *state)
             } else {
                 cue = -1;
             }
-            play_song(song);
+            PrinceSetSnd(song);
             state->cue = cue;
             state->song = song;
         }
@@ -305,19 +305,19 @@ void PlaySounds(void)
     if (!find_option(no_sounds)) {
         if (should_replace_effect(CueSnd, current_effect)) {
             ResetSnd(current_effect + 10000);
-            play_song(current_effect = CueSnd);
+            PrinceSetSnd(current_effect = CueSnd);
         }
         CueSnd = -1;
         if (CueSong != -1) {
             ResetSnd(current_song + 10000);
-            play_song(current_song = CueSong);
+            PrinceSetSnd(current_song = CueSong);
             UpdateAmbient(&ambient_state, CueSong);
             CueSong = -1;
         }
     }
 }
 
-void play_song(int song)
+void PrinceSetSnd(int song)
 {
     if (!sound_handles[song] || !materialize_handle(sound_handles[song]))
         sound_handles[song] = hGetSnd(song + 10000);

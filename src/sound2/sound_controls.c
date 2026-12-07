@@ -4,7 +4,7 @@
 #include "heap.h"
 
 
-void flag_sound_resource(word id)
+void ReleaseSnd(word id)
 {
     void far *payload = 0;
     if (id) {

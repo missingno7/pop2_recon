@@ -50,7 +50,7 @@ extern CONFIG *configuration;
 Handle convert_sound_handle(Handle handle);
 char *find_option(const char far *name);
 void finish_sound_startup(void far *payload, word status);
-void flag_sound_resource(word id);
+void ReleaseSnd(word id);
 int get_midi_driver_flag(void);
 int get_sound_startup_flag(void);
 Handle hGetSnd(word id);

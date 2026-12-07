@@ -368,7 +368,7 @@ struct resource_shape {
     int width, height, attributes;
 };
 
-void main_menu_dialog(void)
+void SubMenuDialog(void)
 {
     int selection;
 
@@ -479,7 +479,7 @@ void DrawSaveGameMsg(int selection)
             DrawMessage(saved_message);
         else {
             DrawMessage(nosave_message);
-            play_song(-1);
+            PrinceSetSnd(-1);
         }
         MsgTimer = MsgTimerStart = 24;
     }
@@ -1151,7 +1151,7 @@ int ShowHallOfFame(int hold)
     table = InitHallOfFame(0, &index);
     if (table && (table->count || hold)) {
         InitDialog();
-        play_song(253);
+        PrinceSetSnd(253);
         DrawHallOfFameDialog(table);
         Graf = &ScreenPort;
         key = DialogFadeIn();
@@ -1447,7 +1447,7 @@ int DoCreditsDialog(void)
     InitDialog();
     Graf = (PORT *)BPort;
     DrawDialogFrame(0);
-    play_song(268);
+    PrinceSetSnd(268);
     InsetRect(&clip, &ScreenPortRect, 9, 9);
     for (page = key = 0; page < sizeof(credits_first) / sizeof(*credits_first); ++page) {
         if (key)
@@ -1519,7 +1519,7 @@ void DrawCreditCategory(int id)
     rect.top = rect.bottom - 19;
     rect.right = save_description.right;
     strings = payload;
-    title = lookup_prefixed_string(strings, 1);
+    title = StrItem(strings, 1);
     if (strings[0] == 1) {
         range.x = 0;
         if (id == credits_first[4] || id == credits_first[3] || (id >= 1020 && id <= 1026))
@@ -1534,7 +1534,7 @@ void DrawCreditCategory(int id)
         line = 2;
         if ((byte)strings[0] >= 2) {
             do {
-                DialogDrawStr(lookup_prefixed_string(strings, line), 10, 0, 0, &rect, &range);
+                DialogDrawStr(StrItem(strings, line), 10, 0, 0, &rect, &range);
                 OffsetRect(&rect, &rect, 0, 21);
                 Move(0, 21);
             } while (++line <= (byte)strings[0]);

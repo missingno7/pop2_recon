@@ -170,7 +170,7 @@ void NISTextDraw(int resource_id, int line)
     if (line == 0) text_line[0] = 0;
     else {
         strings = hGetRsrc(0x5354524cUL, resource_id);
-        _fstrcpy(text_line, lookup_prefixed_string(h2p(strings), line));
+        _fstrcpy(text_line, StrItem(h2p(strings), line));
     }
 
     if (extended_dialog)
@@ -1717,7 +1717,7 @@ int NIS(int sequence)
         else if (sequence == 9)
             interrupted = AboardShip();
         else if (sequence == 10)
-            interrupted = discovery();
+            interrupted = Discovery();
         else if (sequence == 11)
             interrupted = HappyEnding();
 
@@ -1991,7 +1991,7 @@ void InitNISInput(void)
     NISButtonDown = joystick_state.button != 0;
 }
 
-int discovery(void)
+int Discovery(void)
 {
     int aborted;
     Rect port_rect, next_bounds;

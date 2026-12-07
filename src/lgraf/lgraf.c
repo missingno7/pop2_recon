@@ -77,5 +77,5 @@ void RestoreRectKeep(SAVEDRECT *saved)
 
 void InvertBitMap(const BITMAP far *map)
 {
-    flip_rows(map->pixels, map->bounds.bottom, map->row_bytes);
+    InvertBlock(map->pixels, map->bounds.bottom, map->row_bytes);
 }

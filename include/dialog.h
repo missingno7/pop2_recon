@@ -55,7 +55,7 @@ void DrawCopyProtectionDialog(word symbol, Handle asset, int attempt);
 void HallOfFameDialog(int score);
 struct hall_table far * InitHallOfFame(int score, int *index);
 int IsValidTimeForSaveGame(void);
-void main_menu_dialog(void);
+void SubMenuDialog(void);
 int * make_index_rect(int *p, int index);
 int ResumeGameDialog(void);
 void DialogDrawNumber(int number, const POINT *point, const Rect far *rect, const POINT *range);

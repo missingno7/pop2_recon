@@ -215,7 +215,7 @@ word PrincePoll(void)
         case 0x1e00:
             if (!IsLeaveLevelMusicOn()) restart = 1; break;
         case 0x1800: if (IsValidTimeForDialog() && !GameState.recording_mode) {
-                main_menu_dialog();
+                SubMenuDialog();
                 LoadKid();
             } break;
         case 0x1f00: message = toggle_sound() ? sound_on_message : sound_off_message; break;

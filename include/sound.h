@@ -24,7 +24,7 @@ SoundData CheckSnd(int song);
 int GetLeaveLevelSongId(void);
 int IsLeaveLevelMusicOn(void);
 void LoadSounds(int first, int last);
-void play_song(int song);
+void PrinceSetSnd(int song);
 int should_replace_effect(int effect, int playing);
 int SpecialMusic(int special);
 int SpecialNoAmbientCase(void);

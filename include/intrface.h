@@ -10,7 +10,7 @@ extern int backing_driver_active;
 extern Rect ScreenPortRect;
 extern WAITFUNCS WaitFunc;
 
-void abort_program(void);
+void AbortProgram2(void);
 void abort_with_message(int status, const char far *message);
 int CheckWaitFunc(void);
 void close_level_resources(const char **names);

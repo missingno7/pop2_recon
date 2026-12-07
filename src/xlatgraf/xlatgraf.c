@@ -177,7 +177,7 @@ void MapPalInfo(const PALINFO far *palette)
 }
 
 
-int unpack_pixels(void far *destination, const void far *source,
+int UnpackShape(void far *destination, const void far *source,
                              int length, int stride, int rows, int codec, int wide)
 {
     int result;
@@ -318,7 +318,7 @@ Handle XlatShape(SHAPE far *shape, word *banks, int mode)
             output_bits = NormalizePtr(output_bits);
             band_rows = rows_left < band_rows ? rows_left : band_rows;
             output->height = band_rows;
-            input_bits += unpack_pixels(output_bits, input_bits,
+            input_bits += UnpackShape(output_bits, input_bits,
                                         input_bytes = (word)(input_bytes > input_left ? input_left : input_bytes), shape->format,
                                         band_rows, format->bits.packing, wide);
             if (!indexed && format->bits.planes == 3) {
@@ -415,14 +415,14 @@ Handle convert_banded_shape(SHAPE far *shape, word *banks)
             input_bits = NormalizePtr(input_bits);
             output_bits = NormalizePtr(output_bits);
             output->height = band_rows;
-            input_bits += unpack_pixels(output_bits, input_bits, input_bytes, shape->format,
+            input_bits += UnpackShape(output_bits, input_bits, input_bytes, shape->format,
                                         band_rows, format->bits.packing, wide);
             if (!indexed && format->bits.planes == 3)
                 TgaToMCGA(output, output_bits, Get1stBank(*banks));
             else if (mask)
                 MaskToMCGA((Glyph far *)output, output_bits);
             else if (graphics_mode == 5 && !indexed && format->bits.planes == 7)
-                remap_banded_pixels(output, output_bits, *banks);
+                RLE_MCGAToMCGA(output, output_bits, *banks);
             else if (!((graphics_mode == 6 || graphics_mode == 4) && indexed && format->bits.planes == 3))
                 goto discard;
             input_left -= input_bytes;
@@ -444,7 +444,7 @@ restore_format:
     return handle;
 }
 
-void remap_banded_pixels(SHAPE far *shape, byte far *pixels, word banks)
+void RLE_MCGAToMCGA(SHAPE far *shape, byte far *pixels, word banks)
 {
     byte map[16];
     int mapped = 0;
