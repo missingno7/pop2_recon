@@ -93,8 +93,7 @@ MEASURE_NUL_TERMINATED_TEXT PROC FAR
     pop bp
     retf 4
 MEASURE_NUL_TERMINATED_TEXT ENDP
-PUBLIC alignment_5397
-alignment_5397 DB 0  ; Link-address alignment between routines.
+    DB 0  ; Word alignment before the next routine.
 
 PUBLIC FIT_TEXT_PREFIX
 

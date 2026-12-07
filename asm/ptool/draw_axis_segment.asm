@@ -42,8 +42,7 @@ ordered_5070:
     pop bp
     retf 4
 DRAW_AXIS_SEGMENT ENDP
-PUBLIC alignment_50b7
-alignment_50b7 DB 0  ; Link-address alignment between routines.
+    DB 0  ; Word alignment before the next routine.
 
 PUBLIC SUBTRACT_PORT_ORIGIN
 

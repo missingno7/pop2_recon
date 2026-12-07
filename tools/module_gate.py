@@ -1607,6 +1607,47 @@ def _data_tail(piece, own_targets, tables, start, addressed=()):
     return None
 
 
+def _alignment_pad(actual, pad, origin, rows, size, code_fixes, space):
+    """A nameless alignment byte right after a claim (docs/acceptance.md "Nameless alignment byte"): one zero byte,
+    zero in the original too, at an odd position so the public after it is word-aligned, with no fixup or original
+    relocation on it, after a claim that decodes completely and ends in a return or unconditional JMP. Whether anything
+    addresses it is judged over the whole object by _unreferenced_pads."""
+    cs, _ = _capstone()
+    position = origin + pad
+    require(actual[pad] == 0 and space.data[position] == 0, "Alignment byte is not zero")
+    require(position % 2 == 1, "Alignment byte does not word-align the next public")
+    require(not any(f["segment_offset"] <= pad < f["segment_offset"] + f["field_width"] for f in code_fixes) and
+            not any(position - 1 <= r["image_offset"] <= position for r in space.relocations),
+            "Alignment byte carries a fixup or an original relocation")
+    last = rows[-1] if rows else None
+    require(last is not None and last.address + last.size == size and
+            (set(last.groups).intersection((cs.CS_GRP_RET, cs.CS_GRP_IRET)) or last.mnemonic in ("jmp", "ljmp")),
+            "Control can reach the alignment byte: the claim does not end in a return or JMP")
+
+
+def _unreferenced_pads(states, addressed, data_fixes, module, publics, name):
+    """Refuse a claim whose alignment byte any decoded branch of a claim, own-segment field or placed data pointer
+    addresses."""
+    cs, xc = _capstone()
+    referenced = set(addressed.values())
+    for fix in data_fixes:
+        content = module.segments.get(fix["segment"]) or b""
+        at, target = fix["segment_offset"], fix["target"]
+        base = 0 if target.get("kind") == "segment" and target.get("name") == name else \
+            publics.get(target.get("name")) if target.get("kind") == "external" else None
+        if base is not None and fix["loc_type"] in (1, 3) and not fix["self_relative"]:
+            referenced.add((base + struct.unpack_from("<H", content, at)[0] + (fix["displacement"] or 0)) & 0xFFFF)
+    for state in states.values():
+        for i in state["rows"] or ():
+            if set(i.groups).intersection((cs.CS_GRP_JUMP, cs.CS_GRP_CALL)) and i.operands and \
+                    i.operands[0].type == xc.X86_OP_IMM and not i.mnemonic.startswith("l"):
+                referenced.add((state["start"] + i.operands[0].imm) & 0xFFFF)
+    for public, state in list(states.items()):
+        if state["pad"] is not None and state["pad"] in referenced:
+            state["report"].update(exact=False, state="REFUSED", reason="Something addresses the alignment byte")
+            del states[public]
+
+
 def _object_order(reports, states, code_fixes):
     """Relocation targets whose order across the object's exact claims differs from FIXUPP traversal.
 
@@ -1866,6 +1907,10 @@ def check_group(obj_data, claims, oracle, *, binding=None, group_id=None, code_t
     for claim, target, expected, start in resolved:
         later = [o for o in offsets if o > start]
         end = later[0] if later else len(actual)
+        # One byte more than the reviewed extent, before a public it word-aligns: an alignment-byte candidate,
+        # judged below (docs/acceptance.md "Nameless alignment byte"). The claim never includes it.
+        pad = end - 1 if later and end - start == len(expected) + 1 and (origin + end) % 2 == 0 else None
+        end = pad if pad is not None else end
         report = {"target_id": claim["target_id"], "public": claim["public"], "object_offset": start,
                   "expected_size": len(expected), "emitted_size": end - start,
                   "expected_sha256": sha(expected), "emitted_sha256": sha(actual[start:end])}
@@ -1892,7 +1937,10 @@ def check_group(obj_data, claims, oracle, *, binding=None, group_id=None, code_t
                 rows = _data_tail(piece, own_targets, tables, start,
                                   [a for at, a in addressed.items() if not start <= at < end]) if mine else None
                 require(rows is not None or not mine, "Fixup-bearing claim does not decode completely")
-            state = {"start": start, "piece": piece, "expected": expected, "rows": rows,
+            if pad is not None:
+                _alignment_pad(actual, pad, origin, rows, len(piece), code_fixes, space)
+                report["alignment_byte"] = pad
+            state = {"start": start, "piece": piece, "expected": expected, "rows": rows, "pad": pad,
                      "occupied": set(), "differences": [], "equations": [], "calls": {}, "data": [],
                      "near": [], "far": [], "own": [], "tables": tables, "group_bases": [], "own_bases": [], "own_base_labels": {}, "far_bases": {}, "v4": [], "far_fields": [], "placed": [],
                      "proven_jumps": set(),
@@ -2104,6 +2152,7 @@ def check_group(obj_data, claims, oracle, *, binding=None, group_id=None, code_t
             states[claim["public"]] = state
         except ValueError as error:
             report.update(exact=False, state="REFUSED", reason=str(error))
+    _unreferenced_pads(states, addressed, data_fixes, module, publics, name)
 
     # Original CS: a claim runs in the witnessed frame if a relocated CALL FAR names
     # it directly, or a claim already proven so reaches it by an equal near call whose
@@ -2411,6 +2460,9 @@ def check_group(obj_data, claims, oracle, *, binding=None, group_id=None, code_t
             "space": space.name, "origin": origin, "emitted_size": len(actual),
             "frame": next(iter(frames)) if frames else None,
             "segment": segment, "claims": reports,
+            # Nameless alignment bytes after exact claims: owned by no claim, reported like drafts.
+            "alignment_bytes": [{"object_offset": r["alignment_byte"], "after": r["target_id"]}
+                                for r in reports if r.get("exact") and "alignment_byte" in r],
             "drafts": sorted(({"public": p, "object_offset": o} for p, o in publics.items() if p not in claimed),
                              key=lambda d: d["object_offset"]),
             "unreferenced_external_declarations": [e for e in module.externals

@@ -47,8 +47,7 @@ InitPort PROC FAR
     pop bp
     retf 6
 InitPort ENDP
-PUBLIC alignment_5029
-alignment_5029 DB 0  ; Link-address alignment between routines.
+    DB 0  ; Word alignment before the next routine.
 
 PUBLIC INSETRECT
 
@@ -84,8 +83,7 @@ INSETRECT PROC FAR
     pop bp
     retf 12
 INSETRECT ENDP
-PUBLIC alignment_5055
-alignment_5055 DB 0  ; Link-address alignment between routines.
+    DB 0  ; Word alignment before the next routine.
 
 PUBLIC DRAW_RELATIVE_AXIS_SEGMENT
 

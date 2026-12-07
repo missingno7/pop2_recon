@@ -59,8 +59,7 @@ OFFSETRECT PROC FAR
     pop bp
     retf 12
 OFFSETRECT ENDP
-PUBLIC alignment_5135
-alignment_5135 DB 0  ; Link-address alignment between routines.
+    DB 0  ; Word alignment before the next routine.
 
 PUBLIC PAINT4BITSHAPE
 
@@ -114,8 +113,7 @@ write_clamped_point_513e:
     pop bp
     retf 12
 CLAMP_POINT_TO_RECT ENDP
-PUBLIC alignment_5181
-alignment_5181 DB 0  ; Link-address alignment between routines.
+    DB 0  ; Word alignment before the next routine.
 
 PUBLIC RESTORERECT
 
@@ -145,8 +143,7 @@ RESTORERECT PROC FAR
     pop bp
     retf 2
 RESTORERECT ENDP
-PUBLIC alignment_51b1
-alignment_51b1 DB 0  ; Link-address alignment between routines.
+    DB 0  ; Word alignment before the next routine.
 
 PUBLIC SAVERECT
 
@@ -256,8 +253,7 @@ finish_bitmap_51b2:
     xchg si, ax
     jmp SHORT port_ready_51b2
 SAVERECT ENDP
-PUBLIC alignment_5283
-alignment_5283 DB 0  ; Link-address alignment between routines.
+    DB 0  ; Word alignment before the next routine.
 
 PUBLIC SECTRECT
 

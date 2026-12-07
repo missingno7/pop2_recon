@@ -21,8 +21,7 @@ ERASERECT PROC FAR
     pop bp
     retf 4
 ERASERECT ENDP
-PUBLIC alignment_4dab
-alignment_4dab DB 0  ; Link-address alignment between routines.
+    DB 0  ; Word alignment before the next routine.
 
 PUBLIC FRAMERECT
 

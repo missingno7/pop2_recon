@@ -106,6 +106,8 @@ def main():
         print(f"  {table['target_id']} {table['public']}: {table['state']} ({table['size']} bytes, not a function)")
     for draft in report["drafts"]:
         print(f"  draft {draft['public']} at +{draft['object_offset']} (owns nothing)")
+    for pad in report["alignment_bytes"]:
+        print(f"  alignment byte at +{pad['object_offset']} after {pad['after']} (owns nothing)")
     exact_state = "ASM_EXACT" if args.language == "asm" else "CODE_EXACT"
     if args.language == "asm":
         from origin import require_genuine_asm
@@ -178,6 +180,8 @@ def main():
               "space": report["space"], "origin": report["origin"], "emitted_size": report["emitted_size"],
               "frame": report["frame"],
               "claims": claims, "drafts": report["drafts"], "proof_scope": report["proof_scope"]}
+    if report["alignment_bytes"]:
+        recipe["alignment_bytes"] = report["alignment_bytes"]
     if report.get("tables"):
         recipe["tables"] = [{"target_id": t["target_id"], "public": t["public"], "fixup_count": t["fixups"]}
                             for t in report["tables"]]

@@ -62,8 +62,7 @@ keep_second_far_649c:
     pop bp
     retf 12
 UNIONRECT ENDP
-PUBLIC alignment_64eb
-alignment_64eb DB 0  ; Link-address alignment between routines.
+    DB 0  ; Word alignment before the next routine.
 
 PUBLIC RELEASE_BUFFER
 
@@ -255,8 +254,7 @@ restore_pen_651c:
     pop bp
     retf 14
 DRAW_COUNTED_TEXT_IN_RECT ENDP
-PUBLIC alignment_664f
-alignment_664f DB 0  ; Link-address alignment between routines.
+    DB 0  ; Word alignment before the next routine.
 
 PUBLIC FILLRECT
 

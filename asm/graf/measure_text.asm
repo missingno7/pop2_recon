@@ -133,8 +133,7 @@ DRAWSTRING PROC FAR
     pop bp
     retf 4
 DRAWSTRING ENDP
-PUBLIC alignment_4cef
-alignment_4cef DB 0  ; Link-address alignment between routines.
+    DB 0  ; Word alignment before the next routine.
 
 PUBLIC DRAW_COUNTED_TEXT
 

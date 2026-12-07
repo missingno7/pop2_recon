@@ -152,6 +152,7 @@ def verify_group(recipe):
             ", ".join(report["object_order"]))
     require(all(report[key] == recipe[key] for key in ("space", "origin", "emitted_size", "frame", "drafts")),
             "Accepted group placement, extent or draft record changed")
+    require(report["alignment_bytes"] == recipe.get("alignment_bytes", []), "Accepted group alignment bytes changed")
     require([{k: t[k] for k in ("target_id", "public", "fixups")} for t in report.get("tables", [])] ==
             [{"target_id": t["target_id"], "public": t["public"], "fixups": t["fixup_count"]}
              for t in recipe.get("tables", [])], "Accepted code tables changed")

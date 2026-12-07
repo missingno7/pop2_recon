@@ -1,5 +1,4 @@
 ; DOS cursor and bitmap frontend (root frame 1129).
-; The draft public delimits the internal alignment byte.
 .MODEL MEDIUM
 .DATA
 EXTRN Graf:WORD
@@ -622,9 +621,7 @@ overlap_done:
     ret
 CHECK_CURSOR_OVERLAP ENDP
 
-PUBLIC ALIGNMENT_0729
-ALIGNMENT_0729 LABEL BYTE
-    DB 0
+    DB 0  ; Word alignment before the next routine.
 
 PUBLIC PAINT_INDEXED_SHAPE, CHECK_CURSOR_OVERLAP_WRAPPER
 
