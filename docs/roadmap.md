@@ -21,12 +21,12 @@ Current numbers come from `python tools/validate.py`; this page holds only goals
 | Area | State | Next step |
 |---|---|---|
 | Headers | Every type, variable and prototype is declared once, in `include/`; all 64 C groups use it. The include order is fitted per file. | Look for one include list for all files: it would give every file its symbol numbers and with them the relocation order. |
-| Plain code | About 100 `do`-`while` loops, 26 `goto` and 25 local structs that imitate compiler temporaries are left. | codegen-rules DRAFT-7 and DRAFT-8: try the plain form, fit the includes, let the gate decide. |
-| Relocation order | The order that fitted through CTRL came from hand-placed declarations in each file; the headers replaced them (2026-11-25), so few records are in place now. The records themselves are all equal. | Each file's EXTDEF order is its symbol ids modulo 64: read the original header order off the relocation tables, starting with ACT, and put the headers in it. |
-| Data | About 20 KB of overlay 17 is linked from `link/` without an owner; ten link modules have an unsettled file. | Settle each with the neighbouring symbols in the FM Towns and Mac builds. |
+| Plain code | About 101 `do`-`while` loops, 26 `goto` and 29 local structs that imitate compiler temporaries are left. | codegen-rules DRAFT-7 and DRAFT-8: try the plain form, fit the includes, let the gate decide. |
+| Relocation order | 1,301 of 4,774 relocation records are in the original position; the joint header orders of ctrl, custom, load, move, nis and prince landed. The records themselves are all equal. | Each file's EXTDEF order is its symbol ids modulo 64: read the original header order off the relocation tables, starting with ACT, and put the headers in it. |
+| Data | Overlay 17 (20,735 bytes) has no owner kind; most of it is data of accepted sources, about 5,110 bytes are far data of the `link/` modules, ten of which have an unsettled file. | Settle each with the neighbouring symbols in the FM Towns and Mac builds. |
 | Link aids | Two forced symbols, five prefix names of unknown meaning, the `VARS` object. | Replace by real references once their users are known. |
-| Recorded debt | One C routine kept as assembly, one ambiguous immediate witness (`evidence/*-debt.json`, `asm-origin-audit.json`). | Rebuild, or find a second witness. |
-| Alignment | 18 hand-placed bytes in nine assembly files. | Check for the original `EVEN`/`ALIGN` and segment attributes. |
+| Recorded debt | The `evidence/*-debt.json` ledgers and C-origin debt are empty; 22 MASM owners are hypotheses (`asm-origin-audit.json` `hypothesis_debt`). | Rebuild as C, or find decisive assembly evidence. |
+| Alignment | 7 hand-placed alignment bytes. | Check for the original `EVEN`/`ALIGN` and segment attributes. |
 | Names | Descriptive names wherever no original one is anchored. | Pair the remaining FM Towns and Mac functions (`evidence/modules.json`), then rename with `tools/relocate.py`. |
 | Fields | Some struct fields are `unknown_`. | Read every use; compare with the PoP1 and level-format knowledge. |
 | `goto` | Left in ANIM (`AnimNew`), COLLIDE (`GetFwdDist`), FINAL (`JaffarGoToPos0`) and XLATGRAF (error exits). | Every plain form tried so far changes the code; ANIM's and XLATGRAF's are ordinary clean-up exits. |

@@ -24,6 +24,7 @@ from pathlib import Path
 from assembler import verify_assembler
 from common import ROOT, project_path, read_json, require, sha
 from compiler import CompileError, compile_c, header_pins, load_lock
+from omf import OmfReader
 from oracle import Oracle
 
 PLAN = ROOT / "layout/link-plan.json"
@@ -74,6 +75,7 @@ def build(name, module, out):
     if name.startswith("link:"):
         row = next(m for m in read_json(ROOT / "link/modules.json") if m["name"] == name[5:])
         source = project_path(row["source"]).read_bytes()
+        require(sha(source) == row.get("source_sha256"), f"Link module changed without its pin: {name}")
     else:
         row = read_json(ROOT / f"recipes/{name}.json")
         source = project_path(row["source"]).read_bytes()
@@ -84,7 +86,7 @@ def build(name, module, out):
     key = sha(json.dumps([sha(source), row["profile"], row.get("flags"), module, language, pins]).encode())[:24]
     cached = out / "cache" / f"{key}.obj"
     if cached.is_file():
-        return cached.read_bytes()
+        return no_link_code(name, cached.read_bytes())
     work = out / "compile" / re.sub(r"\W", "_", name)
     if language == "asm":
         data = assemble(source, module, work, row["profile"])
@@ -95,6 +97,17 @@ def build(name, module, out):
         data = result.obj_bytes
     cached.parent.mkdir(parents=True, exist_ok=True)
     cached.write_bytes(data)
+    return no_link_code(name, data)
+
+
+def no_link_code(name, data):
+    """`link/` modules supply data and names only: an initialized byte in a CODE-class segment would be code that no
+    accepted component owns."""
+    if name.startswith("link:"):
+        module = OmfReader().read(data, name)
+        code = [d["name"] for d in module.segment_defs if d["class"].upper().endswith("CODE")
+                and any(e > s for s, e in module.initialized_ranges.get(d["name"], []))]
+        require(not code, f"{name} initializes code segments {code}")
     return data
 
 

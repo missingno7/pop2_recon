@@ -52,6 +52,18 @@ class LinkPlanTests(unittest.TestCase):
         self.assertEqual(len(files), len(set(files)))
         self.assertTrue(all(f.replace("_", "").isalnum() and f == f.upper() and len(f) <= 8 for f in files))
 
+    def test_link_modules_are_pinned_and_hold_no_code(self):
+        for row in read_json(ROOT / "link/modules.json"):
+            self.assertEqual(whole_link.sha((ROOT / row["source"]).read_bytes()), row["source_sha256"], row["name"])
+        work = ROOT / "build/workers/tests/whole_link_link_code"
+        shutil.rmtree(work, ignore_errors=True)
+        work.mkdir(parents=True)
+        source = b"T_TEXT SEGMENT BYTE PUBLIC 'CODE'\r\n    DB 0C3h\r\nT_TEXT ENDS\r\nEND\r\n"
+        data = whole_link.assemble(source, "T", work, "masm510")
+        self.assertEqual(whole_link.no_link_code("prince/prince", data), data)
+        with self.assertRaisesRegex(ValueError, "initializes code segments"):
+            whole_link.no_link_code("link:t", data)
+
     def test_link_needs_no_forced_or_generated_symbols(self):
         self.assertFalse({"force", "fills", "variables"} & set(self.plan))
         self.assertFalse(hasattr(whole_link, "variables"))

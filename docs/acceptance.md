@@ -117,7 +117,7 @@ bytes compare literally, except for these fixup fields:
   a DGROUP member and equal `P + A`; any other frame would write `A` alone and
   is refused. The placement is checked:
   - an initialized segment's bytes equal the original DGROUP bytes at `P`. The
-    C runtime reloads DS with the relocated paragraph `30f3` before `main`, so
+    C runtime reloads DS with the relocated paragraph `3302` before `main`, so
     DGROUP's initialized data lives in the preloaded overlay 17. The binding names
     that paragraph (`dgroup_segment`, grounded by an original relocated word
     storing it). The compared range may contain no relocated word;
@@ -275,10 +275,9 @@ protect publication and reporting; they grant no additional code or binding proo
 `tools/runtime.py` separately verifies pinned historical library members. Each
 recipe hashes the independent library archive and entire OMF member, owns the
 full initialized CODE segment, and checks declarations, original bytes and
-fixup/relocation obligations. Nineteen relocation-free members cover 1,130 bytes; the
-13-byte close and 23-byte medium-model open members additionally verify external
-near equations against independent zero-owned provider context. These twenty-one
-members cover 1,166 bytes as PINNED_RUNTIME, separate from reconstructed C or ASM.
+fixup/relocation obligations. Of the 86 members now pinned, 29 are relocation-free (1,672 bytes), 2 use near equations
+against independent zero-owned provider context (36 bytes), 50 are symbolic (6,813 bytes) and 5 are
+RTLink manager members (3,801 bytes): 12,322 bytes as PINNED_RUNTIME, separate from reconstructed C or ASM.
 Partial startup/provider
 signatures remain evidence only and contribute no accepted bytes. Runtime
 publication uses `tools/pin_runtime.py` with a reviewed worker submission and
@@ -294,7 +293,7 @@ A whole member with fixups and secondary DGROUP storage may instead use the
 [symbolic runtime mode](runtime-fixups.md) (`runtime-symbolic-v1`): every field is
 computed from pinned runtime providers, a witnessed CODE frame, the grounded DGROUP
 paragraph, completely compared DGROUP placements and absolute library publics, with an
-exact relocation bijection. Eighteen members (2,529 bytes) are pinned this way.
+exact relocation bijection. Fifty members (6,813 bytes) are pinned this way.
 
 `tools/runtime_scan.py` supplies diagnostic whole-member candidates. It reads
 page-aligned members before the archive dictionary, requires one complete CODE
@@ -309,7 +308,7 @@ CODE_EXACT means the recorded compiler/profile reproduces the complete reviewed
 component code with its proven fixup obligations. It does not establish original
 translation-unit membership, historical object-record identity, natural final
 placement, library order, overlay vectors or whole RTLink closure. Those remain
-separate structural proof. No hybrid executable is constructed in this bootstrap.
+separate structural proof. `tools/whole_link.py` links all accepted components, and the whole image (280,476 of 280,476 bytes) equals the original; only the order of the relocation records differs.
 
 The same complete-segment gate supports reconstructed ASM through
 `tools/assembler.py`. `masm510` pins Microsoft MASM 5.10 and the runner;
@@ -322,10 +321,10 @@ An odd-length segment is valid when its entire initialized extent matches the
 independently reviewed target. Original source language and assembler revision
 remain evidence-qualified claims separate from this component proof.
 
-The final overlay is physically 21,103 bytes although its descriptor allocates
-21,104 paragraph bytes. The guarded profile records one absent terminal byte;
+The final overlay is physically 20,735 bytes although its descriptor allocates
+20,736 paragraph bytes. The guarded profile records one absent terminal byte;
 oracle extraction neither reads past EOF nor supplies a synthesized zero. The
-three file bytes before overlay 2 relocations remain unowned alignment debt.
+five file bytes before overlay 2 relocations remain unowned alignment debt.
 
 Source semantics, game/runtime classification, names and original build/version
 are evidence-qualified claims independent of byte equality. Compiler probes can
@@ -382,9 +381,9 @@ Towns build's debug data names every module's source file, and evidence/modules.
 pairs DOS entries with those modules. `tools/origin.py` refuses an ASM claim (in
 promote.py, promote_group.py and validate.py) whose target is paired with an FM `.C`
 module. A C-origin routine must be reconstructed as C. evidence/asm-origin-audit.json
-lists the 12 existing C-origin MASM owners as debt. They stay accepted only until C
-reconstructions replace them at the same entries, because many groups ground calls on
-them. It also lists the FM-confirmed genuine assembly. ASM owners without an FM pair
+records no C-origin debt (`c_origin_debt` is 0) and lists the FM-confirmed genuine assembly,
+the 12 `dos_native_asm` routines and the 22 `hypothesis_debt` MASM owners that are still to be
+rebuilt as C or given decisive evidence. ASM owners without an FM pair
 (DOS-only platform code) are under source-language review.
 
 Revision after the byte-level review (evidence/asm-origin-review.json). The DOS bytes are the
