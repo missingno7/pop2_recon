@@ -60,7 +60,13 @@ Facts the link settled:
 - `expand.asm` (7,317 bytes at root 23140) is pulled in by the compressed sections. The shipped 6.10 member differs in two
   immediates (+1c27, +1c37) and `rtcommon` is 467 bytes instead of 495: the original used another RTLUTILS.LIB revision.
   6.10's READ.ME dates the shell-out feature to 6.01, and the original `rtcommon` has no `$$RTL_SHELL_EVENT`: most likely version 6.00.
-  Both members are now rebuilt (docs/runtime-fixups.md "Rebuilt manager modules") and take the members' places in the link.
+  Both members are now rebuilt (docs/runtime-fixups.md "Rebuilt manager modules"). `tools/whole_link.py` builds RTLUTILS.LIB
+  from the shipped 6.10 one with the pinned MSC 5.10 LIB (no byte splice): LIB appends a replaced module, and the linker takes
+  library members in library order, so the members from `rtcommon` on are deleted and added again in their original order
+  (a plain `LIB RTLUTILS -+RTCOMMON -+EXPAND;` moves root code from 140335 on and loses 5,358 image bytes). The library
+  dictionary then lists the rebuilt modules' publics, not the shipped `$$RTL_SHELL_EVENT`.
+  `python tools/whole_link.py --build-only` compiles and links POP.EXE and POP.MAP without reading the original EXE;
+  `--check` (the default comparison) is the separate verification step.
 
 Every variable is placed by the link itself (2026-11-24): the modules define their statics, communals and initialized data,
 RTLink orders the communals (docs/dgroup-binding.md "Communal definitions"), and all 188 grounded DGROUP addresses come out
