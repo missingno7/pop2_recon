@@ -1,123 +1,1024 @@
-; Built-in system font (resident catalog record FONT 0, 5F7h bytes).
+; Built-in system font: resident catalog record FONT 0 (1527 bytes).
+;
+; Layout (read by DRAW_COUNTED_TEXT and MEASURE_COUNTED_TEXT):
+;   DB first_char, last_char
+;   DW ascent, descent, line_gap, letter_spacing
+;   DW glyph offset from the start of the font, one per character first_char..last_char
+;   glyphs: DW height, width, row_bytes, then height rows of row_bytes bitmap bytes (leftmost pixel = bit 7).
+; width is the pen advance (before letter_spacing); a glyph of height 0 only advances (the space).
+; Characters 1Bh..1Dh are key caps that the dialog buttons print after their label, 1Eh and 1Fh are symbols.
+
+GLYPH MACRO height, width, row_bytes
+    DW height, width, row_bytes
+ENDM
 
 FONT_FAR SEGMENT PARA PUBLIC 'FAR_DATA'
 PUBLIC SYSTEM_FONT
 SYSTEM_FONT LABEL BYTE
-    DB 01Bh, 07Eh, 7, 0, 2, 0, 1, 0, 1, 0, 0D2h, 0, 0F0h, 0, 4, 1
-    DB 022h, 1, 02Fh, 1, 03Ch, 1, 042h, 1, 04Fh, 1, 058h, 1, 064h, 1, 071h, 1
-    DB 07Eh, 1, 08Bh, 1, 094h, 1, 0A1h, 1, 0AEh, 1, 0BAh, 1, 0C6h, 1, 0D4h, 1
-    DB 0DEh, 1, 0EBh, 1, 0F8h, 1, 5, 2, 012h, 2, 01Fh, 2, 02Ch, 2, 039h, 2
-    DB 046h, 2, 053h, 2, 060h, 2, 06Dh, 2, 07Ah, 2, 086h, 2, 094h, 2, 0A1h, 2
-    DB 0ACh, 2, 0B9h, 2, 0C6h, 2, 0D3h, 2, 0E0h, 2, 0EDh, 2, 0FAh, 2, 7, 3
-    DB 014h, 3, 021h, 3, 02Eh, 3, 03Bh, 3, 048h, 3, 055h, 3, 062h, 3, 06Fh, 3
-    DB 07Ch, 3, 089h, 3, 096h, 3, 0A3h, 3, 0B0h, 3, 0BDh, 3, 0CAh, 3, 0D7h, 3
-    DB 0E4h, 3, 0F1h, 3, 0FEh, 3, 00Bh, 4, 018h, 4, 025h, 4, 032h, 4, 03Fh, 4
-    DB 04Ch, 4, 055h, 4, 063h, 4, 06Ch, 4, 079h, 4, 086h, 4, 093h, 4, 0A0h, 4
-    DB 0ADh, 4, 0BAh, 4, 0C9h, 4, 0D6h, 4, 0E3h, 4, 0F2h, 4, 0FFh, 4, 00Ch, 5
-    DB 019h, 5, 026h, 5, 033h, 5, 042h, 5, 051h, 5, 05Eh, 5, 06Bh, 5, 078h, 5
-    DB 085h, 5, 092h, 5, 09Fh, 5, 0ACh, 5, 0BBh, 5, 0C8h, 5, 0D5h, 5, 0E2h, 5
-    DB 0EFh, 5, 8, 0, 011h, 0, 3, 0, 07Fh, 0FFh, 0, 0C6h, 073h, 080h, 0DDh, 0ADh
-    DB 080h, 0CEh, 0EFh, 080h, 0DFh, 06Fh, 080h, 0DDh, 0ADh, 080h, 0C6h, 073h, 080h, 07Fh, 0FFh, 0
-    DB 8, 0, 010h, 0, 2, 0, 07Fh, 0FEh, 0CDh, 0C7h, 0B5h, 0EFh, 0B5h, 0EFh, 085h, 0EFh
-    DB 0B5h, 0EFh, 0B4h, 06Fh, 8, 0, 013h, 0, 3, 0, 07Fh, 0FFh, 0C0h, 0CCh, 046h, 0E0h
-    DB 0B6h, 0DAh, 0E0h, 0BEh, 0DAh, 0E0h, 0BEh, 0C6h, 0E0h, 0B6h, 0DAh, 0E0h, 0CEh, 0DAh, 020h, 07Fh
-    DB 0FFh, 0C0h, 7, 0, 7, 0, 1, 0, 0, 6, 00Ch, 0D8h, 0F0h, 0E0h, 0C0h, 7
-    DB 0, 7, 0, 1, 0, 0, 0, 070h, 0C4h, 0CCh, 08Ch, 038h, 0, 0, 3, 0
-    DB 0, 0, 7, 0, 2, 0, 1, 0, 0C0h, 0C0h, 0C0h, 0C0h, 0C0h, 0, 0C0h, 3
-    DB 0, 5, 0, 1, 0, 0D8h, 0D8h, 0D8h, 6, 0, 7, 0, 1, 0, 0, 06Ch
-    DB 0FEh, 06Ch, 0FEh, 06Ch, 7, 0, 7, 0, 1, 0, 010h, 07Ch, 0D0h, 07Ch, 016h, 07Ch
-    DB 010h, 7, 0, 8, 0, 1, 0, 0C3h, 0C6h, 00Ch, 018h, 030h, 063h, 0C3h, 7, 0
-    DB 8, 0, 1, 0
-    DB '8l8z'
-    DB 0CCh, 0CEh, 07Bh, 3, 0, 3, 0, 1, 0, 060h, 060h, 0C0h, 7, 0, 4, 0
-    DB 1, 0, 030h, 060h, 0C0h, 0C0h, 0C0h, 060h, 030h, 7, 0, 4, 0, 1, 0, 0C0h
-    DB '`000`'
-    DB 0C0h, 6, 0, 7, 0, 1, 0, 0, 06Ch, 038h, 0FEh, 038h, 06Ch, 6, 0, 6
-    DB 0, 1, 0, 0, 030h, 030h, 0FCh, 030h, 030h, 8, 0, 3, 0, 1, 0, 0
-    DB 0, 0, 0, 0, 060h, 060h, 0C0h, 4, 0, 4, 0, 1, 0, 0, 0, 0
-    DB 0F0h, 7, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0C0h, 0C0h, 7, 0
-    DB 8, 0, 1, 0, 3, 6, 00Ch, 018h, 030h, 060h, 0C0h, 7, 0, 6, 0, 1
-    DB 0, 078h, 0CCh, 0CCh, 0CCh, 0CCh, 0CCh, 078h, 7, 0, 6, 0, 1, 0, 030h, 070h
-    DB 0F0h
-    DB '000'
-    DB 0FCh, 7, 0, 6, 0, 1, 0, 078h, 0CCh, 00Ch, 018h, 030h, 060h, 0FCh, 7, 0
-    DB 6, 0, 1, 0, 078h, 0CCh, 00Ch, 018h, 00Ch, 0CCh, 078h, 7, 0, 7, 0, 1
-    DB 0, 01Ch, 03Ch, 06Ch, 0CCh, 0FEh, 00Ch, 00Ch, 7, 0, 6, 0, 1, 0, 0F8h, 0C0h
-    DB 0C0h, 0F8h, 00Ch, 00Ch, 0F8h, 7, 0, 6, 0, 1, 0, 078h, 0C0h, 0C0h, 0F8h, 0CCh
-    DB 0CCh, 078h, 7, 0, 6, 0, 1, 0, 0FCh, 00Ch, 018h
-    DB '0000'
-    DB 7, 0, 6, 0, 1, 0, 078h, 0CCh, 0CCh, 078h, 0CCh, 0CCh, 078h, 7, 0, 6
-    DB 0, 1, 0, 078h, 0CCh, 0CCh, 07Ch, 00Ch, 0CCh, 078h, 6, 0, 2, 0, 1, 0
-    DB 0, 0C0h, 0C0h, 0, 0C0h, 0C0h, 8, 0, 3, 0, 1, 0, 0, 060h, 060h, 0
-    DB 0, 060h, 060h, 0C0h, 7, 0, 5, 0, 1, 0, 018h, 030h, 060h, 0C0h, 060h, 030h
-    DB 018h, 5, 0, 4, 0, 1, 0, 0, 0, 0F0h, 0, 0F0h, 7, 0, 5, 0
-    DB 1, 0, 0C0h, 060h, 030h, 018h, 030h, 060h, 0C0h, 7, 0, 6, 0, 1, 0, 078h
-    DB 0CCh, 00Ch, 018h, 030h, 0, 030h, 7, 0, 6, 0, 1, 0, 078h, 0CCh, 0DCh, 0DCh
-    DB 0D8h, 0C0h, 078h, 7, 0, 6, 0, 1, 0, 078h, 0CCh, 0CCh, 0FCh, 0CCh, 0CCh, 0CCh
-    DB 7, 0, 6, 0, 1, 0, 0F8h, 0CCh, 0CCh, 0F8h, 0CCh, 0CCh, 0F8h, 7, 0, 6
-    DB 0, 1, 0, 078h, 0CCh, 0C0h, 0C0h, 0C0h, 0CCh, 078h, 7, 0, 6, 0, 1, 0
-    DB 0F8h, 0CCh, 0CCh, 0CCh, 0CCh, 0CCh, 0F8h, 7, 0, 5, 0, 1, 0, 0F8h, 0C0h, 0C0h
-    DB 0F0h, 0C0h, 0C0h, 0F8h, 7, 0, 5, 0, 1, 0, 0F8h, 0C0h, 0C0h, 0F0h, 0C0h, 0C0h
-    DB 0C0h, 7, 0, 6, 0, 1, 0, 078h, 0CCh, 0C0h, 0DCh, 0CCh, 0CCh, 078h, 7, 0
-    DB 6, 0, 1, 0, 0CCh, 0CCh, 0CCh, 0FCh, 0CCh, 0CCh, 0CCh, 7, 0, 4, 0, 1
-    DB 0, 0F0h
-    DB '`````'
-    DB 0F0h, 7, 0, 6, 0, 1, 0, 00Ch, 00Ch, 00Ch, 00Ch, 00Ch, 0CCh, 078h, 7, 0
-    DB 7, 0, 1, 0, 0C6h, 0CCh, 0D8h, 0F0h, 0D8h, 0CCh, 0C6h, 7, 0, 5, 0, 1
-    DB 0, 0C0h, 0C0h, 0C0h, 0C0h, 0C0h, 0C0h, 0F8h, 7, 0, 8, 0, 1, 0, 0C3h, 0E7h
-    DB 0FFh, 0DBh, 0C3h, 0C3h, 0C3h, 7, 0, 6, 0, 1, 0, 0CCh, 0CCh, 0ECh, 0FCh, 0DCh
-    DB 0CCh, 0CCh, 7, 0, 6, 0, 1, 0, 078h, 0CCh, 0CCh, 0CCh, 0CCh, 0CCh, 078h, 7
-    DB 0, 6, 0, 1, 0, 0F8h, 0CCh, 0CCh, 0F8h, 0C0h, 0C0h, 0C0h, 7, 0, 6, 0
-    DB 1, 0, 078h, 0CCh, 0CCh, 0CCh, 0CCh, 0D8h, 06Ch, 7, 0, 6, 0, 1, 0, 0F8h
-    DB 0CCh, 0CCh, 0F8h, 0D8h, 0CCh, 0CCh, 7, 0, 6, 0, 1, 0, 078h, 0CCh, 0C0h, 078h
-    DB 00Ch, 0CCh, 078h, 7, 0, 6, 0, 1, 0, 0FCh
-    DB '000000'
-    DB 7, 0, 6, 0, 1, 0, 0CCh, 0CCh, 0CCh, 0CCh, 0CCh, 0CCh, 07Ch, 7, 0, 6
-    DB 0, 1, 0, 0CCh, 0CCh, 0CCh, 0CCh, 0CCh, 078h, 030h, 7, 0, 8, 0, 1, 0
-    DB 0C3h, 0C3h, 0C3h, 0DBh, 0FFh, 0E7h, 0C3h, 7, 0, 6, 0, 1, 0, 0CCh, 0CCh
-    DB 'x0x'
-    DB 0CCh, 0CCh, 7, 0, 6, 0, 1, 0, 0CCh, 0CCh, 0CCh
-    DB 'x000'
-    DB 7, 0, 8, 0, 1, 0, 0FFh, 6, 00Ch, 018h, 030h, 060h, 0FFh, 7, 0, 4
-    DB 0, 1, 0, 0F0h, 0C0h, 0C0h, 0C0h, 0C0h, 0C0h, 0F0h, 7, 0, 8, 0, 1, 0
-    DB 0C0h, 060h, 030h, 018h, 00Ch, 6, 3, 7, 0, 4, 0, 1, 0, 0F0h
-    DB '00000'
-    DB 0F0h, 3, 0, 6, 0, 1, 0, 030h, 078h, 0CCh, 8, 0, 6, 0, 1, 0
-    DB 0, 0, 0, 0, 0, 0, 0, 0FCh, 3, 0, 4, 0, 1, 0, 0C0h, 060h
-    DB 030h, 7, 0, 6, 0, 1, 0, 0, 0, 078h, 00Ch, 07Ch, 0CCh, 07Ch, 7, 0
-    DB 6, 0, 1, 0, 0C0h, 0C0h, 0F8h, 0CCh, 0CCh, 0CCh, 0F8h, 7, 0, 6, 0, 1
-    DB 0, 0, 0, 078h, 0CCh, 0C0h, 0CCh, 078h, 7, 0, 6, 0, 1, 0, 00Ch, 00Ch
-    DB 07Ch, 0CCh, 0CCh, 0CCh, 07Ch, 7, 0, 6, 0, 1, 0, 0, 0, 078h, 0CCh, 0FCh
-    DB 0C0h, 07Ch, 7, 0, 5, 0, 1, 0, 038h, 060h, 0F8h
-    DB '````'
-    DB 9, 0, 6, 0, 1, 0, 0, 0, 078h, 0CCh, 0CCh, 0CCh, 07Ch, 00Ch, 078h, 7
-    DB 0, 6, 0, 1, 0, 0C0h, 0C0h, 0F8h, 0CCh, 0CCh, 0CCh, 0CCh, 7, 0, 2, 0
-    DB 1, 0, 0C0h, 0, 0C0h, 0C0h, 0C0h, 0C0h, 0C0h, 9, 0, 4, 0, 1, 0, 030h
-    DB 0
-    DB '000000'
-    DB 0E0h, 7, 0, 6, 0, 1, 0, 0C0h, 0C0h, 0CCh, 0D8h, 0F0h, 0D8h, 0CCh, 7, 0
-    DB 2, 0, 1, 0, 0C0h, 0C0h, 0C0h, 0C0h, 0C0h, 0C0h, 0C0h, 7, 0, 8, 0, 1
-    DB 0, 0, 0, 0FEh, 0DBh, 0DBh, 0DBh, 0DBh, 7, 0, 6, 0, 1, 0, 0, 0
-    DB 0F8h, 0CCh, 0CCh, 0CCh, 0CCh, 7, 0, 6, 0, 1, 0, 0, 0, 078h, 0CCh, 0CCh
-    DB 0CCh, 078h, 9, 0, 6, 0, 1, 0, 0, 0, 0F8h, 0CCh, 0CCh, 0CCh, 0F8h, 0C0h
-    DB 0C0h, 9, 0, 6, 0, 1, 0, 0, 0, 078h, 0CCh, 0CCh, 0CCh, 07Ch, 00Ch, 00Ch
-    DB 7, 0, 6, 0, 1, 0, 0, 0, 078h, 0CCh, 0C0h, 0C0h, 0C0h, 7, 0, 6
-    DB 0, 1, 0, 0, 0, 078h, 0C0h, 078h, 00Ch, 0F8h, 7, 0, 5, 0, 1, 0
-    DB 060h, 060h, 0F8h
-    DB '```8'
-    DB 7, 0, 6, 0, 1, 0, 0, 0, 0CCh, 0CCh, 0CCh, 0CCh, 07Ch, 7, 0, 6
-    DB 0, 1, 0, 0, 0, 0CCh, 0CCh, 0CCh, 078h, 030h, 7, 0, 8, 0, 1, 0
-    DB 0, 0, 0C3h, 0C3h, 0DBh, 0FFh, 066h, 7, 0, 6, 0, 1, 0, 0, 0, 0CCh
-    DB 'x0x'
-    DB 0CCh, 9, 0, 6, 0, 1, 0, 0, 0, 0CCh, 0CCh, 0CCh, 0CCh, 07Ch, 00Ch, 078h
-    DB 7, 0, 6, 0, 1, 0, 0, 0, 0FCh, 018h, 030h, 060h, 0FCh, 7, 0, 4
-    DB 0, 1, 0
-    DB '0``'
-    DB 0C0h
-    DB '``0'
-    DB 7, 0, 2, 0, 1, 0, 0C0h, 0C0h, 0C0h, 0, 0C0h, 0C0h, 0C0h, 7, 0, 4
-    DB 0, 1, 0, 0C0h
-    DB '``0``'
-    DB 0C0h, 2, 0, 7, 0, 1, 0, 076h, 0DCh
+    DB 01Bh, 07Eh                  ; first and last character
+    DW 7, 2, 1, 1                   ; ascent, descent, line gap, letter spacing
+    DW glyph_1B - SYSTEM_FONT, glyph_1C - SYSTEM_FONT, glyph_1D - SYSTEM_FONT, glyph_1E - SYSTEM_FONT
+    DW glyph_1F - SYSTEM_FONT, glyph_20 - SYSTEM_FONT, glyph_21 - SYSTEM_FONT, glyph_22 - SYSTEM_FONT
+    DW glyph_23 - SYSTEM_FONT, glyph_24 - SYSTEM_FONT, glyph_25 - SYSTEM_FONT, glyph_26 - SYSTEM_FONT
+    DW glyph_27 - SYSTEM_FONT, glyph_28 - SYSTEM_FONT, glyph_29 - SYSTEM_FONT, glyph_2A - SYSTEM_FONT
+    DW glyph_2B - SYSTEM_FONT, glyph_2C - SYSTEM_FONT, glyph_2D - SYSTEM_FONT, glyph_2E - SYSTEM_FONT
+    DW glyph_2F - SYSTEM_FONT, glyph_30 - SYSTEM_FONT, glyph_31 - SYSTEM_FONT, glyph_32 - SYSTEM_FONT
+    DW glyph_33 - SYSTEM_FONT, glyph_34 - SYSTEM_FONT, glyph_35 - SYSTEM_FONT, glyph_36 - SYSTEM_FONT
+    DW glyph_37 - SYSTEM_FONT, glyph_38 - SYSTEM_FONT, glyph_39 - SYSTEM_FONT, glyph_3A - SYSTEM_FONT
+    DW glyph_3B - SYSTEM_FONT, glyph_3C - SYSTEM_FONT, glyph_3D - SYSTEM_FONT, glyph_3E - SYSTEM_FONT
+    DW glyph_3F - SYSTEM_FONT, glyph_40 - SYSTEM_FONT, glyph_41 - SYSTEM_FONT, glyph_42 - SYSTEM_FONT
+    DW glyph_43 - SYSTEM_FONT, glyph_44 - SYSTEM_FONT, glyph_45 - SYSTEM_FONT, glyph_46 - SYSTEM_FONT
+    DW glyph_47 - SYSTEM_FONT, glyph_48 - SYSTEM_FONT, glyph_49 - SYSTEM_FONT, glyph_4A - SYSTEM_FONT
+    DW glyph_4B - SYSTEM_FONT, glyph_4C - SYSTEM_FONT, glyph_4D - SYSTEM_FONT, glyph_4E - SYSTEM_FONT
+    DW glyph_4F - SYSTEM_FONT, glyph_50 - SYSTEM_FONT, glyph_51 - SYSTEM_FONT, glyph_52 - SYSTEM_FONT
+    DW glyph_53 - SYSTEM_FONT, glyph_54 - SYSTEM_FONT, glyph_55 - SYSTEM_FONT, glyph_56 - SYSTEM_FONT
+    DW glyph_57 - SYSTEM_FONT, glyph_58 - SYSTEM_FONT, glyph_59 - SYSTEM_FONT, glyph_5A - SYSTEM_FONT
+    DW glyph_5B - SYSTEM_FONT, glyph_5C - SYSTEM_FONT, glyph_5D - SYSTEM_FONT, glyph_5E - SYSTEM_FONT
+    DW glyph_5F - SYSTEM_FONT, glyph_60 - SYSTEM_FONT, glyph_61 - SYSTEM_FONT, glyph_62 - SYSTEM_FONT
+    DW glyph_63 - SYSTEM_FONT, glyph_64 - SYSTEM_FONT, glyph_65 - SYSTEM_FONT, glyph_66 - SYSTEM_FONT
+    DW glyph_67 - SYSTEM_FONT, glyph_68 - SYSTEM_FONT, glyph_69 - SYSTEM_FONT, glyph_6A - SYSTEM_FONT
+    DW glyph_6B - SYSTEM_FONT, glyph_6C - SYSTEM_FONT, glyph_6D - SYSTEM_FONT, glyph_6E - SYSTEM_FONT
+    DW glyph_6F - SYSTEM_FONT, glyph_70 - SYSTEM_FONT, glyph_71 - SYSTEM_FONT, glyph_72 - SYSTEM_FONT
+    DW glyph_73 - SYSTEM_FONT, glyph_74 - SYSTEM_FONT, glyph_75 - SYSTEM_FONT, glyph_76 - SYSTEM_FONT
+    DW glyph_77 - SYSTEM_FONT, glyph_78 - SYSTEM_FONT, glyph_79 - SYSTEM_FONT, glyph_7A - SYSTEM_FONT
+    DW glyph_7B - SYSTEM_FONT, glyph_7C - SYSTEM_FONT, glyph_7D - SYSTEM_FONT, glyph_7E - SYSTEM_FONT
+
+glyph_1B LABEL BYTE   ; 1Bh ESC key cap
+    GLYPH 8, 17, 3
+    DB 01111111b, 11111111b, 00000000b
+    DB 11000110b, 01110011b, 10000000b
+    DB 11011101b, 10101101b, 10000000b
+    DB 11001110b, 11101111b, 10000000b
+    DB 11011111b, 01101111b, 10000000b
+    DB 11011101b, 10101101b, 10000000b
+    DB 11000110b, 01110011b, 10000000b
+    DB 01111111b, 11111111b, 00000000b
+
+glyph_1C LABEL BYTE   ; 1Ch Enter key cap
+    GLYPH 8, 16, 2   ; sic: height 8 but only 7 rows are stored (as in the original bytes); the next bytes are glyph_1D's header
+    DB 01111111b, 11111110b
+    DB 11001101b, 11000111b
+    DB 10110101b, 11101111b
+    DB 10110101b, 11101111b
+    DB 10000101b, 11101111b
+    DB 10110101b, 11101111b
+    DB 10110100b, 01101111b
+
+glyph_1D LABEL BYTE   ; 1Dh Ctrl key cap
+    GLYPH 8, 19, 3
+    DB 01111111b, 11111111b, 11000000b
+    DB 11001100b, 01000110b, 11100000b
+    DB 10110110b, 11011010b, 11100000b
+    DB 10111110b, 11011010b, 11100000b
+    DB 10111110b, 11000110b, 11100000b
+    DB 10110110b, 11011010b, 11100000b
+    DB 11001110b, 11011010b, 00100000b
+    DB 01111111b, 11111111b, 11000000b
+
+glyph_1E LABEL BYTE   ; 1Eh check mark
+    GLYPH 7, 7, 1
+    DB 00000000b
+    DB 00000110b
+    DB 00001100b
+    DB 11011000b
+    DB 11110000b
+    DB 11100000b
+    DB 11000000b
+
+glyph_1F LABEL BYTE   ; 1Fh bullet
+    GLYPH 7, 7, 1
+    DB 00000000b
+    DB 00000000b
+    DB 01110000b
+    DB 11000100b
+    DB 11001100b
+    DB 10001100b
+    DB 00111000b
+
+glyph_20 LABEL BYTE   ; 20h ' '
+    GLYPH 0, 3, 0
+
+glyph_21 LABEL BYTE   ; 21h '!'
+    GLYPH 7, 2, 1
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+    DB 00000000b
+    DB 11000000b
+
+glyph_22 LABEL BYTE   ; 22h '"'
+    GLYPH 3, 5, 1
+    DB 11011000b
+    DB 11011000b
+    DB 11011000b
+
+glyph_23 LABEL BYTE   ; 23h '#'
+    GLYPH 6, 7, 1
+    DB 00000000b
+    DB 01101100b
+    DB 11111110b
+    DB 01101100b
+    DB 11111110b
+    DB 01101100b
+
+glyph_24 LABEL BYTE   ; 24h '$'
+    GLYPH 7, 7, 1
+    DB 00010000b
+    DB 01111100b
+    DB 11010000b
+    DB 01111100b
+    DB 00010110b
+    DB 01111100b
+    DB 00010000b
+
+glyph_25 LABEL BYTE   ; 25h '%'
+    GLYPH 7, 8, 1
+    DB 11000011b
+    DB 11000110b
+    DB 00001100b
+    DB 00011000b
+    DB 00110000b
+    DB 01100011b
+    DB 11000011b
+
+glyph_26 LABEL BYTE   ; 26h '&'
+    GLYPH 7, 8, 1
+    DB 00111000b
+    DB 01101100b
+    DB 00111000b
+    DB 01111010b
+    DB 11001100b
+    DB 11001110b
+    DB 01111011b
+
+glyph_27 LABEL BYTE   ; 27h apostrophe
+    GLYPH 3, 3, 1
+    DB 01100000b
+    DB 01100000b
+    DB 11000000b
+
+glyph_28 LABEL BYTE   ; 28h '('
+    GLYPH 7, 4, 1
+    DB 00110000b
+    DB 01100000b
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+    DB 01100000b
+    DB 00110000b
+
+glyph_29 LABEL BYTE   ; 29h ')'
+    GLYPH 7, 4, 1
+    DB 11000000b
+    DB 01100000b
+    DB 00110000b
+    DB 00110000b
+    DB 00110000b
+    DB 01100000b
+    DB 11000000b
+
+glyph_2A LABEL BYTE   ; 2Ah '*'
+    GLYPH 6, 7, 1
+    DB 00000000b
+    DB 01101100b
+    DB 00111000b
+    DB 11111110b
+    DB 00111000b
+    DB 01101100b
+
+glyph_2B LABEL BYTE   ; 2Bh '+'
+    GLYPH 6, 6, 1
+    DB 00000000b
+    DB 00110000b
+    DB 00110000b
+    DB 11111100b
+    DB 00110000b
+    DB 00110000b
+
+glyph_2C LABEL BYTE   ; 2Ch ','
+    GLYPH 8, 3, 1
+    DB 00000000b
+    DB 00000000b
+    DB 00000000b
+    DB 00000000b
+    DB 00000000b
+    DB 01100000b
+    DB 01100000b
+    DB 11000000b
+
+glyph_2D LABEL BYTE   ; 2Dh '-'
+    GLYPH 4, 4, 1
+    DB 00000000b
+    DB 00000000b
+    DB 00000000b
+    DB 11110000b
+
+glyph_2E LABEL BYTE   ; 2Eh '.'
+    GLYPH 7, 2, 1
+    DB 00000000b
+    DB 00000000b
+    DB 00000000b
+    DB 00000000b
+    DB 00000000b
+    DB 11000000b
+    DB 11000000b
+
+glyph_2F LABEL BYTE   ; 2Fh '/'
+    GLYPH 7, 8, 1
+    DB 00000011b
+    DB 00000110b
+    DB 00001100b
+    DB 00011000b
+    DB 00110000b
+    DB 01100000b
+    DB 11000000b
+
+glyph_30 LABEL BYTE   ; 30h '0'
+    GLYPH 7, 6, 1
+    DB 01111000b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 01111000b
+
+glyph_31 LABEL BYTE   ; 31h '1'
+    GLYPH 7, 6, 1
+    DB 00110000b
+    DB 01110000b
+    DB 11110000b
+    DB 00110000b
+    DB 00110000b
+    DB 00110000b
+    DB 11111100b
+
+glyph_32 LABEL BYTE   ; 32h '2'
+    GLYPH 7, 6, 1
+    DB 01111000b
+    DB 11001100b
+    DB 00001100b
+    DB 00011000b
+    DB 00110000b
+    DB 01100000b
+    DB 11111100b
+
+glyph_33 LABEL BYTE   ; 33h '3'
+    GLYPH 7, 6, 1
+    DB 01111000b
+    DB 11001100b
+    DB 00001100b
+    DB 00011000b
+    DB 00001100b
+    DB 11001100b
+    DB 01111000b
+
+glyph_34 LABEL BYTE   ; 34h '4'
+    GLYPH 7, 7, 1
+    DB 00011100b
+    DB 00111100b
+    DB 01101100b
+    DB 11001100b
+    DB 11111110b
+    DB 00001100b
+    DB 00001100b
+
+glyph_35 LABEL BYTE   ; 35h '5'
+    GLYPH 7, 6, 1
+    DB 11111000b
+    DB 11000000b
+    DB 11000000b
+    DB 11111000b
+    DB 00001100b
+    DB 00001100b
+    DB 11111000b
+
+glyph_36 LABEL BYTE   ; 36h '6'
+    GLYPH 7, 6, 1
+    DB 01111000b
+    DB 11000000b
+    DB 11000000b
+    DB 11111000b
+    DB 11001100b
+    DB 11001100b
+    DB 01111000b
+
+glyph_37 LABEL BYTE   ; 37h '7'
+    GLYPH 7, 6, 1
+    DB 11111100b
+    DB 00001100b
+    DB 00011000b
+    DB 00110000b
+    DB 00110000b
+    DB 00110000b
+    DB 00110000b
+
+glyph_38 LABEL BYTE   ; 38h '8'
+    GLYPH 7, 6, 1
+    DB 01111000b
+    DB 11001100b
+    DB 11001100b
+    DB 01111000b
+    DB 11001100b
+    DB 11001100b
+    DB 01111000b
+
+glyph_39 LABEL BYTE   ; 39h '9'
+    GLYPH 7, 6, 1
+    DB 01111000b
+    DB 11001100b
+    DB 11001100b
+    DB 01111100b
+    DB 00001100b
+    DB 11001100b
+    DB 01111000b
+
+glyph_3A LABEL BYTE   ; 3Ah ':'
+    GLYPH 6, 2, 1
+    DB 00000000b
+    DB 11000000b
+    DB 11000000b
+    DB 00000000b
+    DB 11000000b
+    DB 11000000b
+
+glyph_3B LABEL BYTE   ; 3Bh ';'
+    GLYPH 8, 3, 1
+    DB 00000000b
+    DB 01100000b
+    DB 01100000b
+    DB 00000000b
+    DB 00000000b
+    DB 01100000b
+    DB 01100000b
+    DB 11000000b
+
+glyph_3C LABEL BYTE   ; 3Ch '<'
+    GLYPH 7, 5, 1
+    DB 00011000b
+    DB 00110000b
+    DB 01100000b
+    DB 11000000b
+    DB 01100000b
+    DB 00110000b
+    DB 00011000b
+
+glyph_3D LABEL BYTE   ; 3Dh '='
+    GLYPH 5, 4, 1
+    DB 00000000b
+    DB 00000000b
+    DB 11110000b
+    DB 00000000b
+    DB 11110000b
+
+glyph_3E LABEL BYTE   ; 3Eh '>'
+    GLYPH 7, 5, 1
+    DB 11000000b
+    DB 01100000b
+    DB 00110000b
+    DB 00011000b
+    DB 00110000b
+    DB 01100000b
+    DB 11000000b
+
+glyph_3F LABEL BYTE   ; 3Fh '?'
+    GLYPH 7, 6, 1
+    DB 01111000b
+    DB 11001100b
+    DB 00001100b
+    DB 00011000b
+    DB 00110000b
+    DB 00000000b
+    DB 00110000b
+
+glyph_40 LABEL BYTE   ; 40h '@'
+    GLYPH 7, 6, 1
+    DB 01111000b
+    DB 11001100b
+    DB 11011100b
+    DB 11011100b
+    DB 11011000b
+    DB 11000000b
+    DB 01111000b
+
+glyph_41 LABEL BYTE   ; 41h 'A'
+    GLYPH 7, 6, 1
+    DB 01111000b
+    DB 11001100b
+    DB 11001100b
+    DB 11111100b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+
+glyph_42 LABEL BYTE   ; 42h 'B'
+    GLYPH 7, 6, 1
+    DB 11111000b
+    DB 11001100b
+    DB 11001100b
+    DB 11111000b
+    DB 11001100b
+    DB 11001100b
+    DB 11111000b
+
+glyph_43 LABEL BYTE   ; 43h 'C'
+    GLYPH 7, 6, 1
+    DB 01111000b
+    DB 11001100b
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+    DB 11001100b
+    DB 01111000b
+
+glyph_44 LABEL BYTE   ; 44h 'D'
+    GLYPH 7, 6, 1
+    DB 11111000b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 11111000b
+
+glyph_45 LABEL BYTE   ; 45h 'E'
+    GLYPH 7, 5, 1
+    DB 11111000b
+    DB 11000000b
+    DB 11000000b
+    DB 11110000b
+    DB 11000000b
+    DB 11000000b
+    DB 11111000b
+
+glyph_46 LABEL BYTE   ; 46h 'F'
+    GLYPH 7, 5, 1
+    DB 11111000b
+    DB 11000000b
+    DB 11000000b
+    DB 11110000b
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+
+glyph_47 LABEL BYTE   ; 47h 'G'
+    GLYPH 7, 6, 1
+    DB 01111000b
+    DB 11001100b
+    DB 11000000b
+    DB 11011100b
+    DB 11001100b
+    DB 11001100b
+    DB 01111000b
+
+glyph_48 LABEL BYTE   ; 48h 'H'
+    GLYPH 7, 6, 1
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 11111100b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+
+glyph_49 LABEL BYTE   ; 49h 'I'
+    GLYPH 7, 4, 1
+    DB 11110000b
+    DB 01100000b
+    DB 01100000b
+    DB 01100000b
+    DB 01100000b
+    DB 01100000b
+    DB 11110000b
+
+glyph_4A LABEL BYTE   ; 4Ah 'J'
+    GLYPH 7, 6, 1
+    DB 00001100b
+    DB 00001100b
+    DB 00001100b
+    DB 00001100b
+    DB 00001100b
+    DB 11001100b
+    DB 01111000b
+
+glyph_4B LABEL BYTE   ; 4Bh 'K'
+    GLYPH 7, 7, 1
+    DB 11000110b
+    DB 11001100b
+    DB 11011000b
+    DB 11110000b
+    DB 11011000b
+    DB 11001100b
+    DB 11000110b
+
+glyph_4C LABEL BYTE   ; 4Ch 'L'
+    GLYPH 7, 5, 1
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+    DB 11111000b
+
+glyph_4D LABEL BYTE   ; 4Dh 'M'
+    GLYPH 7, 8, 1
+    DB 11000011b
+    DB 11100111b
+    DB 11111111b
+    DB 11011011b
+    DB 11000011b
+    DB 11000011b
+    DB 11000011b
+
+glyph_4E LABEL BYTE   ; 4Eh 'N'
+    GLYPH 7, 6, 1
+    DB 11001100b
+    DB 11001100b
+    DB 11101100b
+    DB 11111100b
+    DB 11011100b
+    DB 11001100b
+    DB 11001100b
+
+glyph_4F LABEL BYTE   ; 4Fh 'O'
+    GLYPH 7, 6, 1
+    DB 01111000b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 01111000b
+
+glyph_50 LABEL BYTE   ; 50h 'P'
+    GLYPH 7, 6, 1
+    DB 11111000b
+    DB 11001100b
+    DB 11001100b
+    DB 11111000b
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+
+glyph_51 LABEL BYTE   ; 51h 'Q'
+    GLYPH 7, 6, 1
+    DB 01111000b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 11011000b
+    DB 01101100b
+
+glyph_52 LABEL BYTE   ; 52h 'R'
+    GLYPH 7, 6, 1
+    DB 11111000b
+    DB 11001100b
+    DB 11001100b
+    DB 11111000b
+    DB 11011000b
+    DB 11001100b
+    DB 11001100b
+
+glyph_53 LABEL BYTE   ; 53h 'S'
+    GLYPH 7, 6, 1
+    DB 01111000b
+    DB 11001100b
+    DB 11000000b
+    DB 01111000b
+    DB 00001100b
+    DB 11001100b
+    DB 01111000b
+
+glyph_54 LABEL BYTE   ; 54h 'T'
+    GLYPH 7, 6, 1
+    DB 11111100b
+    DB 00110000b
+    DB 00110000b
+    DB 00110000b
+    DB 00110000b
+    DB 00110000b
+    DB 00110000b
+
+glyph_55 LABEL BYTE   ; 55h 'U'
+    GLYPH 7, 6, 1
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 01111100b
+
+glyph_56 LABEL BYTE   ; 56h 'V'
+    GLYPH 7, 6, 1
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 01111000b
+    DB 00110000b
+
+glyph_57 LABEL BYTE   ; 57h 'W'
+    GLYPH 7, 8, 1
+    DB 11000011b
+    DB 11000011b
+    DB 11000011b
+    DB 11011011b
+    DB 11111111b
+    DB 11100111b
+    DB 11000011b
+
+glyph_58 LABEL BYTE   ; 58h 'X'
+    GLYPH 7, 6, 1
+    DB 11001100b
+    DB 11001100b
+    DB 01111000b
+    DB 00110000b
+    DB 01111000b
+    DB 11001100b
+    DB 11001100b
+
+glyph_59 LABEL BYTE   ; 59h 'Y'
+    GLYPH 7, 6, 1
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 01111000b
+    DB 00110000b
+    DB 00110000b
+    DB 00110000b
+
+glyph_5A LABEL BYTE   ; 5Ah 'Z'
+    GLYPH 7, 8, 1
+    DB 11111111b
+    DB 00000110b
+    DB 00001100b
+    DB 00011000b
+    DB 00110000b
+    DB 01100000b
+    DB 11111111b
+
+glyph_5B LABEL BYTE   ; 5Bh '['
+    GLYPH 7, 4, 1
+    DB 11110000b
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+    DB 11110000b
+
+glyph_5C LABEL BYTE   ; 5Ch '\'
+    GLYPH 7, 8, 1
+    DB 11000000b
+    DB 01100000b
+    DB 00110000b
+    DB 00011000b
+    DB 00001100b
+    DB 00000110b
+    DB 00000011b
+
+glyph_5D LABEL BYTE   ; 5Dh ']'
+    GLYPH 7, 4, 1
+    DB 11110000b
+    DB 00110000b
+    DB 00110000b
+    DB 00110000b
+    DB 00110000b
+    DB 00110000b
+    DB 11110000b
+
+glyph_5E LABEL BYTE   ; 5Eh '^'
+    GLYPH 3, 6, 1
+    DB 00110000b
+    DB 01111000b
+    DB 11001100b
+
+glyph_5F LABEL BYTE   ; 5Fh '_'
+    GLYPH 8, 6, 1
+    DB 00000000b
+    DB 00000000b
+    DB 00000000b
+    DB 00000000b
+    DB 00000000b
+    DB 00000000b
+    DB 00000000b
+    DB 11111100b
+
+glyph_60 LABEL BYTE   ; 60h '`'
+    GLYPH 3, 4, 1
+    DB 11000000b
+    DB 01100000b
+    DB 00110000b
+
+glyph_61 LABEL BYTE   ; 61h 'a'
+    GLYPH 7, 6, 1
+    DB 00000000b
+    DB 00000000b
+    DB 01111000b
+    DB 00001100b
+    DB 01111100b
+    DB 11001100b
+    DB 01111100b
+
+glyph_62 LABEL BYTE   ; 62h 'b'
+    GLYPH 7, 6, 1
+    DB 11000000b
+    DB 11000000b
+    DB 11111000b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 11111000b
+
+glyph_63 LABEL BYTE   ; 63h 'c'
+    GLYPH 7, 6, 1
+    DB 00000000b
+    DB 00000000b
+    DB 01111000b
+    DB 11001100b
+    DB 11000000b
+    DB 11001100b
+    DB 01111000b
+
+glyph_64 LABEL BYTE   ; 64h 'd'
+    GLYPH 7, 6, 1
+    DB 00001100b
+    DB 00001100b
+    DB 01111100b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 01111100b
+
+glyph_65 LABEL BYTE   ; 65h 'e'
+    GLYPH 7, 6, 1
+    DB 00000000b
+    DB 00000000b
+    DB 01111000b
+    DB 11001100b
+    DB 11111100b
+    DB 11000000b
+    DB 01111100b
+
+glyph_66 LABEL BYTE   ; 66h 'f'
+    GLYPH 7, 5, 1
+    DB 00111000b
+    DB 01100000b
+    DB 11111000b
+    DB 01100000b
+    DB 01100000b
+    DB 01100000b
+    DB 01100000b
+
+glyph_67 LABEL BYTE   ; 67h 'g'
+    GLYPH 9, 6, 1
+    DB 00000000b
+    DB 00000000b
+    DB 01111000b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 01111100b
+    DB 00001100b
+    DB 01111000b
+
+glyph_68 LABEL BYTE   ; 68h 'h'
+    GLYPH 7, 6, 1
+    DB 11000000b
+    DB 11000000b
+    DB 11111000b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+
+glyph_69 LABEL BYTE   ; 69h 'i'
+    GLYPH 7, 2, 1
+    DB 11000000b
+    DB 00000000b
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+
+glyph_6A LABEL BYTE   ; 6Ah 'j'
+    GLYPH 9, 4, 1
+    DB 00110000b
+    DB 00000000b
+    DB 00110000b
+    DB 00110000b
+    DB 00110000b
+    DB 00110000b
+    DB 00110000b
+    DB 00110000b
+    DB 11100000b
+
+glyph_6B LABEL BYTE   ; 6Bh 'k'
+    GLYPH 7, 6, 1
+    DB 11000000b
+    DB 11000000b
+    DB 11001100b
+    DB 11011000b
+    DB 11110000b
+    DB 11011000b
+    DB 11001100b
+
+glyph_6C LABEL BYTE   ; 6Ch 'l'
+    GLYPH 7, 2, 1
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+
+glyph_6D LABEL BYTE   ; 6Dh 'm'
+    GLYPH 7, 8, 1
+    DB 00000000b
+    DB 00000000b
+    DB 11111110b
+    DB 11011011b
+    DB 11011011b
+    DB 11011011b
+    DB 11011011b
+
+glyph_6E LABEL BYTE   ; 6Eh 'n'
+    GLYPH 7, 6, 1
+    DB 00000000b
+    DB 00000000b
+    DB 11111000b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+
+glyph_6F LABEL BYTE   ; 6Fh 'o'
+    GLYPH 7, 6, 1
+    DB 00000000b
+    DB 00000000b
+    DB 01111000b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 01111000b
+
+glyph_70 LABEL BYTE   ; 70h 'p'
+    GLYPH 9, 6, 1
+    DB 00000000b
+    DB 00000000b
+    DB 11111000b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 11111000b
+    DB 11000000b
+    DB 11000000b
+
+glyph_71 LABEL BYTE   ; 71h 'q'
+    GLYPH 9, 6, 1
+    DB 00000000b
+    DB 00000000b
+    DB 01111000b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 01111100b
+    DB 00001100b
+    DB 00001100b
+
+glyph_72 LABEL BYTE   ; 72h 'r'
+    GLYPH 7, 6, 1
+    DB 00000000b
+    DB 00000000b
+    DB 01111000b
+    DB 11001100b
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+
+glyph_73 LABEL BYTE   ; 73h 's'
+    GLYPH 7, 6, 1
+    DB 00000000b
+    DB 00000000b
+    DB 01111000b
+    DB 11000000b
+    DB 01111000b
+    DB 00001100b
+    DB 11111000b
+
+glyph_74 LABEL BYTE   ; 74h 't'
+    GLYPH 7, 5, 1
+    DB 01100000b
+    DB 01100000b
+    DB 11111000b
+    DB 01100000b
+    DB 01100000b
+    DB 01100000b
+    DB 00111000b
+
+glyph_75 LABEL BYTE   ; 75h 'u'
+    GLYPH 7, 6, 1
+    DB 00000000b
+    DB 00000000b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 01111100b
+
+glyph_76 LABEL BYTE   ; 76h 'v'
+    GLYPH 7, 6, 1
+    DB 00000000b
+    DB 00000000b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 01111000b
+    DB 00110000b
+
+glyph_77 LABEL BYTE   ; 77h 'w'
+    GLYPH 7, 8, 1
+    DB 00000000b
+    DB 00000000b
+    DB 11000011b
+    DB 11000011b
+    DB 11011011b
+    DB 11111111b
+    DB 01100110b
+
+glyph_78 LABEL BYTE   ; 78h 'x'
+    GLYPH 7, 6, 1
+    DB 00000000b
+    DB 00000000b
+    DB 11001100b
+    DB 01111000b
+    DB 00110000b
+    DB 01111000b
+    DB 11001100b
+
+glyph_79 LABEL BYTE   ; 79h 'y'
+    GLYPH 9, 6, 1
+    DB 00000000b
+    DB 00000000b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 11001100b
+    DB 01111100b
+    DB 00001100b
+    DB 01111000b
+
+glyph_7A LABEL BYTE   ; 7Ah 'z'
+    GLYPH 7, 6, 1
+    DB 00000000b
+    DB 00000000b
+    DB 11111100b
+    DB 00011000b
+    DB 00110000b
+    DB 01100000b
+    DB 11111100b
+
+glyph_7B LABEL BYTE   ; 7Bh '{'
+    GLYPH 7, 4, 1
+    DB 00110000b
+    DB 01100000b
+    DB 01100000b
+    DB 11000000b
+    DB 01100000b
+    DB 01100000b
+    DB 00110000b
+
+glyph_7C LABEL BYTE   ; 7Ch '|'
+    GLYPH 7, 2, 1
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+    DB 00000000b
+    DB 11000000b
+    DB 11000000b
+    DB 11000000b
+
+glyph_7D LABEL BYTE   ; 7Dh '}'
+    GLYPH 7, 4, 1
+    DB 11000000b
+    DB 01100000b
+    DB 01100000b
+    DB 00110000b
+    DB 01100000b
+    DB 01100000b
+    DB 11000000b
+
+glyph_7E LABEL BYTE   ; 7Eh '~'
+    GLYPH 2, 7, 1
+    DB 01110110b
+    DB 11011100b
 FONT_FAR ENDS
 END

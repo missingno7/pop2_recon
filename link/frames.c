@@ -1,11 +1,8 @@
-/* TABLES: frame definitions, indexed by Char.frame (image, equipment image, x, y, flags). */
-#pragma pack(1)
-typedef struct {
-    int image, equipment_image;
-    signed char x, y;
-    unsigned char flags;
-} FRAMEREC;
-#pragma pack()
+/* The animation frame table, indexed by Char.frame (image, equipment image, x, y, flags; FRAMEREC in char.h).
+   Established: the bytes and the public name KidFrames (also present in the FM Towns symbol table). Not established:
+   which original source file defined it. */
+#include "types.h"
+#include "char.h"
 
 FRAMEREC far KidFrames[353] = {
     { -1, 0, 0, 0, 0x00 },
