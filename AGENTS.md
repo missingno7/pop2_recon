@@ -6,9 +6,8 @@ a candidate, patch an object/executable, embed original code bytes as C, trim a
 mismatching extent, mask fixups, or count static-recompiled C as reconstruction.
 
 The supervisor runs `python tools/oracle.py --extract` for unrelocated fixtures;
-sandboxed workers must not run it. In the Codex sandbox on this machine a write
-outside the worker directory hangs instead of failing and stalls the worker, so
-workers always pass `--output build/workers/NAME/...` and run commands one at a time.
+workers must not run it. Workers always pass `--output build/workers/NAME/...` to
+tools whose defaults write shared diagnostics.
 Run `python tools/discover.py` for the tentative inventory and
 `python tools/context.py SPACE:SEG:OFF --asm` for original-byte context. Review
 boundaries, callers, ABI and classification before submitting a target for
@@ -95,20 +94,30 @@ or treating a rejected variant as evidence that a source family is exhausted.
 Assign a target to only one grinding worker per wave. Do not create worker chats,
 a daemon, shared writable queue, or speculative canonical source variants.
 
-Use gpt-6.2-sol for matching: source/profile searches, module drafting,
-boundary/ABI review, near-misses and independent review of gate tests. Use
-gpt-6-luna only for mechanical work (census runs, card generation, declaration
-extraction, ledger chores); Luna must not design acceptance mechanisms. Escalate
-to Opus 5.5 only for blockers where Sol stalled with recorded negative receipts.
+Workers are native Claude subagents launched by the integrating session; it
+picks the tier per task:
+- Haiku 5.5: mechanical work (inventories, statistics, census runs, cross-reference
+  extraction, rename preparation, metadata and ledger chores, documentation
+  consistency). Haiku does not design acceptance mechanisms or judge matches.
+- Sonnet 5.5: ordinary reconstruction (source/profile searches, module drafting,
+  semantic analysis, cross-platform pairing, data ownership, structure recovery,
+  ordinary compiler experiments, source cleanup, tests).
+- Opus 5.5: hard problems (compiler internals, relocation and symbol order, header
+  recovery, linker behaviour, ambiguous structures, stubborn near-misses) and
+  independent adversarial review of proof mechanisms.
+- Fable 5.2: escalation only, for a blocker on which Opus has a substantial
+  recorded attempt without progress, to try a genuinely new approach.
+Escalate with the complete findings: evidence, rejected hypotheses with their
+receipts, compiler observations and the precise open obstacle.
 Acceptance mechanisms are written by the integrating session.
 Use `--output build/workers/NAME/discovery.json` for worker discovery and
 `--output build/workers/NAME/context.json` for worker context; their CLI defaults
 write shared inventory diagnostics. Root refreshes shared oracle fixtures.
 Workers write only their assigned scratch directory, never canonical directories,
-acceptance tools or another worker's files. Launch sandboxed workers with their
-scratch directory as the sandbox root (`-C build/workers/NAME`); they run repository
-commands after `cd` to the repository root. A sandbox rooted at the checkout fails
-setup on this machine. Tooling changes use a separate git worktree.
+acceptance tools or another worker's files; they run repository commands from the
+repository root. Tooling changes use a separate git worktree.
+The living completion ledger is `docs/completion-ledger.md` (tasks, blockers,
+tiers, negative results, acceptance criteria, limits); the supervisor keeps it.
 Read docs/codegen-rules.md before source search; add a rule there only when an
 accepted component or a fresh contrast confirms it.
 
