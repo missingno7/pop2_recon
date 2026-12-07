@@ -1,4 +1,17 @@
-; Resident resource catalog: a header and 15-byte records {tag, id, far pointer, size, flags, 0}.
+; The resident resource catalog: what the window library finds when no resource file is open. It is the in-memory form
+; of an ordinary resource-file catalog (see OPENMAP and FIND_RESOURCE_ENTRY in catalog_lookup.asm), made of a 10-byte
+; header and 21 records of 15 bytes: the 4-character resource type, then the 11-byte catalog entry
+;
+;     DW id                      resource id (searched in order of type, then id)
+;     DD address                 far pointer to the data (file offset in an ordinary catalog)
+;     DW size                    low 16 bits of the size
+;     DB attributes + size bits  attributes in the high nibble, size bits 16 to 19 in the low nibble
+;     DW handle                  filled in when the resource is first used (0 here)
+;
+; The header holds DW 0C005h, 0 (unread by the lookup), the near address of the catalog's handle record
+; resident_handle_flags (its flags word and the segment of this catalog, defined in catalog_lookup.asm), and two zero words.
+; The types are those of the Macintosh resource manager: sounds, dialogs, string lists, cursors, fonts and the
+; control, window and menu definition procedures ('CDEF', 'WDEF', 'MDEF').
 
 DGROUP GROUP _DATA
 _DATA SEGMENT WORD PUBLIC 'DATA'
@@ -23,38 +36,46 @@ EXTRN ITEM_PROC_5:BYTE
 EXTRN ITEM_PROC_6:BYTE
 EXTRN ITEM_PROC_7:BYTE
 
-RESOURCE MACRO tag, id, address, bytes, flags
-    DD tag
+; Attributes (READ_RESOURCE_PAYLOAD and MATERIALIZE_RESOURCE test these bits of the attribute byte).
+IN_MEMORY EQU 010h       ; the address is the data itself, not a file offset
+PRELOAD   EQU 020h       ; loaded when the catalog is opened
+PURGEABLE EQU 040h       ; marked purgeable after loading
+RELOCATED EQU 080h       ; moved to its own place and locked after loading
+
+; The type is written as two character pairs (high word, low word of the 32-bit value 'DLOG' = 444C4F47h).
+RESOURCE MACRO tag_high, tag_low, id, address, bytes, attributes
+    DW tag_low, tag_high
     DW id
     DD address
-    DW bytes, flags
-    DB 0
+    DW bytes
+    DB attributes
+    DW 0
 ENDM
 
 CATALOG_FAR SEGMENT PARA PUBLIC 'FAR_DATA'
 PUBLIC LEGACY_CATALOG
 LEGACY_CATALOG DW 0C005h, 0
     DW OFFSET DGROUP:resident_handle_flags, 0, 0
-    RESOURCE 000534E44h, -1, RES_SND_1, 8, 16
-    RESOURCE 000534E44h, -2, RES_SND_2, 14, 16
-    RESOURCE 0444C4F47h, -100, RES_DLOG_100, 80, 16
-    RESOURCE 05354524Ch, -100, RES_STRL_100, 193, 16
-    RESOURCE 0444C4F47h, -200, RES_DLOG_200, 55, 16
-    RESOURCE 0444C4F47h, -201, RES_DLOG_201, 86, 16
-    RESOURCE 0444C4F47h, -202, RES_DLOG_202, 131, 16
-    RESOURCE 0444C4F47h, -203, RES_DLOG_203, 120, 16
-    RESOURCE 0444C4F47h, -20, DGROUP:ALERT_20, 57, 80
-    RESOURCE 0444C4F47h, -30, DGROUP:ALERT_30, 38, 80
-    RESOURCE 0444C4F47h, -40, DGROUP:ALERT_40, 54, 80
-    RESOURCE 043555253h, 0, DEFAULT_CURSOR, 68, 16
-    RESOURCE 0464F4E54h, 0, SYSTEM_FONT, 1527, 16
-    RESOURCE 043444546h, -1, ITEM_PROC_0, 4, 16
-    RESOURCE 057444546h, -1, ITEM_PROC_1, 4, 16
-    RESOURCE 043444546h, -2, ITEM_PROC_2, 4, 16
-    RESOURCE 057444546h, -2, ITEM_PROC_3, 4, 16
-    RESOURCE 043444546h, -3, ITEM_PROC_4, 4, 16
-    RESOURCE 043444546h, -4, ITEM_PROC_5, 4, 16
-    RESOURCE 043444546h, -5, ITEM_PROC_6, 4, 16
-    RESOURCE 04D444546h, 0, ITEM_PROC_7, 4, 16
+    RESOURCE 'S','ND',  -1,   RES_SND_1,     8,    IN_MEMORY
+    RESOURCE 'S','ND',  -2,   RES_SND_2,     14,   IN_MEMORY
+    RESOURCE 'DL','OG', -100, RES_DLOG_100,  80,   IN_MEMORY
+    RESOURCE 'ST','RL', -100, RES_STRL_100,  193,  IN_MEMORY
+    RESOURCE 'DL','OG', -200, RES_DLOG_200,  55,   IN_MEMORY
+    RESOURCE 'DL','OG', -201, RES_DLOG_201,  86,   IN_MEMORY
+    RESOURCE 'DL','OG', -202, RES_DLOG_202,  131,  IN_MEMORY
+    RESOURCE 'DL','OG', -203, RES_DLOG_203,  120,  IN_MEMORY
+    RESOURCE 'DL','OG', -20,  DGROUP:ALERT_20, 57, <IN_MEMORY OR PURGEABLE>
+    RESOURCE 'DL','OG', -30,  DGROUP:ALERT_30, 38, <IN_MEMORY OR PURGEABLE>
+    RESOURCE 'DL','OG', -40,  DGROUP:ALERT_40, 54, <IN_MEMORY OR PURGEABLE>
+    RESOURCE 'CU','RS', 0,    DEFAULT_CURSOR, 68,  IN_MEMORY
+    RESOURCE 'FO','NT', 0,    SYSTEM_FONT,    1527, IN_MEMORY
+    RESOURCE 'CD','EF', -1,   ITEM_PROC_0,    4,   IN_MEMORY
+    RESOURCE 'WD','EF', -1,   ITEM_PROC_1,    4,   IN_MEMORY
+    RESOURCE 'CD','EF', -2,   ITEM_PROC_2,    4,   IN_MEMORY
+    RESOURCE 'WD','EF', -2,   ITEM_PROC_3,    4,   IN_MEMORY
+    RESOURCE 'CD','EF', -3,   ITEM_PROC_4,    4,   IN_MEMORY
+    RESOURCE 'CD','EF', -4,   ITEM_PROC_5,    4,   IN_MEMORY
+    RESOURCE 'CD','EF', -5,   ITEM_PROC_6,    4,   IN_MEMORY
+    RESOURCE 'MD','EF', 0,    ITEM_PROC_7,    4,   IN_MEMORY
 CATALOG_FAR ENDS
 END
