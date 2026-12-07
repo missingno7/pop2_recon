@@ -357,7 +357,6 @@
       "HLOCK",
       "LOADPLATEAUROOMFUNC",
       "SECTRECT",
-      "@DrawCustomRoomImg",
       "LOADRNSTART6",
       "PRINCEUNPACKSHAPE",
       "CUSTOMPIECEOFFSETTOCOLROW",
@@ -366,17 +365,18 @@
       "DRAWCUSTOMROOMIMGATINFO",
       "UNLOADBRIDGECODE",
       "GETCUSTOMABOVEARY",
+      "GETPEELIDXFORCHARIDX",
       "MARKMOVE",
       "GETCUSTOMPIECESHAPE",
       "HSETSTATE",
       "@GetCustomPieceShpInfo",
       "HUNLOCK",
+      "ROOFCHECKROOMSPECIFIC",
       "GETCUSTOMPIECESIZE",
       "ISCUSTOMIZEDROOM",
       "HGETRSRC",
       "LOADCUSTOMROOMDATA",
       "LOADALTARROOMFUNC",
-      "ROOFCHECKROOMSPECIFIC",
       "LOADCUSTOMROOMSHAPES",
       "HORSESHPINFO",
       "UNLOADALTARROOMFUNC",
@@ -393,7 +393,6 @@
       "UNLOADCUSTOMROOMDATA",
       "LOADRNTHRONEFUNC",
       "OFFSETRECT",
-      "@AddPeel",
       "UNLOADCUSTOMROOMSHAPES",
       "NULLRECT",
       "UNLOADCARPETCODE",
@@ -405,11 +404,12 @@
       "ADDDSRTSTONEUPPEELS",
       "RELOCATE_HANDLE_PAYLOAD",
       "PICS",
-      "GETPEELIDXFORCHARIDX",
       "LOADCHESS",
       "LOADCRYSTAL",
+      "@AddPeel",
       "LOADTOWERTOP",
       "PEELINFO",
+      "@DrawCustomRoomImg",
       "LOADBRIDGECODE"
     ]
   },
@@ -713,7 +713,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 21,
+          "index": 20,
           "name": "LOADSOUNDS",
           "method": 6,
           "zero_displacement": true
@@ -721,7 +721,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 21,
+        "index": 20,
         "name": "LOADSOUNDS",
         "method": 6,
         "zero_displacement": true
@@ -887,7 +887,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 53,
+          "index": 52,
           "name": "UNLOADCUSTOMROOMSHAPES",
           "method": 6,
           "zero_displacement": true
@@ -895,7 +895,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 53,
+        "index": 52,
         "name": "UNLOADCUSTOMROOMSHAPES",
         "method": 6,
         "zero_displacement": true
@@ -1235,7 +1235,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 63,
+          "index": 62,
           "name": "PICS",
           "method": 6,
           "zero_displacement": true
@@ -1243,7 +1243,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 63,
+        "index": 62,
         "name": "PICS",
         "method": 6,
         "zero_displacement": true
@@ -1262,7 +1262,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 18,
+          "index": 17,
           "name": "PRINCEUNPACKSHAPE",
           "method": 6,
           "zero_displacement": true
@@ -1270,7 +1270,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 18,
+        "index": 17,
         "name": "PRINCEUNPACKSHAPE",
         "method": 6,
         "zero_displacement": true
@@ -1316,7 +1316,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 63,
+          "index": 62,
           "name": "PICS",
           "method": 6,
           "zero_displacement": true
@@ -1324,7 +1324,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 63,
+        "index": 62,
         "name": "PICS",
         "method": 6,
         "zero_displacement": true
@@ -1343,7 +1343,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 32,
+          "index": 33,
           "name": "HGETRSRC",
           "method": 6,
           "zero_displacement": true
@@ -1351,7 +1351,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 32,
+        "index": 33,
         "name": "HGETRSRC",
         "method": 6,
         "zero_displacement": true
@@ -1446,7 +1446,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 56,
+          "index": 55,
           "name": "ABOVE",
           "method": 6,
           "zero_displacement": true
@@ -1454,7 +1454,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 56,
+        "index": 55,
         "name": "ABOVE",
         "method": 6,
         "zero_displacement": true
@@ -1473,7 +1473,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 56,
+          "index": 55,
           "name": "ABOVE",
           "method": 6,
           "zero_displacement": true
@@ -1481,7 +1481,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 56,
+        "index": 55,
         "name": "ABOVE",
         "method": 6,
         "zero_displacement": true
@@ -1500,7 +1500,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 56,
+          "index": 55,
           "name": "ABOVE",
           "method": 6,
           "zero_displacement": true
@@ -1508,7 +1508,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 56,
+        "index": 55,
         "name": "ABOVE",
         "method": 6,
         "zero_displacement": true
@@ -1554,7 +1554,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 16,
+          "index": 68,
           "name": "@DrawCustomRoomImg",
           "method": 6,
           "zero_displacement": true
@@ -1562,7 +1562,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 16,
+        "index": 68,
         "name": "@DrawCustomRoomImg",
         "method": 6,
         "zero_displacement": true
@@ -1581,7 +1581,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 19,
+          "index": 18,
           "name": "CUSTOMPIECEOFFSETTOCOLROW",
           "method": 6,
           "zero_displacement": true
@@ -1589,7 +1589,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 19,
+        "index": 18,
         "name": "CUSTOMPIECEOFFSETTOCOLROW",
         "method": 6,
         "zero_displacement": true
@@ -1738,7 +1738,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 35,
+          "index": 30,
           "name": "ROOFCHECKROOMSPECIFIC",
           "method": 6,
           "zero_displacement": true
@@ -1746,7 +1746,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 35,
+        "index": 30,
         "name": "ROOFCHECKROOMSPECIFIC",
         "method": 6,
         "zero_displacement": true
@@ -1765,7 +1765,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 60,
+          "index": 59,
           "name": "ERASERECT",
           "method": 6,
           "zero_displacement": true
@@ -1773,7 +1773,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 60,
+        "index": 59,
         "name": "ERASERECT",
         "method": 6,
         "zero_displacement": true
@@ -1873,7 +1873,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 52,
+          "index": 65,
           "name": "@AddPeel",
           "method": 6,
           "zero_displacement": true
@@ -1881,7 +1881,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 52,
+        "index": 65,
         "name": "@AddPeel",
         "method": 6,
         "zero_displacement": true
@@ -1971,7 +1971,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 53,
+          "index": 52,
           "name": "UNLOADCUSTOMROOMSHAPES",
           "method": 6,
           "zero_displacement": true
@@ -1979,7 +1979,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 53,
+        "index": 52,
         "name": "UNLOADCUSTOMROOMSHAPES",
         "method": 6,
         "zero_displacement": true
@@ -2130,7 +2130,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 61,
+          "index": 60,
           "name": "ADDDSRTSTONEUPPEELS",
           "method": 6,
           "zero_displacement": true
@@ -2138,7 +2138,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 61,
+        "index": 60,
         "name": "ADDDSRTSTONEUPPEELS",
         "method": 6,
         "zero_displacement": true
@@ -2294,7 +2294,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 68,
+          "index": 67,
           "name": "PEELINFO",
           "method": 6,
           "zero_displacement": true
@@ -2302,7 +2302,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 68,
+        "index": 67,
         "name": "PEELINFO",
         "method": 6,
         "zero_displacement": true
@@ -2321,7 +2321,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 64,
+          "index": 24,
           "name": "GETPEELIDXFORCHARIDX",
           "method": 6,
           "zero_displacement": true
@@ -2329,7 +2329,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 64,
+        "index": 24,
         "name": "GETPEELIDXFORCHARIDX",
         "method": 6,
         "zero_displacement": true
@@ -2500,7 +2500,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 63,
+          "index": 62,
           "name": "PICS",
           "method": 6,
           "zero_displacement": true
@@ -2508,7 +2508,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 63,
+        "index": 62,
         "name": "PICS",
         "method": 6,
         "zero_displacement": true
@@ -2527,7 +2527,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 54,
+          "index": 53,
           "name": "NULLRECT",
           "method": 6,
           "zero_displacement": true
@@ -2535,7 +2535,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 54,
+        "index": 53,
         "name": "NULLRECT",
         "method": 6,
         "zero_displacement": true
@@ -2608,7 +2608,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 58,
+          "index": 57,
           "name": "EMPTYRECT",
           "method": 6,
           "zero_displacement": true
@@ -2616,7 +2616,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 58,
+        "index": 57,
         "name": "EMPTYRECT",
         "method": 6,
         "zero_displacement": true
@@ -2689,7 +2689,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 18,
+          "index": 17,
           "name": "PRINCEUNPACKSHAPE",
           "method": 6,
           "zero_displacement": true
@@ -2697,7 +2697,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 18,
+        "index": 17,
         "name": "PRINCEUNPACKSHAPE",
         "method": 6,
         "zero_displacement": true
@@ -2716,7 +2716,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 32,
+          "index": 33,
           "name": "HGETRSRC",
           "method": 6,
           "zero_displacement": true
@@ -2724,7 +2724,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 32,
+        "index": 33,
         "name": "HGETRSRC",
         "method": 6,
         "zero_displacement": true
@@ -2797,7 +2797,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 63,
+          "index": 62,
           "name": "PICS",
           "method": 6,
           "zero_displacement": true
@@ -2805,7 +2805,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 63,
+        "index": 62,
         "name": "PICS",
         "method": 6,
         "zero_displacement": true
@@ -2824,7 +2824,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 62,
+          "index": 61,
           "name": "RELOCATE_HANDLE_PAYLOAD",
           "method": 6,
           "zero_displacement": true
@@ -2832,7 +2832,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 62,
+        "index": 61,
         "name": "RELOCATE_HANDLE_PAYLOAD",
         "method": 6,
         "zero_displacement": true
@@ -2851,7 +2851,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 63,
+          "index": 62,
           "name": "PICS",
           "method": 6,
           "zero_displacement": true
@@ -2859,7 +2859,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 63,
+        "index": 62,
         "name": "PICS",
         "method": 6,
         "zero_displacement": true
@@ -2905,7 +2905,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 63,
+          "index": 62,
           "name": "PICS",
           "method": 6,
           "zero_displacement": true
@@ -2913,7 +2913,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 63,
+        "index": 62,
         "name": "PICS",
         "method": 6,
         "zero_displacement": true
@@ -4339,7 +4339,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 67,
+          "index": 66,
           "name": "LOADTOWERTOP",
           "method": 6,
           "zero_displacement": true
@@ -4347,7 +4347,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 67,
+        "index": 66,
         "name": "LOADTOWERTOP",
         "method": 6,
         "zero_displacement": true
@@ -4366,7 +4366,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 66,
+          "index": 64,
           "name": "LOADCRYSTAL",
           "method": 6,
           "zero_displacement": true
@@ -4374,7 +4374,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 66,
+        "index": 64,
         "name": "LOADCRYSTAL",
         "method": 6,
         "zero_displacement": true
@@ -4393,7 +4393,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 65,
+          "index": 63,
           "name": "LOADCHESS",
           "method": 6,
           "zero_displacement": true
@@ -4401,7 +4401,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 65,
+        "index": 63,
         "name": "LOADCHESS",
         "method": 6,
         "zero_displacement": true
@@ -4420,7 +4420,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 59,
+          "index": 58,
           "name": "LOADINSCRIPTIONROOMFUNC",
           "method": 6,
           "zero_displacement": true
@@ -4428,7 +4428,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 59,
+        "index": 58,
         "name": "LOADINSCRIPTIONROOMFUNC",
         "method": 6,
         "zero_displacement": true
@@ -4474,7 +4474,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 34,
+          "index": 35,
           "name": "LOADALTARROOMFUNC",
           "method": 6,
           "zero_displacement": true
@@ -4482,7 +4482,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 34,
+        "index": 35,
         "name": "LOADALTARROOMFUNC",
         "method": 6,
         "zero_displacement": true
@@ -4528,7 +4528,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 20,
+          "index": 19,
           "name": "UNLOADRNSTART6",
           "method": 6,
           "zero_displacement": true
@@ -4536,7 +4536,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 20,
+        "index": 19,
         "name": "UNLOADRNSTART6",
         "method": 6,
         "zero_displacement": true
@@ -4555,7 +4555,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 17,
+          "index": 16,
           "name": "LOADRNSTART6",
           "method": 6,
           "zero_displacement": true
@@ -4563,7 +4563,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 17,
+        "index": 16,
         "name": "LOADRNSTART6",
         "method": 6,
         "zero_displacement": true
@@ -4582,7 +4582,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 57,
+          "index": 56,
           "name": "UNLOADRNTHRONEFUNC",
           "method": 6,
           "zero_displacement": true
@@ -4590,7 +4590,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 57,
+        "index": 56,
         "name": "UNLOADRNTHRONEFUNC",
         "method": 6,
         "zero_displacement": true
@@ -4663,7 +4663,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 23,
+          "index": 22,
           "name": "UNLOADBRIDGECODE",
           "method": 6,
           "zero_displacement": true
@@ -4671,7 +4671,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 23,
+        "index": 22,
         "name": "UNLOADBRIDGECODE",
         "method": 6,
         "zero_displacement": true
@@ -4717,7 +4717,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 55,
+          "index": 54,
           "name": "UNLOADCARPETCODE",
           "method": 6,
           "zero_displacement": true
@@ -4725,7 +4725,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 55,
+        "index": 54,
         "name": "UNLOADCARPETCODE",
         "method": 6,
         "zero_displacement": true

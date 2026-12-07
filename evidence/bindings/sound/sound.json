@@ -206,6 +206,15 @@
         "type_index": 0
       },
       {
+        "name": "INITAMBIENT",
+        "segment": "UNIT_TEXT",
+        "segment_index": 1,
+        "offset": 682,
+        "group_index": 0,
+        "frame": null,
+        "type_index": 0
+      },
+      {
         "name": "CHECKSND",
         "segment": "UNIT_TEXT",
         "segment_index": 1,
@@ -219,15 +228,6 @@
         "segment": "UNIT_TEXT",
         "segment_index": 1,
         "offset": 642,
-        "group_index": 0,
-        "frame": null,
-        "type_index": 0
-      },
-      {
-        "name": "INITAMBIENT",
-        "segment": "UNIT_TEXT",
-        "segment_index": 1,
-        "offset": 682,
         "group_index": 0,
         "frame": null,
         "type_index": 0
@@ -260,24 +260,6 @@
         "type_index": 0
       },
       {
-        "name": "PLAYAMBIENT",
-        "segment": "UNIT_TEXT",
-        "segment_index": 1,
-        "offset": 970,
-        "group_index": 0,
-        "frame": null,
-        "type_index": 0
-      },
-      {
-        "name": "PLAYSOUNDS",
-        "segment": "UNIT_TEXT",
-        "segment_index": 1,
-        "offset": 1230,
-        "group_index": 0,
-        "frame": null,
-        "type_index": 0
-      },
-      {
         "name": "SHOULD_REPLACE_EFFECT",
         "segment": "UNIT_TEXT",
         "segment_index": 1,
@@ -300,6 +282,24 @@
         "segment": "UNIT_TEXT",
         "segment_index": 1,
         "offset": 1684,
+        "group_index": 0,
+        "frame": null,
+        "type_index": 0
+      },
+      {
+        "name": "PLAYAMBIENT",
+        "segment": "UNIT_TEXT",
+        "segment_index": 1,
+        "offset": 970,
+        "group_index": 0,
+        "frame": null,
+        "type_index": 0
+      },
+      {
+        "name": "PLAYSOUNDS",
+        "segment": "UNIT_TEXT",
+        "segment_index": 1,
+        "offset": 1230,
         "group_index": 0,
         "frame": null,
         "type_index": 0
@@ -345,8 +345,8 @@
       "MATERIALIZE_HANDLE",
       "LOADKID",
       "FIND_OPTION",
-      "LOADSHAD",
       "SAVEOPTIONSTODISK",
+      "LOADSHAD",
       "SOUND_HANDLES",
       "ROOM",
       "ADDKIDDEATHSONG",
@@ -364,13 +364,13 @@
       "AMBIENT_STATE",
       "CHANGE_SONG_RANGE",
       "WEIGHTLESSTIMER",
-      "CHECKSND",
+      "INITAMBIENT",
       "LEVEL",
       "RND",
       "SNDON",
-      "GETLEAVELEVELSONGID",
+      "CHECKSND",
       "CHAR",
-      "INITAMBIENT",
+      "GETLEAVELEVELSONGID",
       "AMBIENT_ON_MESSAGE",
       "ISLEAVELEVELMUSICON",
       "KID",
@@ -381,19 +381,19 @@
       "LOADSOUNDS",
       "MIDI",
       "HFREE",
-      "PLAY_SONG",
       "ISEXITCHASINGSKEL",
-      "PLAYAMBIENT",
-      "PLAYSOUNDS",
+      "PLAY_SONG",
       "SHOULD_REPLACE_EFFECT",
       "SPECIALMUSIC",
       "SPECIALNOAMBIENTCASE",
-      "GETOPPGENPTONROW",
+      "PLAYAMBIENT",
+      "PLAYSOUNDS",
       "@TimeForNewAmbient",
       "HPURGE",
       "TOGGLE_AMBIENT",
       "SND",
       "UNLOADSOUNDS",
+      "GETOPPGENPTONROW",
       "UPDATEAMBIENT",
       "OPPTOFIGHT"
     ],
@@ -705,7 +705,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 52,
+          "index": 51,
           "name": "UNLOADSOUNDS",
           "method": 6,
           "zero_displacement": true
@@ -713,7 +713,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 52,
+        "index": 51,
         "name": "UNLOADSOUNDS",
         "method": 6,
         "zero_displacement": true
@@ -852,7 +852,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 27,
+          "index": 29,
           "name": "GETLEAVELEVELSONGID",
           "method": 6,
           "zero_displacement": true
@@ -860,7 +860,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 27,
+        "index": 29,
         "name": "GETLEAVELEVELSONGID",
         "method": 6,
         "zero_displacement": true
@@ -960,7 +960,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 49,
+          "index": 48,
           "name": "HPURGE",
           "method": 6,
           "zero_displacement": true
@@ -968,7 +968,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 49,
+        "index": 48,
         "name": "HPURGE",
         "method": 6,
         "zero_displacement": true
@@ -1171,7 +1171,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 51,
+          "index": 50,
           "name": "SND",
           "method": 6,
           "zero_displacement": true
@@ -1179,7 +1179,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 51,
+        "index": 50,
         "name": "SND",
         "method": 6,
         "zero_displacement": true
@@ -1198,7 +1198,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 51,
+          "index": 50,
           "name": "SND",
           "method": 6,
           "zero_displacement": true
@@ -1206,7 +1206,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 51,
+        "index": 50,
         "name": "SND",
         "method": 6,
         "zero_displacement": true
@@ -1291,7 +1291,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 23,
+          "index": 27,
           "name": "CHECKSND",
           "method": 6,
           "zero_displacement": true
@@ -1299,7 +1299,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 23,
+        "index": 27,
         "name": "CHECKSND",
         "method": 6,
         "zero_displacement": true
@@ -1475,7 +1475,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 4,
+          "index": 5,
           "name": "LOADSHAD",
           "method": 6,
           "zero_displacement": true
@@ -1483,7 +1483,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 4,
+        "index": 5,
         "name": "LOADSHAD",
         "method": 6,
         "zero_displacement": true
@@ -1610,7 +1610,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 47,
+          "index": 52,
           "name": "GETOPPGENPTONROW",
           "method": 6,
           "zero_displacement": true
@@ -1618,7 +1618,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 47,
+        "index": 52,
         "name": "GETOPPGENPTONROW",
         "method": 6,
         "zero_displacement": true
@@ -2451,7 +2451,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 27,
+          "index": 29,
           "name": "GETLEAVELEVELSONGID",
           "method": 6,
           "zero_displacement": true
@@ -2459,7 +2459,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 27,
+        "index": 29,
         "name": "GETLEAVELEVELSONGID",
         "method": 6,
         "zero_displacement": true
@@ -2635,7 +2635,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 46,
+          "index": 44,
           "name": "SPECIALNOAMBIENTCASE",
           "method": 6,
           "zero_displacement": true
@@ -2643,7 +2643,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 46,
+        "index": 44,
         "name": "SPECIALNOAMBIENTCASE",
         "method": 6,
         "zero_displacement": true
@@ -2905,7 +2905,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 41,
+          "index": 40,
           "name": "ISEXITCHASINGSKEL",
           "method": 6,
           "zero_displacement": true
@@ -2913,7 +2913,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 41,
+        "index": 40,
         "name": "ISEXITCHASINGSKEL",
         "method": 6,
         "zero_displacement": true
@@ -3337,7 +3337,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 51,
+          "index": 50,
           "name": "SND",
           "method": 6,
           "zero_displacement": true
@@ -3345,7 +3345,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 51,
+        "index": 50,
         "name": "SND",
         "method": 6,
         "zero_displacement": true
@@ -3364,7 +3364,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 51,
+          "index": 50,
           "name": "SND",
           "method": 6,
           "zero_displacement": true
@@ -3372,7 +3372,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 51,
+        "index": 50,
         "name": "SND",
         "method": 6,
         "zero_displacement": true
@@ -3391,7 +3391,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 51,
+          "index": 50,
           "name": "SND",
           "method": 6,
           "zero_displacement": true
@@ -3399,7 +3399,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 51,
+        "index": 50,
         "name": "SND",
         "method": 6,
         "zero_displacement": true
@@ -3418,7 +3418,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 51,
+          "index": 50,
           "name": "SND",
           "method": 6,
           "zero_displacement": true
@@ -3426,7 +3426,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 51,
+        "index": 50,
         "name": "SND",
         "method": 6,
         "zero_displacement": true
@@ -3776,7 +3776,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 40,
+          "index": 41,
           "name": "PLAY_SONG",
           "method": 6,
           "zero_displacement": true
@@ -3784,7 +3784,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 40,
+        "index": 41,
         "name": "PLAY_SONG",
         "method": 6,
         "zero_displacement": true
@@ -3940,7 +3940,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 40,
+          "index": 41,
           "name": "PLAY_SONG",
           "method": 6,
           "zero_displacement": true
@@ -3948,7 +3948,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 40,
+        "index": 41,
         "name": "PLAY_SONG",
         "method": 6,
         "zero_displacement": true
@@ -4060,7 +4060,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 44,
+          "index": 42,
           "name": "SHOULD_REPLACE_EFFECT",
           "method": 6,
           "zero_displacement": true
@@ -4068,7 +4068,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 44,
+        "index": 42,
         "name": "SHOULD_REPLACE_EFFECT",
         "method": 6,
         "zero_displacement": true
@@ -4180,7 +4180,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 40,
+          "index": 41,
           "name": "PLAY_SONG",
           "method": 6,
           "zero_displacement": true
@@ -4188,7 +4188,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 40,
+        "index": 41,
         "name": "PLAY_SONG",
         "method": 6,
         "zero_displacement": true
@@ -4489,7 +4489,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 45,
+          "index": 43,
           "name": "SPECIALMUSIC",
           "method": 6,
           "zero_displacement": true
@@ -4497,7 +4497,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 45,
+        "index": 43,
         "name": "SPECIALMUSIC",
         "method": 6,
         "zero_displacement": true
@@ -4641,7 +4641,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 48,
+          "index": 47,
           "name": "@TimeForNewAmbient",
           "method": 6,
           "zero_displacement": true
@@ -4649,7 +4649,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 48,
+        "index": 47,
         "name": "@TimeForNewAmbient",
         "method": 6,
         "zero_displacement": true
@@ -4722,7 +4722,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 49,
+          "index": 48,
           "name": "HPURGE",
           "method": 6,
           "zero_displacement": true
@@ -4730,7 +4730,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 49,
+        "index": 48,
         "name": "HPURGE",
         "method": 6,
         "zero_displacement": true
@@ -4830,7 +4830,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 23,
+          "index": 27,
           "name": "CHECKSND",
           "method": 6,
           "zero_displacement": true
@@ -4838,7 +4838,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 23,
+        "index": 27,
         "name": "CHECKSND",
         "method": 6,
         "zero_displacement": true
@@ -4884,7 +4884,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 5,
+          "index": 4,
           "name": "SAVEOPTIONSTODISK",
           "method": 6,
           "zero_displacement": true
@@ -4892,7 +4892,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 5,
+        "index": 4,
         "name": "SAVEOPTIONSTODISK",
         "method": 6,
         "zero_displacement": true
@@ -5230,7 +5230,7 @@
         "kind": "target_frame",
         "target": {
           "kind": "external",
-          "index": 47,
+          "index": 52,
           "name": "GETOPPGENPTONROW",
           "method": 6,
           "zero_displacement": true
@@ -5238,7 +5238,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 47,
+        "index": 52,
         "name": "GETOPPGENPTONROW",
         "method": 6,
         "zero_displacement": true
