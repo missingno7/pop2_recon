@@ -1413,8 +1413,12 @@
    "verdict": "hypothesis",
    "basis": "no_decisive_marker",
    "evidence": [
-    "indistinguishable: an empty far function (RETF, MSC /Os) or `int far f(void){return -1;}` (B8FFFF CB, all profiles) compiles to these bytes, it starts at an even address and nothing calls it with PUSH CS; CALL near; only its place among assembly routines and code-segment data (driver header, dispatch tables) suggests assembly"
-   ]
+    "bytes and alignment indistinguishable: `int far f(void){return -1;}` compiles to B8FFFF CB, with even starts at 29a2, 29a6 and 29aa",
+    "it imitates a loaded driver image: the loader stores a driver's allocation pointer at entry-4 and RELEASE_LOADED_DRIVER skips the free when that offset is -1; INVALID_DRIVER_HEADER DD -1 fills that slot right before the stub",
+    "MSC 6 places code-segment data after the next function of the file (hdr.c, hdr2.c), so no C file can produce the header-then-stub layout; a C stub would leave the header in the preceding asm module or a standalone object (D:/Prog/pop2_recon/build/workers/w10_stubs/)",
+    "references: loader MOV AX,29A6 in the same segment, and two DGROUP far pointers (overlay-17 relocation records 102-103), whose 3-record run with packed_video's own-segment pointer the current link reproduces (supporting only); no FM Towns or Mac counterpart"
+   ],
+   "assessment": "asm strong, not proven"
   },
   "root:1129:29aa": {
    "group": "sound2/load_sound_driver",
@@ -1897,8 +1901,13 @@
    "verdict": "hypothesis",
    "basis": "no_decisive_marker",
    "evidence": [
-    "indistinguishable: an empty far function (RETF, MSC /Os) or `int far f(void){return -1;}` (B8FFFF CB, all profiles) compiles to these bytes, it starts at an even address and nothing calls it with PUSH CS; CALL near; only its place among assembly routines and code-segment data (driver header, dispatch tables) suggests assembly"
-   ]
+    "bytes alone indistinguishable: MSC 6 /Os, /Oes or /Oegils compiles an empty far function to a single RETF",
+    "every other flag set (MSC 6 /O, /Oe, /Oegil; all MSC 5.10) pads it to RETF; NOP, but the original's next byte 44a9 is PUSH BP of FILL_PACKED_RECTANGLE (D:/Prog/pop2_recon/build/workers/w10_stubs/empty.c)",
+    "a 1-byte C object would force the rest of packed_video_modes into a separate byte-aligned object starting at odd 44a9",
+    "the sibling modules banked16_mode and vga_mode have the same layout (byte mask table, RETF exit, fill_*_rectangle), and their exits are proven asm by placement",
+    "only reference: near offset word in cga_mode_descriptor (+0Ch), called by PUSH CS; CALL [GRAPHICS_MODE+12]; no FM Towns or Mac counterpart (D:/Prog/pop2_recon/build/workers/w10_stubs/report.json)"
+   ],
+   "assessment": "asm strong, not proven"
   },
   "root:1129:44a9": {
    "group": "graf/packed_video_modes",

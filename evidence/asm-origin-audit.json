@@ -32,5 +32,5 @@
     "root:1129:29a6",
     "root:1129:44a8"
   ],
-  "hypothesis_debt_note": "MASM owners without decisive assembly evidence (evidence/asm-origin-review.json verdict \"hypothesis\"). After the 2026-12-08 recalibration and census waves (build/workers/w8_*, w9_*) only two remain, both byte-indistinguishable from C (CGA_MODE_EXIT RETF, INVALID_DRIVER_STUB MOV AX,-1; RETF)."
+  "hypothesis_debt_note": "MASM owners without proof of assembly origin (evidence/asm-origin-review.json verdict \"hypothesis\"). Two remain after the 2026-12-08 census waves (build/workers/w8_*, w9_*, w10_stubs): CGA_MODE_EXIT and INVALID_DRIVER_STUB. Their bytes compile identically as C, but each has strong structural evidence for assembly (assessment field): they are kept as MASM and not scheduled for C."
 }
