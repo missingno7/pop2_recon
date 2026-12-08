@@ -1,49 +1,13 @@
 {
  "schema": 2,
  "addresses": "All addresses are v1.1 PRINCE.EXE link addresses (layout/oracle.lock.json); instruction offsets are segment offsets. Nothing is carried from an earlier build.",
- "method": "Every MATCHING_ASM and MATCHING_C owner of layout/manifest.json (381 + 1,253) decoded from the original v1.1 bytes by recursive descent with the pinned Capstone 5.0.3 (tools/disasm.py); worker scripts build/workers/w2_origin/markers.py and classify.py. A marker is decisive only if (a) it occurs in 0 of the 1,253 accepted C owners and (b) the MSC 6.00A /Oegil code generator has no construct that emits it, checked by compiling probes (build/workers/w2_origin/probe/p1-p4.c). FRAME markers concern prologue/epilogue, argument passing, stack balance and procedure structure, which MSC builds itself even around _asm blocks: they exclude C. BODY markers are instructions MSC never emits for C statements; a C origin would need an inline _asm block, which no accepted C uses. Markers seen in accepted C or produced by a probe are not decisive (non_decisive_markers). An owner without a decisive marker and without an FM Towns .ASM module pair is a hypothesis.",
+ "method": "Every MATCHING_ASM and MATCHING_C owner of layout/manifest.json (381 + 1,253) decoded from the original v1.1 bytes by recursive descent with the pinned Capstone 5.0.3 (tools/disasm.py); worker scripts build/workers/w2_origin/markers.py and classify.py. A marker is decisive only if (a) it occurs in 0 of the 1,253 accepted C owners and (b) the MSC 6.00A /Oegil code generator has no construct that emits it, checked by compiling probes (build/workers/w2_origin/probe/p1-p4.c). FRAME markers concern prologue/epilogue, argument passing, stack balance and procedure structure, which MSC builds itself even around _asm blocks: they exclude C. BODY markers are instructions MSC never emits for C statements; a C origin would need an inline _asm block, which no accepted C uses. Markers seen in accepted C or produced by a probe are not decisive (non_decisive_markers). An owner without a decisive marker and without an FM Towns .ASM module pair is a hypothesis. Recalibrated 2026-12-08 (build/workers/w8_origin_audit): a marker is decisive only with 0 accepted C owners and no hit in a census of 385 compiles (msc510 /O /Os /Ot /Ox /Oi, msc600 and msc600a_bound /Oegil /Oe /O /Os /Oes /Ox /Ot /Oi, with and without /Gc); MSC 5.10 emits POP SI/DI; POP BP without locals and POP BP directly after a call.",
  "decisive_markers": {
-  "pop_reg_before_pop_bp": {
-   "tier": "FRAME",
-   "rule": "register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 101
-  },
   "add_sp_neg": {
    "tier": "FRAME",
    "rule": "locals allocated with ADD SP,-n (MSC: SUB SP,n)",
    "accepted_c_owners": 0,
    "accepted_asm_owners": 93
-  },
-  "livein_cx": {
-   "tier": "FRAME",
-   "rule": "CX read before written: register argument outside _fastcall AX/DX/BX",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 15
-  },
-  "livein_si": {
-   "tier": "FRAME",
-   "rule": "SI read before written: register argument",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 26
-  },
-  "livein_di": {
-   "tier": "FRAME",
-   "rule": "DI read before written: register argument",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 46
-  },
-  "livein_es": {
-   "tier": "FRAME",
-   "rule": "ES used before loaded: segment register argument",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 12
-  },
-  "mov_r_sp": {
-   "tier": "FRAME",
-   "rule": "stack arguments addressed through MOV r,SP without BP frame",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 11
   },
   "bp_general": {
    "tier": "FRAME",
@@ -51,17 +15,35 @@
    "accepted_c_owners": 0,
    "accepted_asm_owners": 29
   },
-  "unreached_bytes": {
-   "tier": "FRAME",
-   "rule": "non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
+  "carry_after_call": {
+   "tier": "BODY",
+   "rule": "CF tested directly after a call",
    "accepted_c_owners": 0,
-   "accepted_asm_owners": 23
+   "accepted_asm_owners": 18
   },
-  "falls_off_end": {
-   "tier": "FRAME",
-   "rule": "control falls through the end of the extent into the next procedure",
+  "carry_branch_after_arith": {
+   "tier": "BODY",
+   "rule": "JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
    "accepted_c_owners": 0,
-   "accepted_asm_owners": 1
+   "accepted_asm_owners": 28
+  },
+  "clc": {
+   "tier": "BODY",
+   "rule": "CLC",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 8
+  },
+  "ds_from_cs": {
+   "tier": "BODY",
+   "rule": "PUSH CS; POP DS (MSC never loads DS from CS)",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 9
+  },
+  "ds_from_ss": {
+   "tier": "FRAME",
+   "rule": "DS loaded by PUSH SS; POP DS (MSC _loadds uses MOV AX,DGROUP; MOV DS,AX)",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 8
   },
   "entered_by_jump": {
    "tier": "FRAME",
@@ -69,11 +51,17 @@
    "accepted_c_owners": 0,
    "accepted_asm_owners": 2
   },
-  "save_order_si_di": {
+  "falls_off_end": {
    "tier": "FRAME",
-   "rule": "SI saved before DI (MSC 6.00A always pushes DI, SI)",
+   "rule": "control falls through the end of the extent into the next procedure",
    "accepted_c_owners": 0,
-   "accepted_asm_owners": 8
+   "accepted_asm_owners": 1
+  },
+  "far_jmp": {
+   "tier": "FRAME",
+   "rule": "far JMP (MSC emits no tail jumps)",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 1
   },
   "flags_result_consumed": {
    "tier": "FRAME",
@@ -81,11 +69,35 @@
    "accepted_c_owners": 0,
    "accepted_asm_owners": 13
   },
-  "far_jmp": {
+  "foreign_bp_frame": {
    "tier": "FRAME",
-   "rule": "far JMP (MSC emits no tail jumps)",
+   "rule": "BP-relative access without its own BP frame (shares the caller's frame)",
    "accepted_c_owners": 0,
-   "accepted_asm_owners": 1
+   "accepted_asm_owners": 11
+  },
+  "inline_nop_non_fp": {
+   "tier": "BODY",
+   "rule": "NOP not after an unconditional transfer, not before WAIT, in a routine without FP emulator INT 34h-3Dh",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 4
+  },
+  "int_non_fp": {
+   "tier": "BODY",
+   "rule": "INT with a vector outside the FP emulator range 34h-3Dh",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 39
+  },
+  "iret_without_interrupt_frame": {
+   "tier": "FRAME",
+   "rule": "IRET without the MSC _interrupt register-save prologue",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 13
+  },
+  "jcxz": {
+   "tier": "BODY",
+   "rule": "JCXZ (MSC guards loops with OR CX,CX; JE)",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 112
   },
   "jmp_mem": {
    "tier": "FRAME",
@@ -99,131 +111,29 @@
    "accepted_c_owners": 0,
    "accepted_asm_owners": 10
   },
-  "pops_caller_stack": {
-   "tier": "FRAME",
-   "rule": "pops more words than it pushed (takes the caller's return address/arguments off the stack)",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 5
-  },
-  "passes_register_context": {
-   "tier": "FRAME",
-   "rule": "calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 27
-  },
-  "pop_at_entry": {
-   "tier": "FRAME",
-   "rule": "pops the caller's return address at entry (stack manipulation)",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 2
-  },
-  "ds_from_ss": {
-   "tier": "FRAME",
-   "rule": "DS loaded by PUSH SS; POP DS (MSC _loadds uses MOV AX,DGROUP; MOV DS,AX)",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 8
-  },
-  "foreign_bp_frame": {
-   "tier": "FRAME",
-   "rule": "BP-relative access without its own BP frame (shares the caller's frame)",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 11
-  },
-  "iret_without_interrupt_frame": {
-   "tier": "FRAME",
-   "rule": "IRET without the MSC _interrupt register-save prologue",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 13
-  },
-  "test_rr": {
+  "lds_cx": {
    "tier": "BODY",
-   "rule": "TEST r,r zero test (MSC: OR r,r)",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 126
-  },
-  "xor_rr": {
-   "tier": "BODY",
-   "rule": "XOR r,r zeroing outside an intrinsic string template (MSC: SUB r,r)",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 11
-  },
-  "jcxz": {
-   "tier": "BODY",
-   "rule": "JCXZ (MSC guards loops with OR CX,CX; JE)",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 112
-  },
-  "loope": {
-   "tier": "BODY",
-   "rule": "LOOPE",
+   "rule": "LDS into CX",
    "accepted_c_owners": 0,
    "accepted_asm_owners": 4
   },
-  "loopne": {
+  "lds_dx": {
    "tier": "BODY",
-   "rule": "LOOPNE (MSC exits a loop with Jcc then LOOP)",
+   "rule": "LDS into DX",
    "accepted_c_owners": 0,
-   "accepted_asm_owners": 5
-  },
-  "int": {
-   "tier": "BODY",
-   "rule": "INT (C needs int86/_asm)",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 39
-  },
-  "pushf": {
-   "tier": "BODY",
-   "rule": "PUSHF",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 26
-  },
-  "popf": {
-   "tier": "BODY",
-   "rule": "POPF",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 18
-  },
-  "std": {
-   "tier": "BODY",
-   "rule": "STD",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 8
-  },
-  "stc": {
-   "tier": "BODY",
-   "rule": "STC",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 17
-  },
-  "clc": {
-   "tier": "BODY",
-   "rule": "CLC",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 8
-  },
-  "carry_after_call": {
-   "tier": "BODY",
-   "rule": "CF tested directly after a call",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 18
-  },
-  "zf_after_call": {
-   "tier": "BODY",
-   "rule": "ZF tested directly after a call",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 3
-  },
-  "mov_r_0_literal": {
-   "tier": "BODY",
-   "rule": "MOV r,0 literal without fixup (MSC: SUB r,r)",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 27
+   "accepted_asm_owners": 6
   },
   "les_ax": {
    "tier": "BODY",
    "rule": "LES into AX",
    "accepted_c_owners": 0,
    "accepted_asm_owners": 99
+  },
+  "les_bp": {
+   "tier": "BODY",
+   "rule": "LES into BP",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 1
   },
   "les_cx": {
    "tier": "BODY",
@@ -237,47 +147,53 @@
    "accepted_c_owners": 0,
    "accepted_asm_owners": 19
   },
-  "les_bp": {
-   "tier": "BODY",
-   "rule": "LES into BP",
+  "livein_cx": {
+   "tier": "FRAME",
+   "rule": "CX read before written outside the MSC full-save prologue",
    "accepted_c_owners": 0,
-   "accepted_asm_owners": 1
+   "accepted_asm_owners": 15
   },
-  "lds_cx": {
+  "livein_di": {
+   "tier": "FRAME",
+   "rule": "DI read before written: register argument",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 46
+  },
+  "livein_es": {
+   "tier": "FRAME",
+   "rule": "ES used before loaded: segment register argument",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 12
+  },
+  "livein_si": {
+   "tier": "FRAME",
+   "rule": "SI read before written: register argument",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 26
+  },
+  "loope": {
    "tier": "BODY",
-   "rule": "LDS into CX",
+   "rule": "LOOPE",
    "accepted_c_owners": 0,
    "accepted_asm_owners": 4
   },
-  "lds_dx": {
+  "loopne": {
    "tier": "BODY",
-   "rule": "LDS into DX",
+   "rule": "LOOPNE (MSC exits a loop with Jcc then LOOP)",
    "accepted_c_owners": 0,
-   "accepted_asm_owners": 6
+   "accepted_asm_owners": 5
   },
-  "xchg_other": {
+  "mov_r_0_literal": {
    "tier": "BODY",
-   "rule": "XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)",
+   "rule": "MOV r,0 literal without fixup (MSC: SUB r,r)",
    "accepted_c_owners": 0,
-   "accepted_asm_owners": 141
+   "accepted_asm_owners": 27
   },
-  "indirect_near_call": {
-   "tier": "BODY",
-   "rule": "near CALL through register/memory",
+  "mov_r_sp": {
+   "tier": "FRAME",
+   "rule": "stack arguments addressed through MOV r,SP without BP frame",
    "accepted_c_owners": 0,
-   "accepted_asm_owners": 3
-  },
-  "xlatb": {
-   "tier": "BODY",
-   "rule": "XLAT",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 2
-  },
-  "pop_ss": {
-   "tier": "BODY",
-   "rule": "POP SS",
-   "accepted_c_owners": 0,
-   "accepted_asm_owners": 4
+   "accepted_asm_owners": 11
   },
   "mov_ss_r": {
    "tier": "BODY",
@@ -285,17 +201,53 @@
    "accepted_c_owners": 0,
    "accepted_asm_owners": 8
   },
-  "str_segov": {
-   "tier": "BODY",
-   "rule": "string instruction with explicit segment override",
+  "passes_register_context": {
+   "tier": "FRAME",
+   "rule": "calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
    "accepted_c_owners": 0,
-   "accepted_asm_owners": 16
+   "accepted_asm_owners": 27
   },
-  "stos_nonrep": {
-   "tier": "BODY",
-   "rule": "non-REP STOS",
+  "pop_at_entry": {
+   "tier": "FRAME",
+   "rule": "pops the caller's return address at entry (stack manipulation)",
    "accepted_c_owners": 0,
-   "accepted_asm_owners": 30
+   "accepted_asm_owners": 2
+  },
+  "pop_reg_before_pop_bp_nonmsc": {
+   "tier": "FRAME",
+   "rule": "register popped directly before POP BP although the routine allocated locals (every MSC profile then restores SP with MOV SP,BP), or the popped registers are not a subset of SI/DI/DS, or DI is popped before SI (MSC pushes DI, SI)",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 13
+  },
+  "pop_ss": {
+   "tier": "BODY",
+   "rule": "POP SS",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 4
+  },
+  "popf": {
+   "tier": "BODY",
+   "rule": "POPF",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 18
+  },
+  "pops_caller_stack": {
+   "tier": "FRAME",
+   "rule": "pops more words than pushed, outside the MSC full-save epilogue",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 5
+  },
+  "push_cs_indirect_near_call": {
+   "tier": "BODY",
+   "rule": "PUSH CS; CALL near indirect (a far callee reached through a near pointer; C has no such pointer type, probe/fl.c F8-F10 and sb.c S2 never push CS)",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 3
+  },
+  "pushf": {
+   "tier": "BODY",
+   "rule": "PUSHF",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 26
   },
   "rcl_cl": {
    "tier": "BODY",
@@ -303,23 +255,71 @@
    "accepted_c_owners": 0,
    "accepted_asm_owners": 1
   },
-  "ss_override_ds_intact": {
-   "tier": "BODY",
-   "rule": "SS: override on DGROUP data while DS was never repointed (MSC emits SS: only after LDS/MOV DS)",
+  "save_order_si_di": {
+   "tier": "FRAME",
+   "rule": "SI saved before DI outside the MSC full-save (_saveregs/_interrupt) prologue",
    "accepted_c_owners": 0,
-   "accepted_asm_owners": 6
+   "accepted_asm_owners": 8
   },
-  "inline_nop": {
+  "ss_override_direct": {
    "tier": "BODY",
-   "rule": "NOP not following an unconditional transfer (I/O delay; MSC pads only after JMP)",
+   "rule": "SS: override on a direct (register-free) DGROUP address; MSC reaches SS only through based pointers held in BX/SI/DI/BP (_based(_segname(\"_STACK\")), probe/sb.c S3,S4) or FP emulator operands",
    "accepted_c_owners": 0,
-   "accepted_asm_owners": 4
+   "accepted_asm_owners": 5
   },
-  "carry_branch_after_arith": {
+  "stc": {
    "tier": "BODY",
-   "rule": "JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
+   "rule": "STC",
    "accepted_c_owners": 0,
-   "accepted_asm_owners": 28
+   "accepted_asm_owners": 17
+  },
+  "std": {
+   "tier": "BODY",
+   "rule": "STD",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 8
+  },
+  "stos_nonrep": {
+   "tier": "BODY",
+   "rule": "non-REP STOS",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 30
+  },
+  "str_segov": {
+   "tier": "BODY",
+   "rule": "string instruction with explicit segment override",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 16
+  },
+  "test_rr": {
+   "tier": "BODY",
+   "rule": "TEST r,r zero test (MSC: OR r,r)",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 126
+  },
+  "unreached_bytes": {
+   "tier": "FRAME",
+   "rule": "non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 23
+  },
+  "xchg_other": {
+   "tier": "BODY",
+   "rule": "XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 141
+  },
+  "xlatb": {
+   "tier": "BODY",
+   "rule": "XLAT",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 2
+  },
+  "zf_after_call": {
+   "tier": "BODY",
+   "rule": "ZF tested directly after a call",
+   "accepted_c_owners": 0,
+   "accepted_asm_owners": 3
   }
  },
  "non_decisive_markers": {
@@ -351,15 +351,27 @@
   "xchg_ax_bx": "22 C owners",
   "xchg_di_si": "strcpy intrinsic template",
   "stack_addr_with_ds": "PUSH DS with LEA [BP] in 50 C owners (medium model assumes SS==DS)",
-  "lodsw/lodsb with segment override, push es, mov r,es": "seen in C or not provably absent"
+  "lodsw/lodsb with segment override, push es, mov r,es": "seen in C or not provably absent",
+  "call_then_pop_bp": "proposed 'Pascal call followed by POP BP without MOV SP,BP': MSC 5.10 /O,/Os,/Ot,/Ox emits PUSH CS; CALL near or CALL FAR then POP BP; RETF n (probe/pc.c PC1-PC3,PC7; fl.c F11; fr.c E7,E8); 1 accepted C owner (msc510 release_near_buffer 1000:affa) has ADD SP,2; POP BP",
+  "indirect_near_call": "near CALL through register/memory",
+  "inline_nop": "NOP not following an unconditional transfer (I/O delay; MSC pads only after JMP)",
+  "int": "INT (C needs int86/_asm)",
+  "pop_reg_before_pop_bp": "register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
+  "ss_override_ds_intact": "SS: override on DGROUP data while DS was never repointed (MSC emits SS: only after LDS/MOV DS)",
+  "xor_rr": "XOR r,r zeroing outside an intrinsic string template (MSC: SUB r,r)"
  },
  "summary": {
-  "asm_owners": 381,
+  "asm_owners": 382,
+  "asm_census_idiom": 13,
+  "asm_codegen_body": 63,
   "asm_fm_asm_module": 11,
-  "asm_frame_abi": 283,
-  "asm_codegen_body": 64,
-  "hypothesis": 22,
-  "hypothesis_bytes": 525
+  "asm_frame_abi": 271,
+  "asm_library_member": 1,
+  "asm_other": 2,
+  "asm_reviewed_escalation": 1,
+  "asm_same_source": 1,
+  "hypothesis": 19,
+  "hypothesis_bytes": 579
  },
  "targets": {
   "root:0000:1414": {
@@ -426,7 +438,7 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "int at 1583: INT (C needs int86/_asm)"
+    "int_non_fp at 1583: INT with a vector outside the FP emulator range 34h-3Dh"
    ],
    "note": "single machine-control body marker; a C function with an _asm block would also emit it"
   },
@@ -437,8 +449,9 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_es at 1587: ES used before loaded: segment register argument",
-    "int at 158c, 159a, 15a8, 15bc: INT (C needs int86/_asm)"
+    "ds_from_cs at 15b3: PUSH CS; POP DS (MSC never loads DS from CS)",
+    "int_non_fp at 158c, 159a, 15a8, 15bc: INT with a vector outside the FP emulator range 34h-3Dh",
+    "livein_es at 1587: ES used before loaded: segment register argument"
    ]
   },
   "root:0000:15e2": {
@@ -448,7 +461,7 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "int at 15e5, 15f0, 15fb, 1606: INT (C needs int86/_asm)",
+    "int_non_fp at 15e5, 15f0, 15fb, 1606: INT with a vector outside the FP emulator range 34h-3Dh",
     "lds_dx at 15eb, 15f6, 1601: LDS into DX"
    ]
   },
@@ -501,7 +514,7 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "inline_nop at 1662, 1663, 1664, 1665: NOP not following an unconditional transfer (I/O delay; MSC pads only after JMP)",
+    "inline_nop_non_fp at 1662, 1663, 1664, 1665: NOP not after an unconditional transfer, not before WAIT, in a routine without FP emulator INT 34h-3Dh",
     "jcxz at 1658, 16b2: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "loopne at 1656, 16af: LOOPNE (MSC exits a loop with Jcc then LOOP)",
     "popf at 16b1: POPF",
@@ -525,7 +538,7 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "int at 16f4, 1702: INT (C needs int86/_asm)",
+    "int_non_fp at 16f4, 1702: INT with a vector outside the FP emulator range 34h-3Dh",
     "test_rr at 16fa: TEST r,r zero test (MSC: OR r,r)"
    ]
   },
@@ -543,30 +556,30 @@
    "group": "winlife/events",
    "public": "LOWERCASE_EVENT_CHARACTER",
    "size": 20,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "census_idiom",
    "evidence": [
-    "no decisive marker in the v1.1 bytes; weak markers only: none"
+    "word load MOV AX,[BP+6] followed by byte compares CMP AL,imm (0 of 1,253 C owners); ~10 C shapes on 3 profiles give CMP BYTE PTR [BP+6] or MOV AL (D:/Prog/pop2_recon/build/workers/w8_asmc_win/)"
    ]
   },
   "root:1000:ad69": {
    "group": "winlife/events",
    "public": "UPPERCASE_EVENT_CHARACTER",
    "size": 20,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "census_idiom",
    "evidence": [
-    "no decisive marker in the v1.1 bytes; weak markers only: odd_entry"
+    "the uppercase twin of 1000:ac68: same MOV AX,[BP+6]; CMP AL,imm shape (0 of 1,253 C owners)"
    ]
   },
   "root:1000:baac": {
    "group": "itemdlg/itemdlg",
    "public": "STORE_BYTE_IN_INDEXED_SLOT",
    "size": 30,
-   "verdict": "asm",
-   "basis": "frame_abi",
+   "verdict": "hypothesis",
+   "basis": "no_decisive_marker",
    "evidence": [
-    "pop_reg_before_pop_bp at bac6: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)"
+    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
    ]
   },
   "root:1129:0000": {
@@ -576,8 +589,8 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 002a: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "les_ax at 0009: LES into AX"
+    "les_ax at 0009: LES into AX",
+    "pop_reg_before_pop_bp_nonmsc at 002a foreign-reg: register popped directly before POP BP although the routine allocated locals (every MSC profile then restores SP with MOV SP,BP), or the popped registers are not a subset of SI/DI/DS, or DI is popped before SI (MSC pushes DI, SI)"
    ]
   },
   "root:1129:002e": {
@@ -587,8 +600,8 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 0050: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "les_ax at 0037: LES into AX"
+    "les_ax at 0037: LES into AX",
+    "pop_reg_before_pop_bp_nonmsc at 0050 foreign-reg: register popped directly before POP BP although the routine allocated locals (every MSC profile then restores SP with MOV SP,BP), or the popped registers are not a subset of SI/DI/DS, or DI is popped before SI (MSC pushes DI, SI)"
    ]
   },
   "root:1129:0054": {
@@ -599,7 +612,7 @@
    "basis": "frame_abi",
    "evidence": [
     "livein_di at 0054: DI read before written: register argument",
-    "pop_reg_before_pop_bp at 0082: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
+    "pop_reg_before_pop_bp_nonmsc at 0082 foreign-reg: register popped directly before POP BP although the routine allocated locals (every MSC profile then restores SP with MOV SP,BP), or the popped registers are not a subset of SI/DI/DS, or DI is popped before SI (MSC pushes DI, SI)",
     "popf at 007d: POPF",
     "pushf at 005b: PUSHF",
     "test_rr at 0063: TEST r,r zero test (MSC: OR r,r)"
@@ -612,8 +625,8 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "test_rr at 0089: TEST r,r zero test (MSC: OR r,r)",
     "mov_r_0_literal at 00ab: MOV r,0 literal without fixup (MSC: SUB r,r)",
+    "test_rr at 0089: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 0097 ax_word ptr [0x2450]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -628,8 +641,8 @@
     "jcxz at 0112, 015f, 016a: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "les_ax at 0199: LES into AX",
     "les_dx at 018c: LES into DX",
-    "test_rr at 013c, 01b5: TEST r,r zero test (MSC: OR r,r)",
     "stos_nonrep at 00fe, 0129: non-REP STOS",
+    "test_rr at 013c, 01b5: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 00fc ah_al, 0125 ah_al: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -640,11 +653,11 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_es at 01bf: ES used before loaded: segment register argument",
-    "int at 01c4, 01ce, 01df, 0254: INT (C needs int86/_asm)",
+    "int_non_fp at 01c4, 01ce, 01df, 0254: INT with a vector outside the FP emulator range 34h-3Dh",
     "jcxz at 023f: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "les_ax at 01e1: LES into AX",
     "les_dx at 026e: LES into DX",
+    "livein_es at 01bf: ES used before loaded: segment register argument",
     "mov_r_0_literal at 0233: MOV r,0 literal without fixup (MSC: SUB r,r)",
     "stos_nonrep at 0201, 0221: non-REP STOS",
     "xchg_other at 0202 ax_di: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
@@ -657,7 +670,7 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "int at 02d9: INT (C needs int86/_asm)",
+    "int_non_fp at 02d9: INT with a vector outside the FP emulator range 34h-3Dh",
     "jcxz at 02c4: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "les_dx at 02c9: LES into DX"
    ]
@@ -669,7 +682,7 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "int at 0313: INT (C needs int86/_asm)",
+    "int_non_fp at 0313: INT with a vector outside the FP emulator range 34h-3Dh",
     "jcxz at 030f: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "xchg_other at 02f1 ax_word ptr [0x1cd0], 02ed dx_word ptr [0x1cd2]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -678,10 +691,10 @@
    "group": "graf/cursor_and_bitmap_frontend",
    "public": "LOAD_CURSOR_RESOURCE",
    "size": 28,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "census_idiom",
    "evidence": [
-    "no decisive marker in the v1.1 bytes; weak markers only: none"
+    "argument passed as MOV AX,[BP+6]; PUSH AX and the call as PUSH CS; CALL near: msc510 x12 flag sets give PUSH WORD PTR [BP+6] and a far call; msc600/600a add MOV SP,BP (D:/Prog/pop2_recon/build/workers/w8_asmc_heap/l1.c, q_lc.c)"
    ]
   },
   "root:1129:0332": {
@@ -704,10 +717,10 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_cx at 03da: CX read before written: register argument outside _fastcall AX/DX/BX",
+    "livein_cx at 03da: CX read before written outside the MSC full-save prologue",
     "mov_r_sp at 0428: stack arguments addressed through MOV r,SP without BP frame",
-    "unreached_bytes at 1@0453: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
-    "mov_ss_r at 042e, 043c: MOV SS,r"
+    "mov_ss_r at 042e, 043c: MOV SS,r",
+    "unreached_bytes at 1@0453: non-NOP bytes not reachable from the entry (data or second entry inside the extent)"
    ]
   },
   "root:1129:045c": {
@@ -751,7 +764,7 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "save_order_si_di at 1346: SI saved before DI (MSC 6.00A always pushes DI, SI)"
+    "save_order_si_di at 1346: SI saved before DI outside the MSC full-save (_saveregs/_interrupt) prologue"
    ]
   },
   "root:1129:13b3": {
@@ -786,8 +799,8 @@
     "les_ax at 14df, 14e7: LES into AX",
     "les_cx at 14f7, 1529: LES into CX",
     "std at 1528: STD",
-    "test_rr at 1587: TEST r,r zero test (MSC: OR r,r)",
     "str_segov at 13fc str_lodsw_segov, 1409 str_lodsw_segov, 1416 str_lodsw_segov, 1423 str_lodsw_segov: string instruction with explicit segment override",
+    "test_rr at 1587: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 141d ax_di, 142a ax_di, 1403 ax_dx, 146c ax_dx: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -831,7 +844,7 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "carry_branch_after_arith at 165d, 1677, 167b: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
+    "carry_branch_after_arith at 165d, 1677, 167b: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
     "les_ax at 1654: LES into AX"
    ]
   },
@@ -843,7 +856,6 @@
    "basis": "frame_abi",
    "evidence": [
     "bp_general at 1694: BP used as a general/data register",
-    "pop_reg_before_pop_bp at 16c7: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "stc at 16c0: STC",
     "test_rr at 1697: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 16a9 ax_word ptr [bp + 2]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
@@ -856,7 +868,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 1711: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "passes_register_context at 1701->root:1129:6f2a needs di: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
     "test_rr at 16ed: TEST r,r zero test (MSC: OR r,r)"
    ]
@@ -917,10 +928,9 @@
    "basis": "frame_abi",
    "evidence": [
     "bp_general at 1834: BP used as a general/data register",
-    "livein_si at 17fc: SI read before written: register argument",
-    "pop_reg_before_pop_bp at 1825: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "carry_after_call at 180f: CF tested directly after a call",
     "les_bp at 1804: LES into BP",
+    "livein_si at 17fc: SI read before written: register argument",
     "xchg_other at 1807 ax_bp, 1822 ax_bp: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -965,10 +975,9 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_si at 1884: SI read before written: register argument",
-    "pop_reg_before_pop_bp at 18c4: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "carry_after_call at 18a2: CF tested directly after a call",
     "les_ax at 189a: LES into AX",
+    "livein_si at 1884: SI read before written: register argument",
     "stc at 18bb: STC",
     "test_rr at 188d, 1896: TEST r,r zero test (MSC: OR r,r)"
    ]
@@ -980,7 +989,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 194a: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "carry_after_call at 18e8: CF tested directly after a call",
     "jcxz at 190d: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "les_ax at 18e0, 18f8, 194f: LES into AX",
@@ -1015,30 +1023,30 @@
    "group": "handle_ownership",
    "public": "P2H",
    "size": 30,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "census_idiom",
    "evidence": [
-    "no decisive marker in the v1.1 bytes; weak markers only: les, mov_r_es"
+    "les bx,[bp+6]; mov ax,es; or ax,bx far null test returning the OR's zero: 0 of 1,253 accepted C owners; msc510/msc600/msc600a compile 32-38 B with MSC's mov ax,[bp+8]; or ax,r test (D:/Prog/pop2_recon/build/workers/w8_asmc_heap/a1-a3.c)"
    ]
   },
   "root:1129:19aa": {
    "group": "payload_header",
    "public": "CLEAR_PAYLOAD_HEADER",
    "size": 22,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "census_idiom",
    "evidence": [
-    "no decisive marker in the v1.1 bytes; weak markers only: les, mov_r_es"
+    "same les/mov ax,es/or null test (0 of 1,253 C); word AND es:[bx-6],3fffh where every profile narrows &=0x3fff to a byte AND (D:/Prog/pop2_recon/build/workers/w8_asmc_heap/c1-c3.c)"
    ]
   },
   "root:1129:19c0": {
    "group": "payload_header",
    "public": "PGETSIZE",
    "size": 27,
-   "verdict": "asm",
-   "basis": "frame_abi",
+   "verdict": "hypothesis",
+   "basis": "no_decisive_marker",
    "evidence": [
-    "pop_reg_before_pop_bp at 19d7: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)"
+    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
    ]
   },
   "root:1129:19dc": {
@@ -1048,10 +1056,9 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_si at 19dc: SI read before written: register argument",
-    "pop_reg_before_pop_bp at 1a00: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "carry_after_call at 19f2: CF tested directly after a call",
     "les_ax at 19e1, 19ea: LES into AX",
+    "livein_si at 19dc: SI read before written: register argument",
     "xchg_other at 19fb ax_si: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -1063,7 +1070,7 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 1a0d: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
-    "carry_branch_after_arith at 1a1e, 1a5c, 1ad2: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
+    "carry_branch_after_arith at 1a1e, 1a5c, 1ad2: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
     "les_ax at 1a13, 1a53, 1a85: LES into AX",
     "xchg_other at 1ad8 cx_di: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -1076,8 +1083,8 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 1b46: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
-    "carry_branch_after_arith at 1b69: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
-    "int at 1b73, 1b79, 1bd9, 1bec: INT (C needs int86/_asm)",
+    "carry_branch_after_arith at 1b69: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
+    "int_non_fp at 1b73, 1b79, 1bd9, 1bec: INT with a vector outside the FP emulator range 34h-3Dh",
     "les_ax at 1b5b: LES into AX",
     "test_rr at 1bd3: TEST r,r zero test (MSC: OR r,r)"
    ]
@@ -1089,12 +1096,13 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "unreached_bytes at 8@1d4e: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
-    "int at 1c5c, 1c6b, 1c77, 1cc8: INT (C needs int86/_asm)",
+    "ds_from_cs at 1cd3: PUSH CS; POP DS (MSC never loads DS from CS)",
+    "int_non_fp at 1c5c, 1c6b, 1c77, 1cc8: INT with a vector outside the FP emulator range 34h-3Dh",
     "les_ax at 1c45: LES into AX",
     "loope at 1d06: LOOPE",
     "loopne at 1cf9: LOOPNE (MSC exits a loop with Jcc then LOOP)",
     "test_rr at 1c60, 1cdd, 1cf7, 1d0d: TEST r,r zero test (MSC: OR r,r)",
+    "unreached_bytes at 8@1d4e: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
     "xchg_other at 1cf5 ax_dx: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -1106,10 +1114,10 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 1d59: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
-    "unreached_bytes at 45@1e7b: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
     "carry_after_call at 1e62: CF tested directly after a call",
-    "carry_branch_after_arith at 1d6a, 1db7, 1e44: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
-    "les_ax at 1d5f, 1dae, 1ded, 1e67: LES into AX"
+    "carry_branch_after_arith at 1d6a, 1db7, 1e44: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
+    "les_ax at 1d5f, 1dae, 1ded, 1e67: LES into AX",
+    "unreached_bytes at 45@1e7b: non-NOP bytes not reachable from the entry (data or second entry inside the extent)"
    ]
   },
   "root:1129:1ea8": {
@@ -1119,7 +1127,7 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "int at 1eb7, 1ebb: INT (C needs int86/_asm)",
+    "int_non_fp at 1eb7, 1ebb: INT with a vector outside the FP emulator range 34h-3Dh",
     "test_rr at 1eb1: TEST r,r zero test (MSC: OR r,r)"
    ]
   },
@@ -1131,7 +1139,7 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 1ec1: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
-    "carry_branch_after_arith at 1ed2, 1f10, 1f9e: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
+    "carry_branch_after_arith at 1ed2, 1f10, 1f9e: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
     "jcxz at 1fcb: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "les_ax at 1ec7, 1f07, 1f2d, 1f47: LES into AX"
    ]
@@ -1143,8 +1151,7 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 2058: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "carry_branch_after_arith at 2017, 209c: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
+    "carry_branch_after_arith at 2017, 209c: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
     "les_ax at 2050: LES into AX",
     "std at 2090: STD",
     "xchg_other at 2081 ax_si: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
@@ -1157,7 +1164,7 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "carry_branch_after_arith at 20f9: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)"
+    "carry_branch_after_arith at 20f9: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h"
    ]
   },
   "root:1129:20ff": {
@@ -1168,7 +1175,7 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 2102: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
-    "carry_branch_after_arith at 2112, 214f, 2181: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
+    "carry_branch_after_arith at 2112, 214f, 2181: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
     "clc at 2242: CLC",
     "jcxz at 2225, 223d: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "les_ax at 2146, 21e0: LES into AX",
@@ -1183,7 +1190,7 @@
    "basis": "frame_abi",
    "evidence": [
     "flags_result_consumed at root:1129:17fc@180c jae, root:1129:1884@189f jae, root:1129:19dc@19ef jae: a caller tests CF/ZF directly after calling it: result returned in flags",
-    "ss_override_ds_intact at 2245, 2251: SS: override on DGROUP data while DS was never repointed (MSC emits SS: only after LDS/MOV DS)"
+    "ss_override_direct at 2245, 2251: SS: override on a direct (register-free) DGROUP address; MSC reaches SS only through based pointers held in BX/SI/DI/BP (_based(_segname(\"_STACK\")), probe/sb.c S3,S4) or FP emulator operands"
    ]
   },
   "root:1129:225b": {
@@ -1194,9 +1201,9 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 225e: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
-    "flags_result_consumed at root:1129:23c9@23ed jb: a caller tests CF/ZF directly after calling it: result returned in flags",
-    "carry_branch_after_arith at 2272, 22a5, 22f5: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
+    "carry_branch_after_arith at 2272, 22a5, 22f5: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
     "clc at 227b: CLC",
+    "flags_result_consumed at root:1129:23c9@23ed jb: a caller tests CF/ZF directly after calling it: result returned in flags",
     "jcxz at 22e0: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "les_ax at 229c, 22e5, 2357: LES into AX",
     "stc at 2356: STC"
@@ -1209,8 +1216,8 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_si at 2361: SI read before written: register argument",
-    "les_ax at 2361: LES into AX"
+    "les_ax at 2361: LES into AX",
+    "livein_si at 2361: SI read before written: register argument"
    ]
   },
   "root:1129:2390": {
@@ -1220,8 +1227,8 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_si at 2390: SI read before written: register argument",
-    "carry_branch_after_arith at 23a1: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)"
+    "carry_branch_after_arith at 23a1: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
+    "livein_si at 2390: SI read before written: register argument"
    ]
   },
   "root:1129:23c9": {
@@ -1232,9 +1239,9 @@
    "basis": "frame_abi",
    "evidence": [
     "bp_general at 23ca: BP used as a general/data register",
+    "carry_after_call at 23f0: CF tested directly after a call",
     "livein_si at 23c9: SI read before written: register argument",
     "passes_register_context at 23dd->root:1129:2361 needs si: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
-    "carry_after_call at 23f0: CF tested directly after a call",
     "stc at 242e: STC"
    ]
   },
@@ -1259,12 +1266,12 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 24a3: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
+    "carry_branch_after_arith at 24b3, 24ef: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
+    "clc at 25a8: CLC",
+    "flags_result_consumed at root:1129:1756@17bf jae, root:1129:18c8@18e5 jb: a caller tests CF/ZF directly after calling it: result returned in flags",
+    "les_ax at 24d3, 2545, 25a0, 25af: LES into AX",
     "livein_si at 24a0: SI read before written: register argument",
     "passes_register_context at 2551->root:1129:2361 needs si, 255c->root:1129:2390 needs si: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
-    "flags_result_consumed at root:1129:1756@17bf jae, root:1129:18c8@18e5 jb: a caller tests CF/ZF directly after calling it: result returned in flags",
-    "carry_branch_after_arith at 24b3, 24ef: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
-    "clc at 25a8: CLC",
-    "les_ax at 24d3, 2545, 25a0, 25af: LES into AX",
     "stc at 2537: STC"
    ]
   },
@@ -1276,7 +1283,6 @@
    "basis": "frame_abi",
    "evidence": [
     "bp_general at 25c5: BP used as a general/data register",
-    "pop_reg_before_pop_bp at 25e9: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "les_ax at 25cc: LES into AX",
     "test_rr at 25c8: TEST r,r zero test (MSC: OR r,r)"
    ]
@@ -1289,7 +1295,6 @@
    "basis": "frame_abi",
    "evidence": [
     "ds_from_ss at 2644: DS loaded by PUSH SS; POP DS (MSC _loadds uses MOV AX,DGROUP; MOV DS,AX)",
-    "pop_reg_before_pop_bp at 2688: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "les_dx at 264f: LES into DX"
    ]
   },
@@ -1301,7 +1306,6 @@
    "basis": "frame_abi",
    "evidence": [
     "ds_from_ss at 2690: DS loaded by PUSH SS; POP DS (MSC _loadds uses MOV AX,DGROUP; MOV DS,AX)",
-    "pop_reg_before_pop_bp at 26c6: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "les_dx at 269b: LES into DX",
     "xchg_other at 26b7 ax_dx: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -1347,7 +1351,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 27ab: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "les_dx at 278b, 2795, 279f: LES into DX"
    ]
   },
@@ -1360,7 +1363,7 @@
    "evidence": [
     "add_sp_neg at 27b2: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
     "carry_after_call at 28f6, 2900: CF tested directly after a call",
-    "carry_branch_after_arith at 2859, 285e: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
+    "carry_branch_after_arith at 2859, 285e: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
     "les_ax at 28bd, 2940: LES into AX",
     "les_dx at 27d9, 2862, 2919: LES into DX",
     "xchg_other at 2824 ax_di, 283a ax_di, 2825 dx_si: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
@@ -1374,9 +1377,9 @@
    "basis": "frame_abi",
    "evidence": [
     "ds_from_ss at 2960: DS loaded by PUSH SS; POP DS (MSC _loadds uses MOV AX,DGROUP; MOV DS,AX)",
+    "flags_result_consumed at root:1129:26de@272a jb: a caller tests CF/ZF directly after calling it: result returned in flags",
     "mov_r_sp at 2969: stack arguments addressed through MOV r,SP without BP frame",
-    "pops_caller_stack at 2974: pops more words than it pushed (takes the caller's return address/arguments off the stack)",
-    "flags_result_consumed at root:1129:26de@272a jb: a caller tests CF/ZF directly after calling it: result returned in flags"
+    "pops_caller_stack at 2974: pops more words than pushed, outside the MSC full-save epilogue"
    ]
   },
   "root:1129:2977": {
@@ -1387,8 +1390,8 @@
    "basis": "frame_abi",
    "evidence": [
     "ds_from_ss at 2979: DS loaded by PUSH SS; POP DS (MSC _loadds uses MOV AX,DGROUP; MOV DS,AX)",
-    "mov_r_sp at 2982: stack arguments addressed through MOV r,SP without BP frame",
-    "flags_result_consumed at root:1129:26de@271c jb, root:1129:27af@28fd jb: a caller tests CF/ZF directly after calling it: result returned in flags"
+    "flags_result_consumed at root:1129:26de@271c jb, root:1129:27af@28fd jb: a caller tests CF/ZF directly after calling it: result returned in flags",
+    "mov_r_sp at 2982: stack arguments addressed through MOV r,SP without BP frame"
    ]
   },
   "root:1129:2990": {
@@ -1399,7 +1402,7 @@
    "basis": "frame_abi",
    "evidence": [
     "flags_result_consumed at root:1129:26de@2725 jb, root:1129:27af@28f3 jb: a caller tests CF/ZF directly after calling it: result returned in flags",
-    "ss_override_ds_intact at 2993: SS: override on DGROUP data while DS was never repointed (MSC emits SS: only after LDS/MOV DS)"
+    "ss_override_direct at 2993: SS: override on a direct (register-free) DGROUP address; MSC reaches SS only through based pointers held in BX/SI/DI/BP (_based(_segname(\"_STACK\")), probe/sb.c S3,S4) or FP emulator operands"
    ]
   },
   "root:1129:2999": {
@@ -1409,7 +1412,7 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "ss_override_ds_intact at 299c: SS: override on DGROUP data while DS was never repointed (MSC emits SS: only after LDS/MOV DS)"
+    "ss_override_direct at 299c: SS: override on a direct (register-free) DGROUP address; MSC reaches SS only through based pointers held in BX/SI/DI/BP (_based(_segname(\"_STACK\")), probe/sb.c S3,S4) or FP emulator operands"
    ]
   },
   "root:1129:29a6": {
@@ -1429,21 +1432,19 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 2ade: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "passes_register_context at 29e2->root:1129:19dc needs si, 2a51->root:1129:19dc needs si: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
-    "int at 29c7, 2a03, 2a39, 2a9d: INT (C needs int86/_asm)",
+    "int_non_fp at 29c7, 2a03, 2a39, 2a9d: INT with a vector outside the FP emulator range 34h-3Dh",
     "lds_dx at 29c1: LDS into DX",
-    "xor_rr at 29b3, 29ce, 29d6, 2a34: XOR r,r zeroing outside an intrinsic string template (MSC: SUB r,r)"
+    "passes_register_context at 29e2->root:1129:19dc needs si, 2a51->root:1129:19dc needs si: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)"
    ]
   },
   "root:1129:2ae0": {
    "group": "sound2/load_sound_driver",
    "public": "RELEASE_LOADED_DRIVER",
    "size": 30,
-   "verdict": "asm",
-   "basis": "frame_abi",
+   "verdict": "hypothesis",
+   "basis": "no_decisive_marker",
    "evidence": [
-    "pop_reg_before_pop_bp at 2afc: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)"
+    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
    ]
   },
   "root:1129:2afe": {
@@ -1453,11 +1454,9 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 2b7a: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "passes_register_context at 2b43->root:1129:19dc needs si: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
-    "int at 2b15, 2b25, 2b35, 2b62: INT (C needs int86/_asm)",
+    "int_non_fp at 2b15, 2b25, 2b35, 2b62: INT with a vector outside the FP emulator range 34h-3Dh",
     "lds_dx at 2b0f: LDS into DX",
-    "xor_rr at 2b07, 2b21, 2b23, 2b31: XOR r,r zeroing outside an intrinsic string template (MSC: SUB r,r)"
+    "passes_register_context at 2b43->root:1129:19dc needs si: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)"
    ]
   },
   "root:1129:2b7c": {
@@ -1467,7 +1466,7 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 2b8a: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)"
+    "pop_reg_before_pop_bp_nonmsc at 2b8a foreign-reg: register popped directly before POP BP although the routine allocated locals (every MSC profile then restores SP with MOV SP,BP), or the popped registers are not a subset of SI/DI/DS, or DI is popped before SI (MSC pushes DI, SI)"
    ]
   },
   "root:1129:2df0": {
@@ -1478,9 +1477,9 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 2df3: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
-    "passes_register_context at 2ea2->root:1129:3180 needs es, 2eb2->root:1129:2ffa needs es: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
     "jcxz at 2e55, 2ec4: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "les_ax at 2df8, 2ef0: LES into AX",
+    "passes_register_context at 2ea2->root:1129:3180 needs es, 2eb2->root:1129:2ffa needs es: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
     "popf at 2e9b: POPF",
     "pushf at 2e8a: PUSHF",
     "str_segov at 2e38 str_lodsw_segov, 2e41 str_lodsw_segov, 2e4a str_lodsw_segov, 2e57 str_lodsw_segov: string instruction with explicit segment override",
@@ -1506,17 +1505,17 @@
    "basis": "frame_abi",
    "evidence": [
     "bp_general at 2f42, 2f64: BP used as a general/data register",
+    "carry_branch_after_arith at 2f25: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
     "iret_without_interrupt_frame at 2fb3: IRET without the MSC _interrupt register-save prologue",
-    "livein_cx at 2f10: CX read before written: register argument outside _fastcall AX/DX/BX",
+    "jcxz at 2f1f: JCXZ (MSC guards loops with OR CX,CX; JE)",
+    "livein_cx at 2f10: CX read before written outside the MSC full-save prologue",
     "livein_si at 2f10: SI read before written: register argument",
     "mov_r_sp at 2f6b: stack arguments addressed through MOV r,SP without BP frame",
-    "pop_reg_before_pop_bp at 2f91: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "carry_branch_after_arith at 2f25: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
-    "jcxz at 2f1f: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "mov_ss_r at 2f73, 2f8a: MOV SS,r",
+    "pop_reg_before_pop_bp_nonmsc at 2f91 foreign-reg: register popped directly before POP BP although the routine allocated locals (every MSC profile then restores SP with MOV SP,BP), or the popped registers are not a subset of SI/DI/DS, or DI is popped before SI (MSC pushes DI, SI)",
     "pushf at 2f85, 2fa1: PUSHF",
-    "zf_after_call at 2f5f: ZF tested directly after a call",
-    "xchg_other at 2f41 ax_si: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
+    "xchg_other at 2f41 ax_si: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)",
+    "zf_after_call at 2f5f: ZF tested directly after a call"
    ]
   },
   "root:1129:2fb4": {
@@ -1537,17 +1536,16 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
+    "flags_result_consumed at root:1129:2f10@2f5c je: a caller tests CF/ZF directly after calling it: result returned in flags",
     "livein_di at 2ffa: DI read before written: register argument",
     "livein_es at 2ffa: ES used before loaded: segment register argument",
     "livein_si at 2ffa: SI read before written: register argument",
-    "unreached_bytes at 2@30c1: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
     "passes_register_context at 3059->root:1129:3180 needs es, 306e->root:1129:3180 needs es, 313c->root:1129:3180 needs es, 3144->root:1129:3180 needs es: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
-    "flags_result_consumed at root:1129:2f10@2f5c je: a caller tests CF/ZF directly after calling it: result returned in flags",
-    "test_rr at 300d: TEST r,r zero test (MSC: OR r,r)",
-    "xlatb at 3034: XLAT",
-    "xor_rr at 3076, 30c5, 30d3, 30e1: XOR r,r zeroing outside an intrinsic string template (MSC: SUB r,r)",
     "str_segov at 2ffd str_lodsb_segov, 312e str_lodsb_segov: string instruction with explicit segment override",
-    "xchg_other at 3147 ax_dx, 2ffa si_word ptr [di + 4], 306a si_word ptr [di + 4]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
+    "test_rr at 300d: TEST r,r zero test (MSC: OR r,r)",
+    "unreached_bytes at 2@30c1: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
+    "xchg_other at 3147 ax_dx, 2ffa si_word ptr [di + 4], 306a si_word ptr [di + 4]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)",
+    "xlatb at 3034: XLAT"
    ]
   },
   "root:1129:3180": {
@@ -1557,9 +1555,9 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
+    "carry_branch_after_arith at 318d: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
     "livein_es at 3180: ES used before loaded: segment register argument",
     "livein_si at 3180: SI read before written: register argument",
-    "carry_branch_after_arith at 318d: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
     "str_segov at 3189 str_lodsb_segov: string instruction with explicit segment override"
    ]
   },
@@ -1570,10 +1568,8 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 31ba: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "test_rr at 31b2: TEST r,r zero test (MSC: OR r,r)",
-    "xor_rr at 319e: XOR r,r zeroing outside an intrinsic string template (MSC: SUB r,r)",
-    "mov_r_0_literal at 31ac: MOV r,0 literal without fixup (MSC: SUB r,r)"
+    "mov_r_0_literal at 31ac: MOV r,0 literal without fixup (MSC: SUB r,r)",
+    "test_rr at 31b2: TEST r,r zero test (MSC: OR r,r)"
    ]
   },
   "root:1129:31be": {
@@ -1583,10 +1579,8 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 31de: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "test_rr at 31d6: TEST r,r zero test (MSC: OR r,r)",
-    "xor_rr at 31c2: XOR r,r zeroing outside an intrinsic string template (MSC: SUB r,r)",
-    "mov_r_0_literal at 31d0: MOV r,0 literal without fixup (MSC: SUB r,r)"
+    "mov_r_0_literal at 31d0: MOV r,0 literal without fixup (MSC: SUB r,r)",
+    "test_rr at 31d6: TEST r,r zero test (MSC: OR r,r)"
    ]
   },
   "root:1129:31e2": {
@@ -1596,20 +1590,18 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 3297: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "les_ax at 3234, 3266: LES into AX",
-    "test_rr at 321d, 3258: TEST r,r zero test (MSC: OR r,r)",
-    "xor_rr at 3213, 3250, 3294: XOR r,r zeroing outside an intrinsic string template (MSC: SUB r,r)"
+    "test_rr at 321d, 3258: TEST r,r zero test (MSC: OR r,r)"
    ]
   },
   "root:1129:329b": {
    "group": "sound2/dos_sound_runtime",
    "public": "RESET_SOUND_DRIVERS",
    "size": 43,
-   "verdict": "asm",
-   "basis": "codegen_body",
+   "verdict": "hypothesis",
+   "basis": "no_decisive_marker",
    "evidence": [
-    "xor_rr at 329b: XOR r,r zeroing outside an intrinsic string template (MSC: SUB r,r)"
+    "recalibration 2026-12-08: its only marker (xor_rr) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
    ]
   },
   "root:1129:32c6": {
@@ -1629,8 +1621,8 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "passes_register_context at 3326->root:1129:354a needs es, 332c->root:1129:3579 needs es, 3332->root:1129:35a8 needs es: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
-    "les_ax at 3323, 3329, 332f: LES into AX"
+    "les_ax at 3323, 3329, 332f: LES into AX",
+    "passes_register_context at 3326->root:1129:354a needs es, 332c->root:1129:3579 needs es, 3332->root:1129:35a8 needs es: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)"
    ]
   },
   "root:1129:3339": {
@@ -1640,8 +1632,7 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "les_ax at 335e, 336a, 3376: LES into AX",
-    "xor_rr at 3356: XOR r,r zeroing outside an intrinsic string template (MSC: SUB r,r)"
+    "les_ax at 335e, 336a, 3376: LES into AX"
    ]
   },
   "root:1129:3380": {
@@ -1672,7 +1663,7 @@
    "basis": "frame_abi",
    "evidence": [
     "iret_without_interrupt_frame at 34b9: IRET without the MSC _interrupt register-save prologue",
-    "livein_cx at 3422: CX read before written: register argument outside _fastcall AX/DX/BX",
+    "livein_cx at 3422: CX read before written outside the MSC full-save prologue",
     "mov_r_sp at 3432: stack arguments addressed through MOV r,SP without BP frame",
     "mov_ss_r at 3438: MOV SS,r",
     "pop_ss at 34ae: POP SS"
@@ -1686,9 +1677,9 @@
    "basis": "frame_abi",
    "evidence": [
     "iret_without_interrupt_frame at 351b: IRET without the MSC _interrupt register-save prologue",
-    "livein_cx at 34ba: CX read before written: register argument outside _fastcall AX/DX/BX",
-    "mov_r_sp at 34ca: stack arguments addressed through MOV r,SP without BP frame",
     "les_ax at 34f7: LES into AX",
+    "livein_cx at 34ba: CX read before written outside the MSC full-save prologue",
+    "mov_r_sp at 34ca: stack arguments addressed through MOV r,SP without BP frame",
     "mov_ss_r at 34d0: MOV SS,r",
     "pop_ss at 3510: POP SS"
    ]
@@ -1700,8 +1691,8 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "mov_r_sp at 352e: stack arguments addressed through MOV r,SP without BP frame",
     "les_dx at 3539: LES into DX",
+    "mov_r_sp at 352e: stack arguments addressed through MOV r,SP without BP frame",
     "mov_ss_r at 3534, 3542: MOV SS,r"
    ]
   },
@@ -1712,8 +1703,8 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_es at 354a: ES used before loaded: segment register argument",
     "jcxz at 3566: JCXZ (MSC guards loops with OR CX,CX; JE)",
+    "livein_es at 354a: ES used before loaded: segment register argument",
     "popf at 3577: POPF",
     "pushf at 354a: PUSHF",
     "xchg_other at 3562 cx_word ptr [0x2088]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
@@ -1726,8 +1717,8 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_es at 3579: ES used before loaded: segment register argument",
     "jcxz at 3593: JCXZ (MSC guards loops with OR CX,CX; JE)",
+    "livein_es at 3579: ES used before loaded: segment register argument",
     "xchg_other at 358f cx_word ptr [0x209e]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -1738,8 +1729,8 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_es at 35a8: ES used before loaded: segment register argument",
     "jcxz at 35c4: JCXZ (MSC guards loops with OR CX,CX; JE)",
+    "livein_es at 35a8: ES used before loaded: segment register argument",
     "popf at 35e3: POPF",
     "pushf at 35a8: PUSHF",
     "xchg_other at 35c0 cx_word ptr [0x20b0]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
@@ -1752,11 +1743,9 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 3664: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at 3630: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "les_ax at 3604: LES into AX",
-    "test_rr at 3636: TEST r,r zero test (MSC: OR r,r)",
-    "xor_rr at 35f1: XOR r,r zeroing outside an intrinsic string template (MSC: SUB r,r)"
+    "test_rr at 3636: TEST r,r zero test (MSC: OR r,r)"
    ]
   },
   "root:1129:3668": {
@@ -1769,8 +1758,7 @@
     "add_sp_neg at 366b: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
     "les_ax at 369f, 36b5, 36c3, 36fb: LES into AX",
     "popf at 36f2: POPF",
-    "pushf at 36ea: PUSHF",
-    "xor_rr at 3700: XOR r,r zeroing outside an intrinsic string template (MSC: SUB r,r)"
+    "pushf at 36ea: PUSHF"
    ]
   },
   "root:1129:370a": {
@@ -1780,7 +1768,7 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "int at 3771: INT (C needs int86/_asm)",
+    "int_non_fp at 3771: INT with a vector outside the FP emulator range 34h-3Dh",
     "jcxz at 3718: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "les_ax at 3728: LES into AX",
     "popf at 3773: POPF",
@@ -1795,10 +1783,10 @@
    "basis": "frame_abi",
    "evidence": [
     "iret_without_interrupt_frame at 37b6: IRET without the MSC _interrupt register-save prologue",
-    "livein_cx at 377b: CX read before written: register argument outside _fastcall AX/DX/BX",
-    "mov_r_sp at 3866: stack arguments addressed through MOV r,SP without BP frame",
     "jcxz at 37f6: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "les_ax at 3794: LES into AX",
+    "livein_cx at 377b: CX read before written outside the MSC full-save prologue",
+    "mov_r_sp at 3866: stack arguments addressed through MOV r,SP without BP frame",
     "mov_ss_r at 386e, 387a: MOV SS,r",
     "pushf at 37a3: PUSHF",
     "xchg_other at 37d2 ah_al: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
@@ -1824,13 +1812,13 @@
     "add_sp_neg at 3a57: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
     "bp_general at 3bb3: BP used as a general/data register",
     "jmp_mem at 3cf6: indirect JMP through a data word (MSC switch tables are JMP CS:[BX+table])",
-    "unreached_bytes at 657@3c5a: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
     "lds_cx at 3c35: LDS into CX",
     "les_ax at 3b8d, 3ba0, 3bab: LES into AX",
     "les_cx at 3c1f: LES into CX",
     "std at 3bf7: STD",
-    "test_rr at 3bfb: TEST r,r zero test (MSC: OR r,r)",
     "str_segov at 3a64 str_lodsw_segov, 3a71 str_lodsw_segov, 3a7e str_lodsw_segov, 3a8b str_lodsw_segov: string instruction with explicit segment override",
+    "test_rr at 3bfb: TEST r,r zero test (MSC: OR r,r)",
+    "unreached_bytes at 657@3c5a: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
     "xchg_other at 3a85 ax_di, 3a92 ax_di, 3a6b ax_dx, 3aaa ax_dx: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -1841,8 +1829,8 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "zf_after_call at 3f4a: ZF tested directly after a call",
-    "mov_r_0_literal at 3f3b: MOV r,0 literal without fixup (MSC: SUB r,r)"
+    "mov_r_0_literal at 3f3b: MOV r,0 literal without fixup (MSC: SUB r,r)",
+    "zf_after_call at 3f4a: ZF tested directly after a call"
    ]
   },
   "root:1129:3f5b": {
@@ -1852,9 +1840,10 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "int at 3fa4: INT (C needs int86/_asm)",
-    "test_rr at 3f7f: TEST r,r zero test (MSC: OR r,r)",
+    "ds_from_cs at 3f69: PUSH CS; POP DS (MSC never loads DS from CS)",
+    "int_non_fp at 3fa4: INT with a vector outside the FP emulator range 34h-3Dh",
     "stos_nonrep at 3f9d: non-REP STOS",
+    "test_rr at 3f7f: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 3f83 ax_di: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -1866,12 +1855,12 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 3fba: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
+    "carry_branch_after_arith at 41a3: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
     "jmp_mem at 41ab, 41b7: indirect JMP through a data word (MSC switch tables are JMP CS:[BX+table])",
-    "unreached_bytes at 56@4167: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
-    "carry_branch_after_arith at 41a3: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
     "les_ax at 413f: LES into AX",
     "les_dx at 401d, 4028: LES into DX",
     "test_rr at 4198: TEST r,r zero test (MSC: OR r,r)",
+    "unreached_bytes at 56@4167: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
     "xchg_other at 404d al_byte ptr [bp - 9], 40fa ax_di, 413d bx_di, 4053 cx_word ptr [bp + 8]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -1894,7 +1883,7 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_cx at 41f7: CX read before written: register argument outside _fastcall AX/DX/BX"
+    "livein_cx at 41f7: CX read before written outside the MSC full-save prologue"
    ]
   },
   "root:1129:4226": {
@@ -1906,8 +1895,8 @@
    "evidence": [
     "add_sp_neg at 4229: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
     "jmp_mem at 4431: indirect JMP through a data word (MSC switch tables are JMP CS:[BX+table])",
-    "unreached_bytes at 148@43a7: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
-    "les_ax at 42b2, 42d6: LES into AX"
+    "les_ax at 42b2, 42d6: LES into AX",
+    "unreached_bytes at 148@43a7: non-NOP bytes not reachable from the entry (data or second entry inside the extent)"
    ]
   },
   "root:1129:44a8": {
@@ -1929,9 +1918,9 @@
    "evidence": [
     "add_sp_neg at 44ac: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
     "jmp_reg at 460b: JMP through a register (MSC emits no computed jumps outside CS tables)",
-    "unreached_bytes at 136@45b5: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
     "les_ax at 451f, 4578: LES into AX",
-    "les_cx at 4603: LES into CX"
+    "les_cx at 4603: LES into CX",
+    "unreached_bytes at 136@45b5: non-NOP bytes not reachable from the entry (data or second entry inside the extent)"
    ]
   },
   "root:1129:467d": {
@@ -1943,8 +1932,8 @@
    "evidence": [
     "add_sp_neg at 4680: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
     "jmp_mem at 488f: indirect JMP through a data word (MSC switch tables are JMP CS:[BX+table])",
-    "unreached_bytes at 532@47e8: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
-    "les_ax at 46ed, 46fd: LES into AX"
+    "les_ax at 46ed, 46fd: LES into AX",
+    "unreached_bytes at 532@47e8: non-NOP bytes not reachable from the entry (data or second entry inside the extent)"
    ]
   },
   "root:1129:4b3a": {
@@ -1965,8 +1954,9 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "test_rr at 4b7f: TEST r,r zero test (MSC: OR r,r)",
+    "ds_from_cs at 4b69: PUSH CS; POP DS (MSC never loads DS from CS)",
     "stos_nonrep at 4ba5: non-REP STOS",
+    "test_rr at 4b7f: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 4b86 ax_di: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -1998,9 +1988,9 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_cx at 4c0e: CX read before written: register argument outside _fastcall AX/DX/BX",
-    "livein_di at 4c0e: DI read before written: register argument",
     "flags_result_consumed at root:1129:3f37@3f47 jne: a caller tests CF/ZF directly after calling it: result returned in flags",
+    "livein_cx at 4c0e: CX read before written outside the MSC full-save prologue",
+    "livein_di at 4c0e: DI read before written: register argument",
     "loope at 4c1c: LOOPE",
     "stos_nonrep at 4c14: non-REP STOS"
    ]
@@ -2009,10 +1999,10 @@
    "group": "graf/measure_text",
    "public": "MEASURE_CHARACTER",
    "size": 20,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "census_idiom",
    "evidence": [
-    "no decisive marker in the v1.1 bytes; weak markers only: push_ds"
+    "LEA AX,[BP+6]; PUSH DS; PUSH AX then POP BP without MOV SP,BP: msc600/600a always add MOV SP,BP (all /O variants), msc510 pushes SS for a local's address (D:/Prog/pop2_recon/build/workers/w8_asmc_heap/m3-m5.c)"
    ]
   },
   "root:1129:4c34": {
@@ -2023,8 +2013,8 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 4c53: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
-    "pops_caller_stack at 4c3e: pops more words than it pushed (takes the caller's return address/arguments off the stack)",
-    "les_ax at 4c8e: LES into AX"
+    "les_ax at 4c8e: LES into AX",
+    "pops_caller_stack at 4c3e: pops more words than pushed, outside the MSC full-save epilogue"
    ]
   },
   "root:1129:4c9a": {
@@ -2035,7 +2025,7 @@
    "basis": "frame_abi",
    "evidence": [
     "pop_at_entry at 4c9a: pops the caller's return address at entry (stack manipulation)",
-    "pops_caller_stack at 4c9a: pops more words than it pushed (takes the caller's return address/arguments off the stack)"
+    "pops_caller_stack at 4c9a: pops more words than pushed, outside the MSC full-save epilogue"
    ]
   },
   "root:1129:4cb0": {
@@ -2052,10 +2042,10 @@
    "group": "graf/measure_text",
    "public": "DRAWSTRING",
    "size": 29,
-   "verdict": "asm",
-   "basis": "frame_abi",
+   "verdict": "hypothesis",
+   "basis": "no_decisive_marker",
    "evidence": [
-    "pop_reg_before_pop_bp at 4ccd: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)"
+    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
    ]
   },
   "root:1129:4cd2": {
@@ -2066,7 +2056,7 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 4cd5: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
-    "carry_branch_after_arith at 4d02, 4d14: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
+    "carry_branch_after_arith at 4d02, 4d14: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
     "str_segov at 4d04 str_lodsb_segov: string instruction with explicit segment override",
     "xchg_other at 4cf1 ax_si: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -2120,10 +2110,10 @@
    "group": "graf/graphics_mode",
    "public": "COPY_CURRENT_PORT_ORIGIN",
    "size": 26,
-   "verdict": "asm",
-   "basis": "frame_abi",
+   "verdict": "hypothesis",
+   "basis": "no_decisive_marker",
    "evidence": [
-    "pop_reg_before_pop_bp at 4e86: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)"
+    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
    ]
   },
   "root:1129:4e8a": {
@@ -2133,8 +2123,8 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 4eee: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "indirect_near_call at 4eb5: near CALL through register/memory"
+    "ds_from_cs at 4eba: PUSH CS; POP DS (MSC never loads DS from CS)",
+    "push_cs_indirect_near_call at 4eb5: PUSH CS; CALL near indirect (a far callee reached through a near pointer; C has no such pointer type, probe/fl.c F8-F10 and sb.c S2 never push CS)"
    ]
   },
   "root:1129:4ef2": {
@@ -2144,10 +2134,10 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "indirect_near_call at 4f12: near CALL through register/memory",
-    "int at 4f3d: INT (C needs int86/_asm)",
+    "int_non_fp at 4f3d: INT with a vector outside the FP emulator range 34h-3Dh",
     "jcxz at 4ef8: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "mov_r_0_literal at 4f05: MOV r,0 literal without fixup (MSC: SUB r,r)",
+    "push_cs_indirect_near_call at 4f12: PUSH CS; CALL near indirect (a far callee reached through a near pointer; C has no such pointer type, probe/fl.c F8-F10 and sb.c S2 never push CS)",
     "xchg_other at 4f18 ax_word ptr [0x248c], 4ef4 cx_word ptr [0x2460]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -2158,7 +2148,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 4f54: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "carry_after_call at 4f4e, 4f5f: CF tested directly after a call",
     "test_rr at 4f47: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 4f52 ax_di: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
@@ -2171,10 +2160,10 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_di at 4f66: DI read before written: register argument",
-    "flags_result_consumed at root:1129:4f40@4f4b jb, root:1129:4f40@4f5c jb: a caller tests CF/ZF directly after calling it: result returned in flags",
     "clc at 4f89: CLC",
-    "indirect_near_call at 4f82: near CALL through register/memory",
+    "flags_result_consumed at root:1129:4f40@4f4b jb, root:1129:4f40@4f5c jb: a caller tests CF/ZF directly after calling it: result returned in flags",
+    "livein_di at 4f66: DI read before written: register argument",
+    "push_cs_indirect_near_call at 4f82: PUSH CS; CALL near indirect (a far callee reached through a near pointer; C has no such pointer type, probe/fl.c F8-F10 and sb.c S2 never push CS)",
     "test_rr at 4f74: TEST r,r zero test (MSC: OR r,r)"
    ]
   },
@@ -2185,7 +2174,7 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 5007: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)"
+    "pop_reg_before_pop_bp_nonmsc at 5007 foreign-reg: register popped directly before POP BP although the routine allocated locals (every MSC profile then restores SP with MOV SP,BP), or the popped registers are not a subset of SI/DI/DS, or DI is popped before SI (MSC pushes DI, SI)"
    ],
    "fmtowns": {
     "confidence": "probable",
@@ -2201,7 +2190,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 5033: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "stos_nonrep at 501d, 5022, 5027, 502c: non-REP STOS"
    ],
    "fmtowns": {
@@ -2246,7 +2234,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 50bc: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "les_ax at 50a5: LES into AX",
     "stos_nonrep at 50b3, 50b5: non-REP STOS"
    ]
@@ -2274,7 +2261,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 5113: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "stos_nonrep at 50fd, 5102, 5107, 510c: non-REP STOS"
    ],
    "fmtowns": {
@@ -2311,7 +2297,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 515f: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "stos_nonrep at 5155, 5157: non-REP STOS"
    ]
   },
@@ -2335,9 +2320,9 @@
    "evidence": [
     "add_sp_neg at 5197: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
     "jcxz at 521e: JCXZ (MSC guards loops with OR CX,CX; JE)",
-    "test_rr at 5205: TEST r,r zero test (MSC: OR r,r)",
     "mov_r_0_literal at 525a: MOV r,0 literal without fixup (MSC: SUB r,r)",
     "stos_nonrep at 5220: non-REP STOS",
+    "test_rr at 5205: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 5215 ax_si, 5262 ax_si: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -2345,10 +2330,10 @@
    "group": "graf/paint_four_bit",
    "public": "SECTRECT",
    "size": 105,
-   "verdict": "asm",
-   "basis": "frame_abi",
+   "verdict": "hypothesis",
+   "basis": "no_decisive_marker",
    "evidence": [
-    "pop_reg_before_pop_bp at 52cb: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)"
+    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
    ],
    "fmtowns": {
     "confidence": "anchored",
@@ -2377,10 +2362,10 @@
    "group": "ptool/set_origin",
    "public": "SET_RELATIVE_PEN_STATE",
    "size": 30,
-   "verdict": "asm",
-   "basis": "frame_abi",
+   "verdict": "hypothesis",
+   "basis": "no_decisive_marker",
    "evidence": [
-    "pop_reg_before_pop_bp at 5330: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)"
+    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
    ]
   },
   "root:1129:5334": {
@@ -2390,7 +2375,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 5358: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "les_ax at 5338: LES into AX"
    ]
   },
@@ -2398,10 +2382,10 @@
    "group": "ptool/set_origin",
    "public": "MEASURE_NUL_TERMINATED_TEXT",
    "size": 29,
-   "verdict": "asm",
-   "basis": "frame_abi",
+   "verdict": "hypothesis",
+   "basis": "no_decisive_marker",
    "evidence": [
-    "pop_reg_before_pop_bp at 5375: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)"
+    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
    ]
   },
   "root:1129:537a": {
@@ -2412,8 +2396,8 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 537d: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
-    "test_rr at 53d5: TEST r,r zero test (MSC: OR r,r)",
     "str_segov at 53a7 str_lodsb_segov: string instruction with explicit segment override",
+    "test_rr at 53d5: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 53d9 ax_di: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -2424,8 +2408,7 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 5421: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "carry_branch_after_arith at 540a: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
+    "carry_branch_after_arith at 540a: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
     "jcxz at 53fb: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "str_segov at 5401 str_lodsb_segov: string instruction with explicit segment override",
     "xchg_other at 541d ax_dx: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
@@ -2440,15 +2423,15 @@
    "evidence": [
     "add_sp_neg at 5458: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
     "bp_general at 559b: BP used as a general/data register",
+    "carry_branch_after_arith at 552d, 555e, 5567: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
     "jmp_mem at 56de: indirect JMP through a data word (MSC switch tables are JMP CS:[BX+table])",
-    "unreached_bytes at 657@5642: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
-    "carry_branch_after_arith at 552d, 555e, 5567: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
     "lds_cx at 561d: LDS into CX",
     "les_ax at 5575, 5588, 5593: LES into AX",
     "les_cx at 5607: LES into CX",
     "std at 55df: STD",
-    "test_rr at 55e3: TEST r,r zero test (MSC: OR r,r)",
     "str_segov at 5465 str_lodsw_segov, 5472 str_lodsw_segov, 547f str_lodsw_segov, 548c str_lodsw_segov: string instruction with explicit segment override",
+    "test_rr at 55e3: TEST r,r zero test (MSC: OR r,r)",
+    "unreached_bytes at 657@5642: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
     "xchg_other at 5486 ax_di, 5493 ax_di, 546c ax_dx, 54ab ax_dx: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -2456,10 +2439,10 @@
    "group": "graf/banked16_mode",
    "public": "PROBE_BANKED16",
    "size": 27,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "census_idiom",
    "evidence": [
-    "no decisive marker in the v1.1 bytes; weak markers only: no_bp_frame, odd_entry"
+    "ES loaded through AX with absolute ES:[disp16] compares and AX preset to 1 (0 of 1,253 C); msc510/600/600a all load ES and the offset through BX (D:/Prog/pop2_recon/build/workers/w8_asmc_heap/pb2-pb5.c, q_pb.c)"
    ]
   },
   "root:1129:593a": {
@@ -2469,10 +2452,11 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "carry_branch_after_arith at 5963: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
-    "int at 59d6, 59e0: INT (C needs int86/_asm)",
-    "test_rr at 59a9: TEST r,r zero test (MSC: OR r,r)",
+    "carry_branch_after_arith at 5963: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
+    "ds_from_cs at 5993: PUSH CS; POP DS (MSC never loads DS from CS)",
+    "int_non_fp at 59d6, 59e0: INT with a vector outside the FP emulator range 34h-3Dh",
     "stos_nonrep at 59cf: non-REP STOS",
+    "test_rr at 59a9: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 59b0 ax_di: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -2484,12 +2468,12 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 59f5: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
+    "carry_branch_after_arith at 5b71: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
     "jmp_mem at 5baf, 5bb8: indirect JMP through a data word (MSC switch tables are JMP CS:[BX+table])",
-    "unreached_bytes at 56@5b7c: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
-    "carry_branch_after_arith at 5b71: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
     "les_ax at 5b5f: LES into AX",
     "les_dx at 5a49, 5a54: LES into DX",
     "test_rr at 5b9e: TEST r,r zero test (MSC: OR r,r)",
+    "unreached_bytes at 56@5b7c: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
     "xchg_other at 5a79 al_byte ptr [bp - 9], 5b26 ax_di, 5b5d cx_di, 5a7f cx_word ptr [bp + 8]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -2512,7 +2496,7 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_cx at 5bf6: CX read before written: register argument outside _fastcall AX/DX/BX"
+    "livein_cx at 5bf6: CX read before written outside the MSC full-save prologue"
    ]
   },
   "root:1129:5c25": {
@@ -2523,10 +2507,10 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 5c28: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
+    "carry_branch_after_arith at 5cb3, 5ce4, 5ced: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
     "jmp_mem at 5de5: indirect JMP through a data word (MSC switch tables are JMP CS:[BX+table])",
-    "unreached_bytes at 147@5d75: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
-    "carry_branch_after_arith at 5cb3, 5ce4, 5ced: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
-    "les_ax at 5c9b, 5cc1: LES into AX"
+    "les_ax at 5c9b, 5cc1: LES into AX",
+    "unreached_bytes at 147@5d75: non-NOP bytes not reachable from the entry (data or second entry inside the extent)"
    ]
   },
   "root:1129:5e5b": {
@@ -2547,10 +2531,10 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 5e5f: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
+    "carry_branch_after_arith at 5eb0, 5ec7: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
     "jmp_reg at 5f6b: JMP through a register (MSC emits no computed jumps outside CS tables)",
-    "unreached_bytes at 134@5f30: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
-    "carry_branch_after_arith at 5eb0, 5ec7: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
-    "les_ax at 5eb8, 5f00: LES into AX"
+    "les_ax at 5eb8, 5f00: LES into AX",
+    "unreached_bytes at 134@5f30: non-NOP bytes not reachable from the entry (data or second entry inside the extent)"
    ]
   },
   "root:1129:5fdc": {
@@ -2561,10 +2545,10 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 5fdf: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
+    "carry_branch_after_arith at 60ba, 60dc, 60e5: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
     "jmp_mem at 61d2: indirect JMP through a data word (MSC switch tables are JMP CS:[BX+table])",
-    "unreached_bytes at 532@612b: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
-    "carry_branch_after_arith at 60ba, 60dc, 60e5: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
-    "les_ax at 604f, 605c: LES into AX"
+    "les_ax at 604f, 605c: LES into AX",
+    "unreached_bytes at 532@612b: non-NOP bytes not reachable from the entry (data or second entry inside the extent)"
    ]
   },
   "root:1129:647e": {
@@ -2574,7 +2558,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 64c9: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "stos_nonrep at 64ba, 64bc, 64be, 64c0: non-REP STOS",
     "xchg_other at 64bf ax_dx: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ],
@@ -2592,8 +2575,8 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "jmp_reg at 64d4: JMP through a register (MSC emits no computed jumps outside CS tables)",
     "jcxz at 64d2: JCXZ (MSC guards loops with OR CX,CX; JE)",
+    "jmp_reg at 64d4: JMP through a register (MSC emits no computed jumps outside CS tables)",
     "les_ax at 64d9: LES into AX"
    ]
   },
@@ -2604,10 +2587,10 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "jmp_reg at 64ec: JMP through a register (MSC emits no computed jumps outside CS tables)",
-    "passes_register_context at 64f7->root:1129:19dc needs si: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
     "jcxz at 64ea: JCXZ (MSC guards loops with OR CX,CX; JE)",
-    "les_ax at 64f1: LES into AX"
+    "jmp_reg at 64ec: JMP through a register (MSC emits no computed jumps outside CS tables)",
+    "les_ax at 64f1: LES into AX",
+    "passes_register_context at 64f7->root:1129:19dc needs si: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)"
    ]
   },
   "root:1129:64fe": {
@@ -2644,13 +2627,13 @@
     "add_sp_neg at 669b: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
     "bp_general at 67a1: BP used as a general/data register",
     "jmp_reg at 6850: JMP through a register (MSC emits no computed jumps outside CS tables)",
-    "unreached_bytes at 92@6822: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
     "lds_cx at 67ec: LDS into CX",
     "les_ax at 6791, 6799: LES into AX",
     "les_cx at 67a9, 67db: LES into CX",
     "pushf at 6816: PUSHF",
     "std at 67da: STD",
     "str_segov at 66ae str_lodsw_segov, 66bb str_lodsw_segov, 66c8 str_lodsw_segov, 66d5 str_lodsw_segov: string instruction with explicit segment override",
+    "unreached_bytes at 92@6822: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
     "xchg_other at 66cf ax_di, 66dc ax_di, 66b5 ax_dx, 671e ax_dx: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -2661,7 +2644,7 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "int at 689c: INT (C needs int86/_asm)",
+    "int_non_fp at 689c: INT with a vector outside the FP emulator range 34h-3Dh",
     "loopne at 68bd: LOOPNE (MSC exits a loop with Jcc then LOOP)",
     "xchg_other at 68bb ah_al: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -2673,9 +2656,10 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "int at 6900, 690f: INT (C needs int86/_asm)",
-    "test_rr at 68e9: TEST r,r zero test (MSC: OR r,r)",
+    "ds_from_cs at 68d3: PUSH CS; POP DS (MSC never loads DS from CS)",
+    "int_non_fp at 6900, 690f: INT with a vector outside the FP emulator range 34h-3Dh",
     "stos_nonrep at 68f6: non-REP STOS",
+    "test_rr at 68e9: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 68ed ax_di: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -2688,9 +2672,9 @@
    "evidence": [
     "add_sp_neg at 6925: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
     "jmp_reg at 6a8f: JMP through a register (MSC emits no computed jumps outside CS tables)",
-    "unreached_bytes at 50@6a91: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
     "les_ax at 6a70: LES into AX",
     "les_dx at 6950, 695b: LES into DX",
+    "unreached_bytes at 50@6a91: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
     "xchg_other at 6980 al_byte ptr [bp - 9], 6a2d ax_di, 6a6f ax_di, 6986 cx_word ptr [bp + 8]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -2713,7 +2697,7 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_cx at 6ad7: CX read before written: register argument outside _fastcall AX/DX/BX"
+    "livein_cx at 6ad7: CX read before written outside the MSC full-save prologue"
    ]
   },
   "root:1129:6b06": {
@@ -2725,8 +2709,8 @@
    "evidence": [
     "add_sp_neg at 6b09: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
     "jmp_reg at 6c2e: JMP through a register (MSC emits no computed jumps outside CS tables)",
-    "unreached_bytes at 59@6bee: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
-    "les_ax at 6b76, 6b86: LES into AX"
+    "les_ax at 6b76, 6b86: LES into AX",
+    "unreached_bytes at 59@6bee: non-NOP bytes not reachable from the entry (data or second entry inside the extent)"
    ]
   },
   "root:1129:6c63": {
@@ -2748,8 +2732,8 @@
    "evidence": [
     "add_sp_neg at 6c67: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
     "jmp_reg at 6d18: JMP through a register (MSC emits no computed jumps outside CS tables)",
-    "unreached_bytes at 41@6cf5: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
-    "les_ax at 6cd2, 6cf9: LES into AX"
+    "les_ax at 6cd2, 6cf9: LES into AX",
+    "unreached_bytes at 41@6cf5: non-NOP bytes not reachable from the entry (data or second entry inside the extent)"
    ]
   },
   "root:1129:6d42": {
@@ -2761,9 +2745,9 @@
    "evidence": [
     "add_sp_neg at 6d45: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
     "jmp_reg at 6e6a: JMP through a register (MSC emits no computed jumps outside CS tables)",
-    "unreached_bytes at 162@6e37: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
     "les_ax at 6db2, 6dc2: LES into AX",
-    "test_rr at 6e2e: TEST r,r zero test (MSC: OR r,r)"
+    "test_rr at 6e2e: TEST r,r zero test (MSC: OR r,r)",
+    "unreached_bytes at 162@6e37: non-NOP bytes not reachable from the entry (data or second entry inside the extent)"
    ]
   },
   "root:1129:6f00": {
@@ -2783,11 +2767,10 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_di at 6f04: DI read before written: register argument",
-    "pop_reg_before_pop_bp at 6f26: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "carry_after_call at 6f15: CF tested directly after a call",
     "jcxz at 6f1c: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "les_ax at 6f0a: LES into AX",
+    "livein_di at 6f04: DI read before written: register argument",
     "xchg_other at 6f19 cx_word ptr [di + 9]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -2799,7 +2782,6 @@
    "basis": "frame_abi",
    "evidence": [
     "livein_di at 6f2a: DI read before written: register argument",
-    "pop_reg_before_pop_bp at 6f48: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "test_rr at 6f36: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 6f3f ax_bp: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -2811,9 +2793,8 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 6f67: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "passes_register_context at 6f61->root:1129:73dc needs di/si: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
-    "les_ax at 6f52: LES into AX"
+    "les_ax at 6f52: LES into AX",
+    "passes_register_context at 6f61->root:1129:73dc needs di/si: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)"
    ],
    "fmtowns": {
     "confidence": "anchored",
@@ -2830,11 +2811,11 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 6f6f: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
-    "livein_si at 6f6c: SI read before written: register argument",
-    "passes_register_context at 6f87->root:1129:73a6 needs di/si: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
     "carry_after_call at 6f85: CF tested directly after a call",
     "jcxz at 6fb7: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "les_ax at 6f7a: LES into AX",
+    "livein_si at 6f6c: SI read before written: register argument",
+    "passes_register_context at 6f87->root:1129:73a6 needs di/si: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
     "test_rr at 6f8a, 6fb3, 6fe5: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 6fef ax_word ptr [bp - 2]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -2847,12 +2828,12 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 7001: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
-    "livein_si at 6ffe: SI read before written: register argument",
-    "passes_register_context at 701c->root:1129:73a6 needs di/si, 7035->root:1129:19dc needs si, 7074->root:1129:7465 needs es: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
     "carry_after_call at 701a: CF tested directly after a call",
     "jcxz at 7047: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "les_ax at 700f, 7049, 7055, 705e: LES into AX",
     "les_dx at 706c: LES into DX",
+    "livein_si at 6ffe: SI read before written: register argument",
+    "passes_register_context at 701c->root:1129:73a6 needs di/si, 7035->root:1129:19dc needs si, 7074->root:1129:7465 needs es: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
     "test_rr at 7077: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 7080 ax_word ptr [bp - 4], 7083 dx_word ptr [bp - 2]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -2864,11 +2845,10 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 70de: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "passes_register_context at 70a1->root:1129:73a6 needs di/si, 70e2->root:1129:7465 needs es: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
     "carry_after_call at 709f: CF tested directly after a call",
     "jcxz at 70c2: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "les_ax at 7094, 70cd, 70d6: LES into AX",
+    "passes_register_context at 70a1->root:1129:73a6 needs di/si, 70e2->root:1129:7465 needs es: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
     "test_rr at 70e5: TEST r,r zero test (MSC: OR r,r)"
    ]
   },
@@ -2880,8 +2860,7 @@
    "basis": "frame_abi",
    "evidence": [
     "bp_general at 7139, 714f, 716b, 716f: BP used as a general/data register",
-    "pop_reg_before_pop_bp at 717a: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "int at 712d: INT (C needs int86/_asm)",
+    "int_non_fp at 712d: INT with a vector outside the FP emulator range 34h-3Dh",
     "jcxz at 7127, 7164: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "test_rr at 70ff: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 710d ax_si, 7135 ax_si: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
@@ -2896,12 +2875,12 @@
    "evidence": [
     "add_sp_neg at 7181: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
     "bp_general at 724b, 7261, 727c, 7280: BP used as a general/data register",
-    "passes_register_context at 71b7->root:1129:17fc needs si: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
-    "int at 7194, 71a6, 71d6, 71e9: INT (C needs int86/_asm)",
+    "int_non_fp at 7194, 71a6, 71d6, 71e9: INT with a vector outside the FP emulator range 34h-3Dh",
     "jcxz at 71bb: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "lds_dx at 718c: LDS into DX",
     "les_ax at 7212: LES into AX",
     "les_dx at 71ce: LES into DX",
+    "passes_register_context at 71b7->root:1129:17fc needs si: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
     "test_rr at 721d, 7233: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 723e ax_word ptr [0x24bc], 71dc ax_word ptr [bp - 0xa]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -2914,10 +2893,9 @@
    "basis": "frame_abi",
    "evidence": [
     "bp_general at 728d: BP used as a general/data register",
-    "livein_si at 728b: SI read before written: register argument",
-    "pop_reg_before_pop_bp at 72c0: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "int at 72a3: INT (C needs int86/_asm)",
+    "int_non_fp at 72a3: INT with a vector outside the FP emulator range 34h-3Dh",
     "jcxz at 729d: JCXZ (MSC guards loops with OR CX,CX; JE)",
+    "livein_si at 728b: SI read before written: register argument",
     "test_rr at 72b5: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 729a cx_word ptr [si + 2]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -2930,11 +2908,10 @@
    "basis": "frame_abi",
    "evidence": [
     "bp_general at 72c4: BP used as a general/data register",
-    "livein_si at 72c2: SI read before written: register argument",
-    "pop_reg_before_pop_bp at 7344: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "int at 72e5, 7333: INT (C needs int86/_asm)",
+    "int_non_fp at 72e5, 7333: INT with a vector outside the FP emulator range 34h-3Dh",
     "jcxz at 732d: JCXZ (MSC guards loops with OR CX,CX; JE)",
-    "ss_override_ds_intact at 72df: SS: override on DGROUP data while DS was never repointed (MSC emits SS: only after LDS/MOV DS)",
+    "livein_si at 72c2: SI read before written: register argument",
+    "ss_override_direct at 72df: SS: override on a direct (register-free) DGROUP address; MSC reaches SS only through based pointers held in BX/SI/DI/BP (_based(_segname(\"_STACK\")), probe/sb.c S3,S4) or FP emulator operands",
     "test_rr at 72f4, 731f, 733b: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 72f8 ax_di, 72fe ax_di, 732f bx_cx, 7329 cx_word ptr es:[di + 2]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -2960,9 +2937,9 @@
    "basis": "frame_abi",
    "evidence": [
     "bp_general at 73a7: BP used as a general/data register",
+    "les_dx at 73ce: LES into DX",
     "livein_di at 73a6: DI read before written: register argument",
     "livein_si at 73a6: SI read before written: register argument",
-    "les_dx at 73ce: LES into DX",
     "test_rr at 73b6: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 73ba ax_bp, 73cb ax_bp, 73c9 ax_dx: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -2975,11 +2952,10 @@
    "basis": "frame_abi",
    "evidence": [
     "bp_general at 73dd, 73e9, 73ee, 73f2: BP used as a general/data register",
+    "jcxz at 73ff: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "livein_di at 73dc: DI read before written: register argument",
     "livein_si at 73dc: SI read before written: register argument",
     "passes_register_context at 73eb->root:1129:73a6 needs di/si, 73fb->root:1129:1884 needs si, 7406->root:1129:17fc needs si, 7421->root:1129:7465 needs di/si: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
-    "jcxz at 73ff: JCXZ (MSC guards loops with OR CX,CX; JE)",
-    "ss_override_ds_intact at 7456: SS: override on DGROUP data while DS was never repointed (MSC emits SS: only after LDS/MOV DS)",
     "test_rr at 7427: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 7459 ax_bp: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -2992,16 +2968,16 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 7468: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
-    "livein_cx at 7465: CX read before written: register argument outside _fastcall AX/DX/BX",
+    "carry_branch_after_arith at 7512: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
+    "int_non_fp at 74ae, 74bc, 74eb: INT with a vector outside the FP emulator range 34h-3Dh",
+    "jcxz at 74f3, 7538: JCXZ (MSC guards loops with OR CX,CX; JE)",
+    "les_ax at 7489: LES into AX",
+    "les_dx at 74a6: LES into DX",
+    "livein_cx at 7465: CX read before written outside the MSC full-save prologue",
     "livein_di at 7465: DI read before written: register argument",
     "livein_es at 7465: ES used before loaded: segment register argument",
     "livein_si at 7465: SI read before written: register argument",
     "passes_register_context at 7499->root:1129:72c2 needs si: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
-    "carry_branch_after_arith at 7512: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
-    "int at 74ae, 74bc, 74eb: INT (C needs int86/_asm)",
-    "jcxz at 74f3, 7538: JCXZ (MSC guards loops with OR CX,CX; JE)",
-    "les_ax at 7489: LES into AX",
-    "les_dx at 74a6: LES into DX",
     "test_rr at 749c: TEST r,r zero test (MSC: OR r,r)"
    ]
   },
@@ -3014,10 +2990,10 @@
    "evidence": [
     "add_sp_neg at 7542: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
     "ds_from_ss at 7545: DS loaded by PUSH SS; POP DS (MSC _loadds uses MOV AX,DGROUP; MOV DS,AX)",
-    "livein_cx at 753f: CX read before written: register argument outside _fastcall AX/DX/BX",
     "flags_result_consumed at root:1129:6f04@6f12 jae, root:1129:6f6c@6f82 jae, root:1129:6ffe@7017 jae, root:1129:708e@709c jae: a caller tests CF/ZF directly after calling it: result returned in flags",
     "jcxz at 7555, 7562, 7598: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "les_ax at 75c9: LES into AX",
+    "livein_cx at 753f: CX read before written outside the MSC full-save prologue",
     "stc at 75c4, 7608: STC",
     "xchg_other at 755c ax_si: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -3077,10 +3053,10 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 770e: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "save_order_si_di at 76d7: SI saved before DI (MSC 6.00A always pushes DI, SI)",
-    "xlatb at 7702: XLAT",
-    "stos_nonrep at 7704: non-REP STOS"
+    "pop_reg_before_pop_bp_nonmsc at 770e order: register popped directly before POP BP although the routine allocated locals (every MSC profile then restores SP with MOV SP,BP), or the popped registers are not a subset of SI/DI/DS, or DI is popped before SI (MSC pushes DI, SI)",
+    "save_order_si_di at 76d7: SI saved before DI outside the MSC full-save (_saveregs/_interrupt) prologue",
+    "stos_nonrep at 7704: non-REP STOS",
+    "xlatb at 7702: XLAT"
    ]
   },
   "root:1129:7712": {
@@ -3169,8 +3145,8 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 799f: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "inline_nop at 7989, 798a, 798b, 798c: NOP not following an unconditional transfer (I/O delay; MSC pads only after JMP)",
+    "inline_nop_non_fp at 7989, 798a, 798b, 798c: NOP not after an unconditional transfer, not before WAIT, in a routine without FP emulator INT 34h-3Dh",
+    "pop_reg_before_pop_bp_nonmsc at 799f foreign-reg: register popped directly before POP BP although the routine allocated locals (every MSC profile then restores SP with MOV SP,BP), or the popped registers are not a subset of SI/DI/DS, or DI is popped before SI (MSC pushes DI, SI)",
     "popf at 799c: POPF",
     "pushf at 796e: PUSHF",
     "stos_nonrep at 7988, 798e, 7994: non-REP STOS"
@@ -3183,8 +3159,7 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 79f3: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "inline_nop at 79cb, 79cc, 79cd, 79ce: NOP not following an unconditional transfer (I/O delay; MSC pads only after JMP)"
+    "inline_nop_non_fp at 79cb, 79cc, 79cd, 79ce: NOP not after an unconditional transfer, not before WAIT, in a routine without FP emulator INT 34h-3Dh"
    ]
   },
   "root:1129:79f7": {
@@ -3194,7 +3169,7 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "inline_nop at 7a12, 7a13, 7a14, 7a15: NOP not following an unconditional transfer (I/O delay; MSC pads only after JMP)"
+    "inline_nop_non_fp at 7a12, 7a13, 7a14, 7a15: NOP not after an unconditional transfer, not before WAIT, in a routine without FP emulator INT 34h-3Dh"
    ]
   },
   "root:1129:7a26": {
@@ -3204,7 +3179,7 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "ss_override_ds_intact at 7a2b: SS: override on DGROUP data while DS was never repointed (MSC emits SS: only after LDS/MOV DS)"
+    "ss_override_direct at 7a2b: SS: override on a direct (register-free) DGROUP address; MSC reaches SS only through based pointers held in BX/SI/DI/BP (_based(_segname(\"_STACK\")), probe/sb.c S3,S4) or FP emulator operands"
    ]
   },
   "root:1129:7a44": {
@@ -3214,17 +3189,17 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 7a73: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)"
+    "pop_reg_before_pop_bp_nonmsc at 7a73 foreign-reg: register popped directly before POP BP although the routine allocated locals (every MSC profile then restores SP with MOV SP,BP), or the popped registers are not a subset of SI/DI/DS, or DI is popped before SI (MSC pushes DI, SI)"
    ]
   },
   "root:1129:7a77": {
    "group": "palette_io",
    "public": "WRITE_TGA_PALETTE",
    "size": 40,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "census_idiom",
    "evidence": [
-    "no decisive marker in the v1.1 bytes; weak markers only: in, odd_entry, out"
+    "byte load directly before OUT and SUB AL,AL; OUT (0 of 1,253 C); msc600/600a widen before outp, msc510 /Oi near miss keeps SUB AH,AH / SUB AX,AX and another MOV DX order (D:/Prog/pop2_recon/build/workers/w8_asmc_heap/tga2.c, q_tga.c)"
    ]
   },
   "root:1129:7aa0": {
@@ -3234,7 +3209,7 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "int at 7aa2: INT (C needs int86/_asm)"
+    "int_non_fp at 7aa2: INT with a vector outside the FP emulator range 34h-3Dh"
    ],
    "note": "single machine-control body marker; a C function with an _asm block would also emit it"
   },
@@ -3245,8 +3220,7 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 7aca: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "int at 7ac2: INT (C needs int86/_asm)"
+    "int_non_fp at 7ac2: INT with a vector outside the FP emulator range 34h-3Dh"
    ]
   },
   "root:1129:7ace": {
@@ -3257,8 +3231,8 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 7ad1: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
-    "passes_register_context at 7aef->root:1129:7b08 needs es: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
     "les_ax at 7ad4: LES into AX",
+    "passes_register_context at 7aef->root:1129:7b08 needs es: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
     "test_rr at 7af2: TEST r,r zero test (MSC: OR r,r)"
    ]
   },
@@ -3270,11 +3244,11 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 7b0b: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
-    "livein_es at 7b08: ES used before loaded: segment register argument",
-    "int at 7b13, 7b22, 7b35, 7b84: INT (C needs int86/_asm)",
+    "int_non_fp at 7b13, 7b22, 7b35, 7b84: INT with a vector outside the FP emulator range 34h-3Dh",
     "lds_dx at 7b9b: LDS into DX",
-    "test_rr at 7b6a: TEST r,r zero test (MSC: OR r,r)",
+    "livein_es at 7b08: ES used before loaded: segment register argument",
     "stos_nonrep at 7b59, 7b69, 7b7d: non-REP STOS",
+    "test_rr at 7b6a: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 7b8d ax_di, 7bab ax_di: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -3285,11 +3259,10 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 7c17: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "int at 7bcb, 7be5: INT (C needs int86/_asm)",
+    "int_non_fp at 7bcb, 7be5: INT with a vector outside the FP emulator range 34h-3Dh",
     "loopne at 7c0d: LOOPNE (MSC exits a loop with Jcc then LOOP)",
-    "test_rr at 7c0b: TEST r,r zero test (MSC: OR r,r)",
     "stos_nonrep at 7bdd, 7bfc, 7c0a, 7bd1: non-REP STOS",
+    "test_rr at 7c0b: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 7bd6 ax_dx: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -3300,7 +3273,7 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "int at 7c2a, 7c2e: INT (C needs int86/_asm)"
+    "int_non_fp at 7c2a, 7c2e: INT with a vector outside the FP emulator range 34h-3Dh"
    ],
    "note": "single machine-control body marker; a C function with an _asm block would also emit it"
   },
@@ -3311,8 +3284,7 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 7c64: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "int at 7c47: INT (C needs int86/_asm)"
+    "int_non_fp at 7c47: INT with a vector outside the FP emulator range 34h-3Dh"
    ]
   },
   "root:1129:7c68": {
@@ -3322,7 +3294,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 7ce1: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at 7cd6: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "xchg_other at 7cd1 ax_di, 7cc3 ax_word ptr [bp + 0xc], 7cc6 bx_dx, 7cc0 di_word ptr [bp + 0xa]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -3343,10 +3314,10 @@
    "group": "timer_hooks",
    "public": "INSTALL_DEFAULT_TIMER",
    "size": 28,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "census_idiom",
    "evidence": [
-    "no decisive marker in the v1.1 bytes; weak markers only: push_ds"
+    "function address pushed as MOV AX,imm; PUSH CS; PUSH AX (0 of 1,253 C); every profile incl. msc510 x12 flag sets gives MOV AX,0; MOV DX,0; PUSH DX; PUSH AX (D:/Prog/pop2_recon/build/workers/w8_asmc_heap/tm2.c, q_tm.c)"
    ]
   },
   "root:1129:7d76": {
@@ -3356,10 +3327,9 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "mov_r_sp at 7d82: stack arguments addressed through MOV r,SP without BP frame",
-    "pop_reg_before_pop_bp at 7e1f: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "les_ax at 7de8: LES into AX",
     "les_dx at 7da5: LES into DX",
+    "mov_r_sp at 7d82: stack arguments addressed through MOV r,SP without BP frame",
     "mov_ss_r at 7d88: MOV SS,r",
     "pop_ss at 7e1a: POP SS",
     "popf at 7e18: POPF",
@@ -3385,9 +3355,8 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "mov_r_sp at 7e44: stack arguments addressed through MOV r,SP without BP frame",
-    "pop_reg_before_pop_bp at 7ee3: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "les_ax at 7e97, 7e9d: LES into AX",
+    "mov_r_sp at 7e44: stack arguments addressed through MOV r,SP without BP frame",
     "mov_ss_r at 7e4a: MOV SS,r",
     "pop_ss at 7edd: POP SS",
     "popf at 7ee0: POPF",
@@ -3412,8 +3381,8 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "test_rr at 849c: TEST r,r zero test (MSC: OR r,r)",
     "stos_nonrep at 847c, 84aa, 84b9: non-REP STOS",
+    "test_rr at 849c: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 8476 ax_bp: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -3425,10 +3394,10 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 84db: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
-    "carry_branch_after_arith at 8525: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
+    "carry_branch_after_arith at 8525: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
     "les_ax at 854d: LES into AX",
-    "test_rr at 8517, 8538, 8546: TEST r,r zero test (MSC: OR r,r)",
     "stos_nonrep at 8529, 853c: non-REP STOS",
+    "test_rr at 8517, 8538, 8546: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 851f ah_al: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -3467,8 +3436,8 @@
    "evidence": [
     "add_sp_neg at 871d: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
     "jcxz at 87a5, 87b3, 87e9, 883f: JCXZ (MSC guards loops with OR CX,CX; JE)",
-    "test_rr at 884f, 88de, 88ff: TEST r,r zero test (MSC: OR r,r)",
     "str_segov at 884d str_lodsb_segov, 893b str_lodsw_segov: string instruction with explicit segment override",
+    "test_rr at 884f, 88de, 88ff: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 8903 ax_dx, 874e ax_si, 876a ax_si, 876f ax_si: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -3479,7 +3448,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 8976: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "test_rr at 8964: TEST r,r zero test (MSC: OR r,r)"
    ]
   },
@@ -3490,7 +3458,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 89ae: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "xchg_other at 89ab ax_di, 8985 si_word ptr [di + 0x1a]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -3511,7 +3478,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 8a6c: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at 8a47, 8a4c, 8a51: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "test_rr at 89f9, 8a40: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 8a69 ax_si: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
@@ -3524,7 +3490,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 8aa7: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at 8a88: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "test_rr at 8a81, 8a9a: TEST r,r zero test (MSC: OR r,r)"
    ]
@@ -3536,7 +3501,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 8ad7: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at 8abe, 8ac3, 8ad3: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "test_rr at 8ab7: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 8ad5 ax_di: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
@@ -3549,7 +3513,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 8b30: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at 8afc: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "xchg_other at 8b09 ax_word ptr [0x2450]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -3561,7 +3524,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 8b67: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at 8b40: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "xchg_other at 8b65 ax_di, 8b45 ax_word ptr [0x2450], 8b3d cx_word ptr [di + 0x1c]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -3583,10 +3545,9 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 8bdd: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at 8bc7: JCXZ (MSC guards loops with OR CX,CX; JE)",
-    "test_rr at 8bb8: TEST r,r zero test (MSC: OR r,r)",
     "mov_r_0_literal at 8baf: MOV r,0 literal without fixup (MSC: SUB r,r)",
+    "test_rr at 8bb8: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 8bb7 ax_di, 8bda ax_di: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -3594,10 +3555,10 @@
    "group": "windisp/windisp",
    "public": "LOAD_ITEM_LIST",
    "size": 35,
-   "verdict": "asm",
-   "basis": "frame_abi",
+   "verdict": "hypothesis",
+   "basis": "no_decisive_marker",
    "evidence": [
-    "pop_reg_before_pop_bp at 8c00: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)"
+    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
    ]
   },
   "root:1129:8c04": {
@@ -3607,7 +3568,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 8c1f: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at 8c2f, 8c34, 8c4e, 8c53: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "test_rr at 8c0c, 8c16, 8c25: TEST r,r zero test (MSC: OR r,r)"
    ]
@@ -3619,7 +3579,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 8cac: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at 8c71, 8c76: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "test_rr at 8c6a, 8c78, 8c92: TEST r,r zero test (MSC: OR r,r)"
    ]
@@ -3641,7 +3600,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 8ce7: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "test_rr at 8cd6: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 8ce5 ax_di, 8cd3 ax_word ptr [di + 0x1c]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -3674,9 +3632,9 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 8d35: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
+    "jcxz at 8d82, 8d91: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "livein_di at 8d32: DI read before written: register argument",
     "passes_register_context at 8d4b->root:1129:8f03 needs di, 8d66->root:1129:bfcb needs cx: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
-    "jcxz at 8d82, 8d91: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "test_rr at 8d4f: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 8d4e ax_di, 8d42 ax_word ptr [0x2450], 8d8a cx_word ptr [di + 0x2c]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -3701,7 +3659,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 8eff: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "xchg_other at 8edc ax_word ptr [0x2450]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -3713,7 +3670,6 @@
    "basis": "frame_abi",
    "evidence": [
     "livein_di at 8f03: DI read before written: register argument",
-    "pop_reg_before_pop_bp at 8f34: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "test_rr at 8f16: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 8f1a ax_di, 8f2d ax_di, 8f32 ax_di: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -3751,8 +3707,8 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 9026: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
-    "livein_di at 9023: DI read before written: register argument",
     "jcxz at 9032, 9049: JCXZ (MSC guards loops with OR CX,CX; JE)",
+    "livein_di at 9023: DI read before written: register argument",
     "stc at 904b: STC",
     "test_rr at 902b: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 902a ax_di: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
@@ -3765,7 +3721,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 9080: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at 90eb: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "mov_r_0_literal at 90e8, 90fc, 9118: MOV r,0 literal without fixup (MSC: SUB r,r)",
     "xchg_other at 905e ax_word ptr [0x2450], 90ff ax_word ptr [bx + 0x28]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
@@ -3780,8 +3735,8 @@
    "evidence": [
     "add_sp_neg at 913b: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
     "jcxz at 91cd, 91d9, 92cb, 92e6: JCXZ (MSC guards loops with OR CX,CX; JE)",
-    "test_rr at 9243, 932f: TEST r,r zero test (MSC: OR r,r)",
     "str_segov at 9279 str_lodsw_segov: string instruction with explicit segment override",
+    "test_rr at 9243, 932f: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 9283 ax_di, 9247 ax_dx, 9174 ax_si, 91a9 ax_si: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -3792,8 +3747,8 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_di at 93d0: DI read before written: register argument",
-    "jcxz at 93d3: JCXZ (MSC guards loops with OR CX,CX; JE)"
+    "jcxz at 93d3: JCXZ (MSC guards loops with OR CX,CX; JE)",
+    "livein_di at 93d0: DI read before written: register argument"
    ]
   },
   "root:1129:93d6": {
@@ -3827,9 +3782,9 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 9455: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
+    "jcxz at 94c5, 94e3: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "livein_di at 9452: DI read before written: register argument",
     "passes_register_context at 94e5->root:1129:93dd needs di: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
-    "jcxz at 94c5, 94e3: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "xchg_other at 94ca ax_word ptr [si + 0x28], 94e0 cx_word ptr [di + 0x22]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -3853,8 +3808,8 @@
    "evidence": [
     "livein_di at 94ff: DI read before written: register argument",
     "livein_si at 94ff: SI read before written: register argument",
-    "test_rr at 9510: TEST r,r zero test (MSC: OR r,r)",
     "str_segov at 950e str_lodsb_segov: string instruction with explicit segment override",
+    "test_rr at 9510: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 9502 ax_si: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -3867,8 +3822,8 @@
    "evidence": [
     "add_sp_neg at 952b: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
     "jcxz at 95d3, 9608, 9616, 9695: JCXZ (MSC guards loops with OR CX,CX; JE)",
-    "test_rr at 95e0, 95f2: TEST r,r zero test (MSC: OR r,r)",
     "mov_r_0_literal at 9605, 9652, 9676, 967a: MOV r,0 literal without fixup (MSC: SUB r,r)",
+    "test_rr at 95e0, 95f2: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 9533 ax_word ptr [0x2450], 96a1 ax_word ptr [0x2452], 969a ax_word ptr [0x2454], 9663 ax_word ptr [si + 4]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -3890,7 +3845,7 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "int at 979e: INT (C needs int86/_asm)",
+    "int_non_fp at 979e: INT with a vector outside the FP emulator range 34h-3Dh",
     "rcl_cl at 97a6: RCL r,CL",
     "stc at 97a2: STC"
    ]
@@ -3902,7 +3857,7 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "int at 97d2: INT (C needs int86/_asm)",
+    "int_non_fp at 97d2: INT with a vector outside the FP emulator range 34h-3Dh",
     "jcxz at 97c0, 97e3, 97ea: JCXZ (MSC guards loops with OR CX,CX; JE)"
    ]
   },
@@ -3913,8 +3868,7 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 9854: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "int at 9838: INT (C needs int86/_asm)",
+    "int_non_fp at 9838: INT with a vector outside the FP emulator range 34h-3Dh",
     "jcxz at 9805: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "popf at 982b: POPF",
     "pushf at 97fc: PUSHF",
@@ -3928,7 +3882,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 9918: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at 9869, 988a, 98b6, 98d7: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "les_ax at 98ed: LES into AX",
     "loope at 9875: LOOPE",
@@ -3945,7 +3898,7 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "int at 9947: INT (C needs int86/_asm)",
+    "int_non_fp at 9947: INT with a vector outside the FP emulator range 34h-3Dh",
     "jcxz at 9940: JCXZ (MSC guards loops with OR CX,CX; JE)"
    ]
   },
@@ -3956,9 +3909,10 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_es at 9960: ES used before loaded: segment register argument",
-    "int at 9963, 9970, 997d, 998a: INT (C needs int86/_asm)",
-    "jcxz at 99c4: JCXZ (MSC guards loops with OR CX,CX; JE)"
+    "ds_from_cs at 9995: PUSH CS; POP DS (MSC never loads DS from CS)",
+    "int_non_fp at 9963, 9970, 997d, 998a: INT with a vector outside the FP emulator range 34h-3Dh",
+    "jcxz at 99c4: JCXZ (MSC guards loops with OR CX,CX; JE)",
+    "livein_es at 9960: ES used before loaded: segment register argument"
    ]
   },
   "root:1129:99ec": {
@@ -3978,7 +3932,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 9a3b: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at 9a27: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "popf at 9a37, 9a69: POPF",
     "pushf at 9a21: PUSHF",
@@ -3992,7 +3945,7 @@
    "verdict": "asm",
    "basis": "codegen_body",
    "evidence": [
-    "int at 9a7b, 9a85, 9a8f, 9a99: INT (C needs int86/_asm)",
+    "int_non_fp at 9a7b, 9a85, 9a8f, 9a99: INT with a vector outside the FP emulator range 34h-3Dh",
     "jcxz at 9aa0: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "lds_dx at 9a74, 9a7d, 9a87, 9a91: LDS into DX"
    ]
@@ -4015,8 +3968,8 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_di at 9aed: DI read before written: register argument",
-    "jcxz at 9af5: JCXZ (MSC guards loops with OR CX,CX; JE)"
+    "jcxz at 9af5: JCXZ (MSC guards loops with OR CX,CX; JE)",
+    "livein_di at 9aed: DI read before written: register argument"
    ]
   },
   "root:1129:9afd": {
@@ -4048,10 +4001,10 @@
    "basis": "frame_abi",
    "evidence": [
     "iret_without_interrupt_frame at 9b4a: IRET without the MSC _interrupt register-save prologue",
-    "unreached_bytes at 2@9b5e: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
+    "mov_r_0_literal at 9b3a: MOV r,0 literal without fixup (MSC: SUB r,r)",
     "pushf at 9b35, 9b41: PUSHF",
     "test_rr at 9b28: TEST r,r zero test (MSC: OR r,r)",
-    "mov_r_0_literal at 9b3a: MOV r,0 literal without fixup (MSC: SUB r,r)"
+    "unreached_bytes at 2@9b5e: non-NOP bytes not reachable from the entry (data or second entry inside the extent)"
    ]
   },
   "root:1129:9b60": {
@@ -4062,13 +4015,13 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 9b6e: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
+    "int_non_fp at 9cb2: INT with a vector outside the FP emulator range 34h-3Dh",
     "iret_without_interrupt_frame at 9caf: IRET without the MSC _interrupt register-save prologue",
-    "livein_cx at 9b60: CX read before written: register argument outside _fastcall AX/DX/BX",
+    "jcxz at 9c68, 9c6e, 9c7d: JCXZ (MSC guards loops with OR CX,CX; JE)",
+    "livein_cx at 9b60: CX read before written outside the MSC full-save prologue",
     "livein_di at 9b60: DI read before written: register argument",
     "livein_si at 9b60: SI read before written: register argument",
     "passes_register_context at 9b8c->root:1129:8f03 needs di, 9ba3->root:1129:bfcb needs cx: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
-    "int at 9cb2: INT (C needs int86/_asm)",
-    "jcxz at 9c68, 9c6e, 9c7d: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "xchg_other at 9b8f ax_di, 9b82 ax_word ptr [0x2450], 9c76 cx_word ptr [di + 0x2c]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -4096,10 +4049,10 @@
    "group": "windisp/grid_items",
    "public": "PAINT_GRID_ITEMS",
    "size": 44,
-   "verdict": "asm",
-   "basis": "frame_abi",
+   "verdict": "hypothesis",
+   "basis": "no_decisive_marker",
    "evidence": [
-    "pop_reg_before_pop_bp at 9d26: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)"
+    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
    ]
   },
   "root:1129:9d2a": {
@@ -4109,7 +4062,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 9d66: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at 9d34: JCXZ (MSC guards loops with OR CX,CX; JE)"
    ]
   },
@@ -4156,7 +4108,6 @@
    "basis": "frame_abi",
    "evidence": [
     "livein_si at 9f52: SI read before written: register argument",
-    "pop_reg_before_pop_bp at 9f75: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "test_rr at 9f6e, 9f92, 9fd7, 9ff7: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at 9f6d ax_si, 9f72 ax_si: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -4180,7 +4131,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at a146: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at a0df, a0fc, a105: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "xchg_other at a0ca ax_word ptr [bx + 0x2a], a0ce bx_word ptr [0x2450], a13e bx_word ptr [0x2450], a0f9 cx_word ptr [di + 0x2e]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -4192,7 +4142,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at a16a: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "les_ax at a155: LES into AX"
    ]
   },
@@ -4268,8 +4217,8 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at a301: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
-    "test_rr at a33f: TEST r,r zero test (MSC: OR r,r)",
     "mov_r_0_literal at a32e, a346: MOV r,0 literal without fixup (MSC: SUB r,r)",
+    "test_rr at a33f: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at a30c ax_word ptr [bx + 0x18], a329 ax_word ptr [si], a313 bx_word ptr [0x2450], a395 bx_word ptr [0x2450]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -4293,7 +4242,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at a472: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at a440, a454: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "stc at a442: STC",
     "xchg_other at a45f bx_word ptr [di + 0x14]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
@@ -4328,10 +4276,10 @@
    "group": "itemdlg/itemdlg",
    "public": "INITIALIZE_MENU_BOUNDS",
    "size": 70,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "census_idiom",
    "evidence": [
-    "no decisive marker in the v1.1 bytes; weak markers only: no_bp_frame, push_ds"
+    "constant 2 held in DX and reused, branch on INC AX flags (0 of 1,253 C with INC then signed Jcc), MOV CX,4; REP MOVSW, XCHG BX,AX after the call (D:/Prog/pop2_recon/build/workers/w8_asmc_win/mb1.c)"
    ]
   },
   "root:1129:a560": {
@@ -4341,7 +4289,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at a586: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at a573: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "test_rr at a56f: TEST r,r zero test (MSC: OR r,r)"
    ]
@@ -4354,8 +4301,8 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at a58d: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
-    "livein_di at a58a: DI read before written: register argument",
     "jcxz at a5a2, a5d8, a5dd, a600: JCXZ (MSC guards loops with OR CX,CX; JE)",
+    "livein_di at a58a: DI read before written: register argument",
     "test_rr at a5a8, a5e9, a5f1, a63b: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at a5ac ax_di, a598 ax_word ptr [0x2450]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -4380,11 +4327,10 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_di at a791: DI read before written: register argument",
-    "pop_reg_before_pop_bp at a818: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "les_ax at a7eb: LES into AX",
-    "test_rr at a7b6: TEST r,r zero test (MSC: OR r,r)",
+    "livein_di at a791: DI read before written: register argument",
     "mov_r_0_literal at a7db, a80b: MOV r,0 literal without fixup (MSC: SUB r,r)",
+    "test_rr at a7b6: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at a7ba ax_di, a815 ax_di, a7ff ax_si, a803 ax_si: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -4395,7 +4341,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at a86d: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at a857: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "les_ax at a84c: LES into AX"
    ]
@@ -4453,11 +4398,11 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at a988: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
-    "unreached_bytes at 3@a9ad: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
     "jcxz at a9cb: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "stc at a9cd: STC",
-    "test_rr at aa1b: TEST r,r zero test (MSC: OR r,r)",
     "str_segov at a9b6 str_lodsb_segov, a9dc str_lodsb_segov, a9e4 str_lodsb_segov, a9f1 str_lodsb_segov: string instruction with explicit segment override",
+    "test_rr at aa1b: TEST r,r zero test (MSC: OR r,r)",
+    "unreached_bytes at 3@a9ad: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
     "xchg_other at aa23 ax_di, aa37 ax_si: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -4468,8 +4413,8 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_di at aa43: DI read before written: register argument",
     "jcxz at aa53: JCXZ (MSC guards loops with OR CX,CX; JE)",
+    "livein_di at aa43: DI read before written: register argument",
     "xchg_other at aa46 ax_word ptr [0x2450]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -4482,8 +4427,8 @@
    "evidence": [
     "add_sp_neg at aa79: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
     "jcxz at aafa, ab07, ab3a, ab49: JCXZ (MSC guards loops with OR CX,CX; JE)",
-    "test_rr at abb4: TEST r,r zero test (MSC: OR r,r)",
     "str_segov at abf5 str_lodsw_segov: string instruction with explicit segment override",
+    "test_rr at abb4: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at ac1c ax_di, abb8 ax_dx, aab9 ax_si, aad5 ax_si: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -4495,8 +4440,8 @@
    "basis": "frame_abi",
    "evidence": [
     "foreign_bp_frame at ac2a: BP-relative access without its own BP frame (shares the caller's frame)",
-    "livein_di at ac2a: DI read before written: register argument",
-    "jcxz at ac3b: JCXZ (MSC guards loops with OR CX,CX; JE)"
+    "jcxz at ac3b: JCXZ (MSC guards loops with OR CX,CX; JE)",
+    "livein_di at ac2a: DI read before written: register argument"
    ]
   },
   "root:1129:ac54": {
@@ -4508,8 +4453,8 @@
    "evidence": [
     "entered_by_jump at root:1129:ac2a@ac47: entered by a JMP from another procedure (shared tail / multiple entry)",
     "foreign_bp_frame at ac55: BP-relative access without its own BP frame (shares the caller's frame)",
-    "livein_di at ac54: DI read before written: register argument",
     "jcxz at ac74: JCXZ (MSC guards loops with OR CX,CX; JE)",
+    "livein_di at ac54: DI read before written: register argument",
     "xchg_other at ac7c dx_word ptr [bx + 0x28]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -4521,10 +4466,10 @@
    "basis": "frame_abi",
    "evidence": [
     "foreign_bp_frame at acad: BP-relative access without its own BP frame (shares the caller's frame)",
-    "livein_di at acac: DI read before written: register argument",
     "jcxz at adef: JCXZ (MSC guards loops with OR CX,CX; JE)",
-    "test_rr at ad03, ad39, ad86: TEST r,r zero test (MSC: OR r,r)",
-    "mov_r_0_literal at add8, addc: MOV r,0 literal without fixup (MSC: SUB r,r)"
+    "livein_di at acac: DI read before written: register argument",
+    "mov_r_0_literal at add8, addc: MOV r,0 literal without fixup (MSC: SUB r,r)",
+    "test_rr at ad03, ad39, ad86: TEST r,r zero test (MSC: OR r,r)"
    ]
   },
   "root:1129:ae12": {
@@ -4536,8 +4481,8 @@
    "evidence": [
     "add_sp_neg at ae15: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
     "jcxz at aede, af07, af6c, afde: JCXZ (MSC guards loops with OR CX,CX; JE)",
-    "test_rr at ae85, af85, afa2, afb7: TEST r,r zero test (MSC: OR r,r)",
     "str_segov at aecb str_lodsw_segov: string instruction with explicit segment override",
+    "test_rr at ae85, af85, afa2, afb7: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at aed2 ax_di, ae89 ax_dx, af3c ax_dx, ae42 ax_si: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -4573,10 +4518,9 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
+    "jcxz at b18c: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "livein_di at b17e: DI read before written: register argument",
     "livein_si at b17e: SI read before written: register argument",
-    "pop_reg_before_pop_bp at b1eb: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "jcxz at b18c: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "mov_r_0_literal at b1d9, b1dd: MOV r,0 literal without fixup (MSC: SUB r,r)",
     "xchg_other at b1cd ax_bp, b180 ax_si: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -4589,8 +4533,8 @@
    "basis": "frame_abi",
    "evidence": [
     "foreign_bp_frame at b1fb: BP-relative access without its own BP frame (shares the caller's frame)",
-    "livein_di at b1ed: DI read before written: register argument",
-    "jcxz at b1f6: JCXZ (MSC guards loops with OR CX,CX; JE)"
+    "jcxz at b1f6: JCXZ (MSC guards loops with OR CX,CX; JE)",
+    "livein_di at b1ed: DI read before written: register argument"
    ]
   },
   "root:1129:b20c": {
@@ -4621,9 +4565,9 @@
    "basis": "frame_abi",
    "evidence": [
     "foreign_bp_frame at b24c: BP-relative access without its own BP frame (shares the caller's frame)",
+    "jcxz at b24a, b26b: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "livein_di at b230: DI read before written: register argument",
     "passes_register_context at b27e->root:1129:b124 needs bp/di, b281->root:1129:b1ed needs bp/di: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
-    "jcxz at b24a, b26b: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "test_rr at b230: TEST r,r zero test (MSC: OR r,r)"
    ]
   },
@@ -4650,8 +4594,8 @@
     "add_sp_neg at b3b5: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
     "jcxz at b3fb, b41a, b4a6, b4b3: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "les_ax at b550: LES into AX",
-    "test_rr at b42b, b5c8, b5ee: TEST r,r zero test (MSC: OR r,r)",
     "mov_r_0_literal at b4ef, b4f3: MOV r,0 literal without fixup (MSC: SUB r,r)",
+    "test_rr at b42b, b5c8, b5ee: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at b41d ax_di, b43b ax_di, b4c7 ax_si, b442 ax_word ptr [di + 0x12]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -4673,9 +4617,9 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
+    "jcxz at b670: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "livein_di at b658: DI read before written: register argument",
     "passes_register_context at b664->root:1129:b636 needs bp/di, b673->root:1129:b636 needs bp/di: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
-    "jcxz at b670: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "test_rr at b660: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at b65d ax_word ptr [di + 0x18]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -4687,10 +4631,9 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_at_entry at b67e: pops the caller's return address at entry (stack manipulation)",
-    "pop_reg_before_pop_bp at b6e8: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "pops_caller_stack at b67e: pops more words than it pushed (takes the caller's return address/arguments off the stack)",
     "jcxz at b6a9: JCXZ (MSC guards loops with OR CX,CX; JE)",
+    "pop_at_entry at b67e: pops the caller's return address at entry (stack manipulation)",
+    "pops_caller_stack at b67e: pops more words than pushed, outside the MSC full-save epilogue",
     "xchg_other at b69e ax_word ptr [0x2450]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -4713,7 +4656,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at b7d2: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at b782, b78c, b7a0, b7ac: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "xchg_other at b770 ax_word ptr [0x2450], b77b ax_word ptr [di + 0x1e]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
@@ -4748,7 +4690,7 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pops_caller_stack at b8ff: pops more words than it pushed (takes the caller's return address/arguments off the stack)"
+    "pops_caller_stack at b8ff: pops more words than pushed, outside the MSC full-save epilogue"
    ]
   },
   "root:1129:b912": {
@@ -4758,20 +4700,19 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at b950: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at b924: JCXZ (MSC guards loops with OR CX,CX; JE)",
-    "test_rr at b936: TEST r,r zero test (MSC: OR r,r)",
-    "mov_r_0_literal at b930: MOV r,0 literal without fixup (MSC: SUB r,r)"
+    "mov_r_0_literal at b930: MOV r,0 literal without fixup (MSC: SUB r,r)",
+    "test_rr at b936: TEST r,r zero test (MSC: OR r,r)"
    ]
   },
   "root:1129:b954": {
    "group": "winlife/lifecycle",
    "public": "DISPOSE_WINDOW",
    "size": 25,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "same_source",
    "evidence": [
-    "no decisive marker in the v1.1 bytes; weak markers only: none"
+    "reaches CLOSE_WINDOW (root:1129:b769, decisive jcxz/xchg_other) by PUSH CS; CALL near, which MSC emits only for a function of the same file; its bytes compile under msc510 only with CLOSE_WINDOW in C (D:/Prog/pop2_recon/build/workers/w8_asmc_win/dw1.c)"
    ]
   },
   "root:1129:b96d": {
@@ -4781,7 +4722,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at b9ab: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at b97c: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "test_rr at b977: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at b979 cx_word ptr [di + 0x34]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
@@ -4791,10 +4731,10 @@
    "group": "winlife/lifecycle",
    "public": "INITIALIZE_WINDOW_DRAW_PORT",
    "size": 30,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "census_idiom",
    "evidence": [
-    "no decisive marker in the v1.1 bytes; weak markers only: no_bp_frame, odd_entry, push_ds"
+    "PUSH DS before MOV AX,imm (twice): 0 of 1,253 C owners (184 have MOV AX,imm; PUSH DS; PUSH AX); every profile gives MSC order (D:/Prog/pop2_recon/build/workers/w8_asmc_win/iw1-iw2.c)"
    ]
   },
   "root:1129:b9cd": {
@@ -4873,10 +4813,9 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at bdc4: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "les_ax at bd39, bd63: LES into AX",
-    "test_rr at bda6: TEST r,r zero test (MSC: OR r,r)",
     "mov_r_0_literal at bd8a: MOV r,0 literal without fixup (MSC: SUB r,r)",
+    "test_rr at bda6: TEST r,r zero test (MSC: OR r,r)",
     "xchg_other at bd4b ax_di, bdbe ax_di, bd30 ax_word ptr [0x2450]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -4895,10 +4834,10 @@
    "group": "winlife/lifecycle",
    "public": "ACTIVATE_WINDOW",
    "size": 53,
-   "verdict": "asm",
-   "basis": "frame_abi",
+   "verdict": "hypothesis",
+   "basis": "no_decisive_marker",
    "evidence": [
-    "pop_reg_before_pop_bp at be57: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)"
+    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
    ]
   },
   "root:1129:be5b": {
@@ -4908,7 +4847,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at bea6: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at be6b: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "test_rr at be87, be8f: TEST r,r zero test (MSC: OR r,r)"
    ]
@@ -4920,7 +4858,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at bed7: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at beb4: JCXZ (MSC guards loops with OR CX,CX; JE)"
    ]
   },
@@ -4954,7 +4891,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at bfb2: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "jcxz at bf92: JCXZ (MSC guards loops with OR CX,CX; JE)",
     "test_rr at bf8b: TEST r,r zero test (MSC: OR r,r)"
    ]
@@ -4966,8 +4902,8 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_cx at bfb6: CX read before written: register argument outside _fastcall AX/DX/BX",
     "jcxz at bfb7: JCXZ (MSC guards loops with OR CX,CX; JE)",
+    "livein_cx at bfb6: CX read before written outside the MSC full-save prologue",
     "xchg_other at bfbc ax_word ptr [0x2450]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -4978,7 +4914,7 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_cx at bfcb: CX read before written: register argument outside _fastcall AX/DX/BX",
+    "livein_cx at bfcb: CX read before written outside the MSC full-save prologue",
     "xchg_other at bfd7 ax_word ptr [0x1f6e], bfcf ax_word ptr [0x2450], bfe8 ax_word ptr es:[bx + 0x12], bfdb dx_word ptr [0x1f70]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -4990,7 +4926,6 @@
    "basis": "frame_abi",
    "evidence": [
     "bp_general at c017: BP used as a general/data register",
-    "pop_reg_before_pop_bp at c035: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "test_rr at c01a: TEST r,r zero test (MSC: OR r,r)"
    ]
   },
@@ -5011,10 +4946,10 @@
    "group": "rectangle_text_trailer",
    "public": "DRAW_CHARACTER",
    "size": 20,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "census_idiom",
    "evidence": [
-    "no decisive marker in the v1.1 bytes; weak markers only: push_ds"
+    "LEA AX,[BP+6]; PUSH DS; PUSH AX then POP BP without MOV SP,BP: msc600/600a always add MOV SP,BP, msc510 pushes SS for a local's address in every form (D:/Prog/pop2_recon/build/workers/w8_asmc_win/cd*.c)"
    ]
   },
   "root:1129:c0e2": {
@@ -5024,7 +4959,6 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at c104: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
     "les_ax at c0ed: LES into AX",
     "stos_nonrep at c0fb, c0fd: non-REP STOS"
    ]
@@ -5043,30 +4977,20 @@
    "group": "rectangle_text_trailer",
    "public": "SET_CONTEXT_ORIGIN",
    "size": 39,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "census_idiom",
    "evidence": [
-    "no decisive marker in the v1.1 bytes; weak markers only: push_ds"
-   ]
-  },
-  "root:1129:c14c": {
-   "group": "rectangle_text_trailer",
-   "public": "APPLY_DEFAULT_PEN_STATE",
-   "size": 17,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
-   "evidence": [
-    "no decisive marker in the v1.1 bytes; weak markers only: no_bp_frame"
+    "both offset arguments computed in CX and DX (SUB r,r; SUB r,[..] chains) before any push; MSC evaluates in argument order with NEG/ADD: 3 profiles x 6 flag sets x 5 forms differ by 39-56 B (D:/Prog/pop2_recon/build/workers/w8_asmc_win/sco*.c)"
    ]
   },
   "root:1129:c15e": {
    "group": "rectangle_text_trailer",
    "public": "POINT_IN_RECTANGLE",
    "size": 42,
-   "verdict": "asm",
-   "basis": "frame_abi",
+   "verdict": "hypothesis",
+   "basis": "no_decisive_marker",
    "evidence": [
-    "pop_reg_before_pop_bp at c184: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)"
+    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
    ]
   },
   "root:1129:c188": {
@@ -5078,8 +5002,8 @@
    "evidence": [
     "add_sp_neg at c18b: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
     "les_ax at c197, c1cf: LES into AX",
-    "test_rr at c1bd, c227: TEST r,r zero test (MSC: OR r,r)",
-    "mov_r_0_literal at c1e5: MOV r,0 literal without fixup (MSC: SUB r,r)"
+    "mov_r_0_literal at c1e5: MOV r,0 literal without fixup (MSC: SUB r,r)",
+    "test_rr at c1bd, c227: TEST r,r zero test (MSC: OR r,r)"
    ]
   },
   "root:1129:c266": {
@@ -5122,14 +5046,14 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 000f: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
-    "unreached_bytes at 8@01ae: non-NOP bytes not reachable from the entry (data or second entry inside the extent)",
     "carry_after_call at 003f: CF tested directly after a call",
     "clc at 0091: CLC",
-    "int at 0048, 0066, 00f0, 010a: INT (C needs int86/_asm)",
+    "int_non_fp at 0048, 0066, 00f0, 010a: INT with a vector outside the FP emulator range 34h-3Dh",
     "les_dx at 00cb, 0164: LES into DX",
     "stc at 005c, 00a5: STC",
+    "stos_nonrep at 003b: non-REP STOS",
     "test_rr at 0056, 0068, 00f2, 019d: TEST r,r zero test (MSC: OR r,r)",
-    "stos_nonrep at 003b: non-REP STOS"
+    "unreached_bytes at 8@01ae: non-NOP bytes not reachable from the entry (data or second entry inside the extent)"
    ]
   },
   "root:1fa9:01b6": {
@@ -5139,7 +5063,7 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_cx at 01b6: CX read before written: register argument outside _fastcall AX/DX/BX",
+    "livein_cx at 01b6: CX read before written outside the MSC full-save prologue",
     "xchg_other at 01b9 ax_dx: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
    ]
   },
@@ -5150,10 +5074,11 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "livein_es at 01c3: ES used before loaded: segment register argument",
-    "flags_result_consumed at root:1fa9:000c@003c jb: a caller tests CF/ZF directly after calling it: result returned in flags",
     "clc at 01f1: CLC",
-    "int at 01c7, 01da, 01e6: INT (C needs int86/_asm)",
+    "ds_from_cs at 01cf: PUSH CS; POP DS (MSC never loads DS from CS)",
+    "flags_result_consumed at root:1fa9:000c@003c jb: a caller tests CF/ZF directly after calling it: result returned in flags",
+    "int_non_fp at 01c7, 01da, 01e6: INT with a vector outside the FP emulator range 34h-3Dh",
+    "livein_es at 01c3: ES used before loaded: segment register argument",
     "stc at 01f4: STC",
     "test_rr at 01dc, 01e8: TEST r,r zero test (MSC: OR r,r)"
    ]
@@ -5166,11 +5091,11 @@
    "basis": "frame_abi",
    "evidence": [
     "add_sp_neg at 000b: locals allocated with ADD SP,-n (MSC: SUB SP,n)",
-    "passes_register_context at 0028->root:1fc8:0235 needs es: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
     "carry_after_call at 003d: CF tested directly after a call",
-    "carry_branch_after_arith at 00f2, 012e, 01c1, 01fd: JB/JAE on the carry of an arithmetic/shift instruction (MSC branches on CMP)",
+    "carry_branch_after_arith at 00f2, 012e, 01c1, 01fd: JB/JAE on the carry of an arithmetic/shift instruction, other than the _lrotr intrinsic template RCR r,1; JAE; OR rh,80h",
     "clc at 0092: CLC",
     "les_ax at 00bf, 015b, 0215: LES into AX",
+    "passes_register_context at 0028->root:1fc8:0235 needs es: calls a register-ABI/foreign-frame helper without loading the register or frame it needs (the helper reads this routine's own register arguments or its caller's BP frame)",
     "stc at 007b: STC",
     "stos_nonrep at 013b, 0039: non-REP STOS",
     "xchg_other at 017e ax_dx, 0218 ax_word ptr [si + 0xc], 0220 ax_word ptr [si + 0xe], 020f ax_word ptr [si + 4]: XCHG other than AX/CX, AX/BX, SI/DI (MSC shift-count, swap and strcpy templates)"
@@ -5183,11 +5108,11 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "ds_from_ss at 0236: DS loaded by PUSH SS; POP DS (MSC _loadds uses MOV AX,DGROUP; MOV DS,AX)",
-    "livein_es at 0235: ES used before loaded: segment register argument",
-    "flags_result_consumed at root:1fc8:0008@003a jb: a caller tests CF/ZF directly after calling it: result returned in flags",
     "clc at 0273: CLC",
-    "int at 023b, 0244: INT (C needs int86/_asm)",
+    "ds_from_ss at 0236: DS loaded by PUSH SS; POP DS (MSC _loadds uses MOV AX,DGROUP; MOV DS,AX)",
+    "flags_result_consumed at root:1fc8:0008@003a jb: a caller tests CF/ZF directly after calling it: result returned in flags",
+    "int_non_fp at 023b, 0244: INT with a vector outside the FP emulator range 34h-3Dh",
+    "livein_es at 0235: ES used before loaded: segment register argument",
     "stc at 0276: STC"
    ]
   },
@@ -5195,10 +5120,10 @@
    "group": "nmalloc/nmalloc",
    "public": "__NFREE",
    "size": 33,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "library_member",
    "evidence": [
-    "no decisive marker in the v1.1 bytes; weak markers only: none"
+    "the shipped MSC 6.00 C library (mlibcr.lib) member with THEADR nmalloc.asm carries these 33 bytes (fixup fields aside) and no COMENT 9D/A1 pair, which all 110 .c members carry (D:/Prog/pop2_recon/build/workers/w8_asmc_heap/)"
    ]
   },
   "root:1fef:003b": {
@@ -5208,9 +5133,9 @@
    "verdict": "asm",
    "basis": "frame_abi",
    "evidence": [
-    "pop_reg_before_pop_bp at 0072: register restored directly before POP BP (MSC epilogue always restores SP by MOV SP,BP or has nothing to pop)",
-    "save_order_si_di at 003b: SI saved before DI (MSC 6.00A always pushes DI, SI)",
     "carry_after_call at 004e, 0053, 0058: CF tested directly after a call",
+    "pop_reg_before_pop_bp_nonmsc at 0072 order: register popped directly before POP BP although the routine allocated locals (every MSC profile then restores SP with MOV SP,BP), or the popped registers are not a subset of SI/DI/DS, or DI is popped before SI (MSC pushes DI, SI)",
+    "save_order_si_di at 003b: SI saved before DI outside the MSC full-save (_saveregs/_interrupt) prologue",
     "test_rr at 006b: TEST r,r zero test (MSC: OR r,r)"
    ]
   },
@@ -5222,8 +5147,7 @@
    "basis": "codegen_body",
    "evidence": [
     "popf at 0004, 0013, 0032: POPF",
-    "pushf at 0000, 0005, 0014: PUSHF",
-    "xor_rr at 0001: XOR r,r zeroing outside an intrinsic string template (MSC: SUB r,r)"
+    "pushf at 0000, 0005, 0014: PUSHF"
    ]
   },
   "root:22f2:0040": {

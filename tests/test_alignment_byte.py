@@ -59,7 +59,7 @@ class AlignmentByteTests(unittest.TestCase):
         # its own segment, so the raw decode points at the byte while the linked jump goes back to return_source.
         report = self.judge("rectangle_text_trailer")
         self.assertTrue(report["exact"])
-        self.assertIn({"object_offset": 595, "after": "root:1129:c188"}, report["alignment_bytes"])
+        self.assertIn({"object_offset": 263, "after": "root:1129:c188"}, report["alignment_bytes"])
 
     def test_a_nonzero_byte_is_refused(self):
         report = self.judge("ptool/frame_rect", lambda s: s.replace(PAD, "    DB 90h\n"), "nonzero")

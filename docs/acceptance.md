@@ -392,7 +392,7 @@ pairs DOS entries with those modules. `tools/origin.py` refuses an ASM claim (in
 promote.py, promote_group.py and validate.py) whose target is paired with an FM `.C`
 module. A C-origin routine must be reconstructed as C. evidence/asm-origin-audit.json
 records no C-origin debt (`c_origin_debt` is 0) and lists the FM-confirmed genuine assembly,
-the 12 `dos_native_asm` routines and the 22 `hypothesis_debt` MASM owners that are still to be
+the `dos_native_asm` routines and the `hypothesis_debt` MASM owners that are still to be
 rebuilt as C or given decisive evidence. ASM owners without an FM pair
 (DOS-only platform code) are under source-language review.
 
@@ -403,6 +403,17 @@ accepted MSC 6.00 C component produces (odd entries, `add sp,-n`, `pop di; pop b
 them, while the later FM port has C versions. They are recorded as `dos_native_asm` with evidence.
 EmptyRect was the last C-origin debt; a 2026-12-07 review found independent byte evidence (its idioms match the hand-assembled rectangle siblings, and no accepted C or MSC 5.10/6.00/6.00A compile shows them), so it is `dos_native_asm` too. An ASM claim is accepted only with an FM `.ASM` pair,
 a recorded `dos_native_asm` entry, or (for unpaired routines) a reviewed `asm` verdict.
+Recalibration (2026-12-08). A marker is decisive only when no accepted C owner shows it and a census
+of 385 compiles over every pinned C profile (msc510 included) never produces it. MSC 5.10 emits
+`pop si; pop bp` without locals and `pop bp` directly after a call, so those markers were narrowed;
+13 owners lost their only marker and became hypotheses, and SectRect (FM `CLIPRECT.C`) became
+C-origin debt. Routines decided without a listed marker record their basis: `census_idiom` (an idiom
+no accepted C owner shows and no profile emits for the tried C forms, with receipts),
+`library_member` (the shipped MSC library member is assembly) or `same_source` (reached by
+`PUSH CS; CALL near` from or into decisive assembly, which MSC emits only inside one file).
+`promote_group.py --release` republishes a group under its own name with fewer claims, so a
+group can be split; the released targets stay unowned until another group claims them.
+
 A LOC2 base field whose target is a DGROUP member segment (for example
 `mov ax, seg _DATA`), framed by group DGROUP, links to the DGROUP paragraph like
 `mov ax, DGROUP`. It uses the same grounded-frame equation and relocation proof.

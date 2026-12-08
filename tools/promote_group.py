@@ -38,6 +38,8 @@ def main():
                         help="TABLE_ID=PUBLIC: a whole region of original data between accepted code (asm only)")
     parser.add_argument("--binding", help="Reviewed group binding under evidence/bindings")
     parser.add_argument("--verify-only", action="store_true")
+    parser.add_argument("--release", action="store_true",
+                        help="republish this group under its own name dropping claims (their targets become unowned)")
     parser.add_argument("--stage", help="verify-only: staging directory (a worker's own build/workers/NAME/...)")
     parser.add_argument("--extra-asm-review", help="verify-only: worker asm-review.json (origin evidence before merge)")
     parser.add_argument("--extra-targets", help="verify-only: worker-proposed reviewed targets JSON (list or "
@@ -135,6 +137,10 @@ def main():
     claimed = {c["target_id"] for c in args.claim + args.table}
     migrated, kept = [], []
     for owner in manifest["owners"]:
+        if args.release and owner["recipe"] == f"recipes/{args.name}.json":
+            # Republished under its own name with --release: claims it no longer makes become unowned.
+            migrated.append((owner, read_json(project_path(owner["recipe"]))))
+            continue
         position = space.position(owner["segment"], owner["offset"]) if owner["space"] == space.name else None
         inside = position is not None and hull.intersection(range(position, position + owner["size"]))
         if not inside and owner["target_id"] not in claimed:

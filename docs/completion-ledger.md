@@ -51,6 +51,8 @@ and `tools/metrics.py` at the date given.
 
 ## Open hypotheses
 
+- ASM origin (w8, 2026-12-08): marker recalibration over all owners plus a 385-compile census (msc510/600/600a): six markers are MSC 5.10 output in their broad form and were narrowed; 13 owners (523 bytes) became hypotheses, SectRect became C-origin debt. Of the 22 earlier hypotheses, 15 are decided assembly by census idioms (198c, 19aa, 7a77, 7d5a, 0316, 4c20, 591f, c0ce, c124, b9af, a51a, ac68, ad69), the shipped library (`__NFREE` = mlibcr.lib nmalloc.asm) or the same-source rule (b954), and APPLY_DEFAULT_PEN_STATE is C (rectangle_text split into three GAMEB members). Left: 19 hypotheses (579 bytes): SHUTDOWN_BACKING_DRIVER compiles as C (msc600a `_fastcall` union, build/workers/w8_asmc_heap/s3.c) but its neighbours are decisive asm and the binding form differs; four one-byte/four-byte stubs are C-possible; SELECT_ITEM_BY_INDEX near miss (msc510 /Os stores the temp); the 13 demoted fit MSC 5.10 epilogues: try msc510 C. Shipped-library fact: all 110 `.c` members of mlibcr.lib carry COMENT 9D and A1, the `.asm` members neither.
+
 - Move (root:1129:50c0, accepted C msc600 /Oes) may be hand-assembled too: it ends with a linker pad like the odd-length assembly routines, while the /Oe C modules beside it end in the compiler's own nop (w2_emptyrect_fable).
 - ASM origin re-review (w2_origin): 347 of 381 ASM owners have decisive markers; 23 (559 bytes) are hypotheses, several shaped like MSC output (pascal wrappers 1129:0316, 4c20, c0ce, 8cb0, b954, c124; frameless a51a, b9af, c14c; case conversion 1000:ac68, ad69). Pending integration with a two-direction origin check.
 
