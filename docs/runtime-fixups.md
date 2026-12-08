@@ -13,7 +13,8 @@ binding is pinned by hash under `evidence/bindings/` (LF only).
 The PoP2 runtime is the medium-model MSC 6.00 C library (`mlibcr.lib`, SHA-256
 `03a85ba8..`; `libh.lib`, `a4492e8f..`) linked as one `_TEXT` run in frame `1fe6`
 (root `0x1fed4`-`0x21feb`), monotone in archive order. Its data lives in DGROUP,
-paragraph `30f3`, inside the preloaded overlay 17.
+paragraph `30f3`, inside the preloaded overlay 17 (pre-1.0 build; in v1.1 the frame is `1fef` and
+DGROUP paragraph `3302`).
 
 ## Grounded values
 
@@ -123,7 +124,7 @@ DGROUP `2274` with its DGROUP base word proven against overlay-17 relocation 84.
 
 ## Extensions of 2026-11-22: anchors, data code pointers, MSG class run
 
-**Original facts.** DGROUP (paragraph `30f3`) starts at overlay-17 +`0x2940`. The
+**Original facts** (pre-1.0 build; v1.1 DGROUP is paragraph `3302`, same `0x2940` start). DGROUP (paragraph `30f3`) starts at overlay-17 +`0x2940`. The
 overlay payload ends at DGROUP `0x292f` (the known one-byte shortfall). The MSG class
 tiles `[0x284e, 0x292f)` with no gaps:
 - nmsghdr `HDR` `<<NMSG>>` (8 bytes);

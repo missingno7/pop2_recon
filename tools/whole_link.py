@@ -191,7 +191,7 @@ def link(out):
     # The original's first object symbol has id 51 = 40 + 11, but its THRONE vectors are not among the first 40 names
     # (docs/rtlink.md). Names in ALWAYS and UNDEFINE lines are registered while the script is read, in script order,
     # before any FILE: `UNDEFINE ALERT_20` (the alert templates' library member is taken in the first GAMEA pass) is
-    # one of the five, four are unknown. Placeholders keep the symbol numbers.
+    # one of the five, `UNDEFINE DUMPTABLE` another, three are unknown. Placeholders keep the symbol numbers.
     lines += [f"ALWAYS {n}" for n in plan["vectors"]] + [f"UNDEFINE {n}" for n in plan["undefine"]]
     lines += [f"ALWAYS UNKNOWN_{k}" for k in range(plan["unknown_prefix_names"])]
     lines += [f"FILE {files[n]}" for n in root]

@@ -44,8 +44,8 @@ Facts the link settled:
 - **Libraries.** RTLink loads the members a library pass needs in library order and searches the libraries in order, then
   again. `GAMEA, MLIBCR, LIBH, GAMEB` with the members in code order reproduces every address of root, DGROUP and far
   data: the C runtime data sits between the two game libraries' data, its last members (strlen, strchr, strdup, then
-  `_fstrcmp`) come from the second pass. No order is forced; a few names are only declared by some original module
-  (`link/mode_table.asm`, plan `force`).
+  `_fstrcmp`) come from the second pass. No order is forced and the link has no forced or generated
+  symbols.
 - `COMPRESS ON` inside each overlay section (not in the root, not for the preloaded section) reproduces the compressed
   payloads, including overlay 16 staying stored because it does not shrink. `STACK 1500` (hexadecimal).
 - A call goes through an overlay vector only when its external *name* is the vectored one (`VECTOROFF`, `ALWAYS`), so a
