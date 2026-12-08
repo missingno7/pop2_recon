@@ -168,6 +168,8 @@ def main():
     claims = []
     for c in report["claims"]:
         row = {"target_id": c["target_id"], "public": c["public"], "fixup_count": c["fixups"]}
+        if c.get("unexported"):
+            row["unexported"] = True
         if c.get("covered_relocation_indices"):
             row["relocation_indices"] = c["covered_relocation_indices"]
             row["relocation_order"] = c.get("relocation_order", "EXACT")

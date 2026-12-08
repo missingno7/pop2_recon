@@ -68,7 +68,7 @@ class LinkPlanTests(unittest.TestCase):
         rows = []
         for owner in read_json(ROOT / "layout/manifest.json")["owners"]:
             for claim in read_json(ROOT / owner["recipe"]).get("claims", []):
-                if claim["target_id"] == owner["target_id"]:
+                if claim["target_id"] == owner["target_id"] and not claim.get("unexported"):
                     space, seg, off = claim["target_id"].split(":")
                     kind = "Res" if space == "root" else "Ovl"
                     suffix = "" if space == "root" else f" ({int(space.split('-')[1]):X}H)"

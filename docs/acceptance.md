@@ -407,6 +407,22 @@ A LOC2 base field whose target is a DGROUP member segment (for example
 `mov ax, seg _DATA`), framed by group DGROUP, links to the DGROUP paragraph like
 `mov ax, DGROUP`. It uses the same grounded-frame equation and relocation proof.
 
+## Unexported procedures and MASM /Zi (2026-12-08)
+
+RTLink numbers every name it reads, and the relocation records follow those numbers, so a
+PUBLIC the original module did not have moves every later record. An ASM claim may therefore
+name a PROC the source does not declare PUBLIC: `module_gate.listing_procedures` reads its
+segment and offset from the symbol table in the listing that the same pinned MASM run writes
+(a procedure without `Global`). The listing does not change the object, and the claim's bytes
+are judged exactly as for a public. Such claims carry `unexported` in the recipe; validation
+recomputes it, and the map check (`whole_link.claims_at_map_addresses`) skips them only when an
+exported claim of the same object fixes the shared placement.
+
+MASM 5.10's `/Zi` is allowed for masm510. It adds the COMENT A1 record and `$$SYMBOLS`/`$$TYPES`
+debug segments, which RTLink drops from the image; the A1 record sets the key in which RTLink
+files the module's relocation records. A module gets `/Zi` only when the original record order
+shows that key (`unpack/lz`, `resc/load_resource_copy`).
+
 ## One name per object (2026-11-22)
 
 With `/Gc` MSC upper-cases every external, so `extern byte lower_right_room;` and

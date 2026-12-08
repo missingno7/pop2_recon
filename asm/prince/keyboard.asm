@@ -22,7 +22,6 @@ _DATA ENDS
 PRINCE_TEXT SEGMENT BYTE PUBLIC 'CODE'
 ASSUME CS:PRINCE_TEXT, DS:DGROUP, SS:DGROUP
 
-PUBLIC largest_dos_memory_block
 largest_dos_memory_block PROC FAR
     mov ah, 48h
     mov bx, 0FFFFh
@@ -97,12 +96,10 @@ RESTORE_INTERRUPT_VECTORS PROC FAR
     retf
 RESTORE_INTERRUPT_VECTORS ENDP
 
-PUBLIC ignore_print_screen
 ignore_print_screen PROC FAR
     iret
 ignore_print_screen ENDP
 
-PUBLIC track_keyboard_irq
 track_keyboard_irq PROC FAR
     push ds
     push ax
@@ -129,7 +126,6 @@ chain_keyboard_irq:
     iret
 track_keyboard_irq ENDP
 
-PUBLIC filter_video_interrupt
 filter_video_interrupt PROC FAR
     push ds
     push ax
@@ -145,7 +141,6 @@ video_done:
     iret
 filter_video_interrupt ENDP
 
-PUBLIC ignore_ctrl_break
 ignore_ctrl_break PROC FAR
     iret
 ignore_ctrl_break ENDP

@@ -45,7 +45,7 @@ def assemble_asm(source, profile, flags=None, *, workdir, timeout=30):
             path.unlink()
     lock = load_lock()
     argv = [lock["runner"]["path"], *lock["runner"]["options"], spec["executable"], *selected,
-            *([*spec["options"], "UNIT.ASM"] if spec.get("driver") == "ml" else ["UNIT.ASM,UNIT.OBJ,NUL,NUL;"])]
+            *([*spec["options"], "UNIT.ASM"] if spec.get("driver") == "ml" else ["UNIT.ASM,UNIT.OBJ,UNIT.LST,NUL;"])]
     env = {"PATH": spec["directory"], "MSDOS_PATH": spec["directory"],
            "TEMP": ".", "TMP": ".", "MSDOS_TEMP": ".",
            "SYSTEMROOT": os.environ.get("SYSTEMROOT", r"C:\Windows")}
@@ -69,6 +69,8 @@ def assemble_asm(source, profile, flags=None, *, workdir, timeout=30):
                            obj_path if obj is not None else None, log, work, argv, profile, selected,
                            sha256(original), sha256(staged), sha256(obj) if obj is not None else None,
                            parsed, obj, exit_code is None)
+    listing = work / "UNIT.LST"
+    result.listing = listing.read_text(encoding="latin1") if listing.is_file() else None
     (work / "assembler.log").write_text(log, encoding="latin1")
     from common import write_json
     write_json(work / "receipt.json", {"language": "asm", "profile": profile, "argv": argv,

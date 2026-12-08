@@ -1744,7 +1744,18 @@ def _code_tables(tables, reports, states, publics, actual, code_fixes, data_fixe
     return found
 
 
-def check_group(obj_data, claims, oracle, *, binding=None, group_id=None, code_tables=()):
+def listing_procedures(listing):
+    """{NAME: (segment, offset)} of the procedures a MASM 5.10 listing's symbol table names without `Global`
+    (PROCs that are not PUBLIC; an object records no name for them)."""
+    found = {}
+    for line in (listing or "").splitlines():
+        m = re.match(r"^([A-Za-z_@$?][A-Za-z0-9_@$?]*)[ .]*	[NF] PROC	([0-9A-F]{4})	(\S+)(	.*)?$", line)
+        if m and "Global" not in (m.group(4) or ""):
+            found[m.group(1)] = (m.group(3), int(m.group(2), 16))
+    return found
+
+
+def check_group(obj_data, claims, oracle, *, binding=None, group_id=None, code_tables=(), procedures=None):
     """Judge every claim; never raises for a claim-level mismatch, only for object-level refusal."""
     module = OmfReader().read(obj_data, "candidate")
     placements = (binding or {}).get("placements", {})
@@ -1760,6 +1771,15 @@ def check_group(obj_data, claims, oracle, *, binding=None, group_id=None, code_t
         require(public["name"] not in publics and public["name"] not in data_publics, "Duplicate public")
         require(0 <= public["offset"] < len(actual), "Public outside the initialized CODE segment")
         publics[public["name"]] = public["offset"]
+    # An ASM claim may name a PROC that is not PUBLIC (the original registered no name for it): its offset is the
+    # one the same assembly's listing gives; the claim's bytes are judged exactly as for a public.
+    unexported = set()
+    for claim in claims:
+        if claim["public"] not in publics and claim["public"] in (procedures or {}):
+            unexported.add(claim["public"])
+            home, offset = procedures[claim["public"]]
+            require(home == name and 0 <= offset < len(actual), "Claimed procedure outside the CODE segment")
+            publics[claim["public"]] = offset
     offsets = sorted(publics.values())
     require(len(set(offsets)) == len(offsets), "Two publics share one offset")
     require(offsets and offsets[0] == 0, "Code before the first public would be unaccounted for")
@@ -1926,6 +1946,8 @@ def check_group(obj_data, claims, oracle, *, binding=None, group_id=None, code_t
         report = {"target_id": claim["target_id"], "public": claim["public"], "object_offset": start,
                   "expected_size": len(expected), "emitted_size": end - start,
                   "expected_sha256": sha(expected), "emitted_sha256": sha(actual[start:end])}
+        if claim["public"] in unexported:
+            report["unexported"] = True
         evidence, unusable = frame_rows[claim["public"]]
         if space.name != "root":
             report.update(frame_evidence=evidence, frame_evidence_refused=unusable)
@@ -2552,7 +2574,8 @@ def compile_group(source_text, profile, flags, claims, workdir, *, binding=None,
         from compiler import compile_c
         result = compile_c(source_text, profile, flags=flags, workdir=work)
     require(result.ok, "Historical compilation failed: " + result.log)
-    report = check_group(result.obj_bytes, claims, oracle, binding=binding, group_id=group_id, code_tables=tables)
+    report = check_group(result.obj_bytes, claims, oracle, binding=binding, group_id=group_id, code_tables=tables,
+                         procedures=listing_procedures(result.listing) if language == "asm" else None)
     if language == "asm":
         for claim in report["claims"]:
             claim["state"] = {"CODE_EXACT": "ASM_EXACT", "CANDIDATE_C": "CANDIDATE_ASM"}.get(claim["state"],

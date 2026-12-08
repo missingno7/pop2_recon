@@ -83,8 +83,6 @@ decrease_only:
     retf
 UPDATE_MESSAGE_DISPLAY ENDP
 
-PUBLIC BUILD_CURSOR_IMAGES
-
 BUILD_CURSOR_IMAGES PROC FAR
     push bp
     mov bp, sp
@@ -322,8 +320,6 @@ mouse_init_done:
     retf
 INITIALIZE_MOUSE_GRAPHICS ENDP
 
-PUBLIC POSITION_MOUSE_CURSOR
-
 POSITION_MOUSE_CURSOR PROC FAR
     push bp
     mov bp, sp
@@ -398,8 +394,6 @@ release_mouse_storage:
 mouse_done:
     retf
 SHUTDOWN_MOUSE_GRAPHICS ENDP
-
-PUBLIC LOAD_CURSOR_RESOURCE
 
 LOAD_CURSOR_RESOURCE PROC FAR
     push bp

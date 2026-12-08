@@ -113,6 +113,7 @@ class CompileResult:
     obj_bytes: bytes | None = None
     timed_out: bool = False
     includes: dict[str, str] | None = None
+    listing: str | None = None
 
 def compile_c(source: str | Path, profile: str, flags: list[str] | None = None, *,
               basename: str = "UNIT", workdir: str | Path | None = None,

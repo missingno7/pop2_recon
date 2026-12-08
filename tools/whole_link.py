@@ -325,8 +325,13 @@ def claims_at_map_addresses(text):
         placed.setdefault(name.upper(), set()).add((space, int(seg, 16) * 16 + int(off, 16)))
     checked, wrong = 0, []
     for owner in read_json(ROOT / "layout/manifest.json")["owners"]:
-        for claim in read_json(project_path(owner["recipe"])).get("claims", []):
+        claims = read_json(project_path(owner["recipe"])).get("claims", [])
+        for claim in claims:
             if claim["target_id"] != owner["target_id"]:
+                continue
+            if claim.get("unexported"):
+                # A PROC the module does not export has no map name; its exported siblings fix the shared placement.
+                require(any(not c.get("unexported") for c in claims), f"No exported claim places {claim['public']}")
                 continue
             space, seg, off = claim["target_id"].split(":")
             public = claim["public"].upper()

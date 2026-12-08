@@ -141,6 +141,8 @@ def verify_group(recipe):
     fresh = {c["target_id"]: c for c in report["claims"]}
     require(all(fresh[c["target_id"]]["exact"] for c in recipe["claims"]),
             "Previously accepted group no longer compiles exactly")
+    require(all(bool(fresh[c["target_id"]].get("unexported")) == bool(c.get("unexported")) for c in recipe["claims"]),
+            "A claim's unexported flag differs from the fresh assembly")
     require(all(fresh[c["target_id"]]["state"] == "CODE_MATCH" and fresh[c["target_id"]]["unproven"] == c["unproven"]
                 for c in matches), "Recorded code match changed (or its bindings became proven: republish it as a claim)")
     report["code_matches"] = [fresh[c] for c in sorted(match_ids)]
