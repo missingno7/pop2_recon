@@ -361,17 +361,18 @@
   "xor_rr": "XOR r,r zeroing outside an intrinsic string template (MSC: SUB r,r)"
  },
  "summary": {
-  "asm_owners": 382,
-  "asm_census_idiom": 13,
+  "asm_owners": 381,
+  "asm_census_idiom": 22,
   "asm_codegen_body": 63,
   "asm_fm_asm_module": 11,
   "asm_frame_abi": 271,
   "asm_library_member": 1,
   "asm_other": 2,
+  "asm_placement": 2,
   "asm_reviewed_escalation": 1,
-  "asm_same_source": 1,
-  "hypothesis": 19,
-  "hypothesis_bytes": 579
+  "asm_same_source": 6,
+  "hypothesis": 2,
+  "hypothesis_bytes": 5
  },
  "targets": {
   "root:0000:1414": {
@@ -576,10 +577,10 @@
    "group": "itemdlg/itemdlg",
    "public": "STORE_BYTE_IN_INDEXED_SLOT",
    "size": 30,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "census_idiom",
    "evidence": [
-    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
+    "DI as the only saved register with a POP DI; POP BP epilogue and no MOV SP,BP: msc600/600a always emit MOV SP,BP (about 45k compiles), msc510 never saves DI alone (about 17k compiles over 314 forms); no accepted C owner has POP SI/DI; POP BP without MOV SP,BP, 66 ASM owners share the shape (D:/Prog/pop2_recon/build/workers/w9_win2/census_summary.json)"
    ]
   },
   "root:1129:0000": {
@@ -1043,10 +1044,10 @@
    "group": "payload_header",
    "public": "PGETSIZE",
    "size": 27,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "census_idiom",
    "evidence": [
-    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
+    "passes a far pointer to GET_BLOCK_PAYLOAD_SIZE (root:1129:2361, decided asm) in DS:SI by LDS SI,[BP+6]; SUB SI,6; CALL near, a register ABI no MSC calling convention (pascal, cdecl, msc600 _fastcall) provides; null test MOV AX,DS; OR AX,SI; CWD; JE in no accepted C owner (D:/Prog/pop2_recon/build/workers/w9_gfx2)"
    ]
   },
   "root:1129:19dc": {
@@ -1334,16 +1335,6 @@
     "test_rr at 2734: TEST r,r zero test (MSC: OR r,r)"
    ]
   },
-  "root:1129:2758": {
-   "group": "transfer_backing_record",
-   "public": "SHUTDOWN_BACKING_DRIVER",
-   "size": 24,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
-   "evidence": [
-    "no decisive marker in the v1.1 bytes; weak markers only: no_bp_frame"
-   ]
-  },
   "root:1129:2770": {
    "group": "transfer_backing_record",
    "public": "TRANSFER_BACKING_RECORD",
@@ -1422,7 +1413,7 @@
    "verdict": "hypothesis",
    "basis": "no_decisive_marker",
    "evidence": [
-    "no decisive marker in the v1.1 bytes; weak markers only: no_bp_frame"
+    "indistinguishable: an empty far function (RETF, MSC /Os) or `int far f(void){return -1;}` (B8FFFF CB, all profiles) compiles to these bytes, it starts at an even address and nothing calls it with PUSH CS; CALL near; only its place among assembly routines and code-segment data (driver header, dispatch tables) suggests assembly"
    ]
   },
   "root:1129:29aa": {
@@ -1441,10 +1432,10 @@
    "group": "sound2/load_sound_driver",
    "public": "RELEASE_LOADED_DRIVER",
    "size": 30,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "same_source",
    "evidence": [
-    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
+    "reaches CLEAR_PAYLOAD_HEADER (root:1129:19aa) (decided asm) by PUSH CS; CALL near, which MSC emits only for a function defined in the same file; checked in the original bytes (0E E8)"
    ]
   },
   "root:1129:2afe": {
@@ -1598,10 +1589,10 @@
    "group": "sound2/dos_sound_runtime",
    "public": "RESET_SOUND_DRIVERS",
    "size": 43,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "same_source",
    "evidence": [
-    "recalibration 2026-12-08: its only marker (xor_rr) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
+    "reaches RESETSOUND (root:1129:3320) (decided asm) by PUSH CS; CALL near, which MSC emits only for a function defined in the same file; checked in the original bytes (0E E8)"
    ]
   },
   "root:1129:32c6": {
@@ -1906,7 +1897,7 @@
    "verdict": "hypothesis",
    "basis": "no_decisive_marker",
    "evidence": [
-    "no decisive marker in the v1.1 bytes; weak markers only: no_bp_frame"
+    "indistinguishable: an empty far function (RETF, MSC /Os) or `int far f(void){return -1;}` (B8FFFF CB, all profiles) compiles to these bytes, it starts at an even address and nothing calls it with PUSH CS; CALL near; only its place among assembly routines and code-segment data (driver header, dispatch tables) suggests assembly"
    ]
   },
   "root:1129:44a9": {
@@ -2042,10 +2033,10 @@
    "group": "graf/measure_text",
    "public": "DRAWSTRING",
    "size": 29,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "census_idiom",
    "evidence": [
-    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
+    "strlen as SUB AX,AX; MOV CX,-1; REPNE SCASB (2BC0 B9FFFF F2AE): every accepted C owner uses MSC's MOV CX,-1; XOR AX,AX; no profile emits it; reaches DRAW_COUNTED_TEXT (root:1129:4cd2) (decided asm) by PUSH CS; CALL near, which MSC emits only for a function defined in the same file (D:/Prog/pop2_recon/build/workers/w9_gfx)"
    ]
   },
   "root:1129:4cd2": {
@@ -2110,10 +2101,10 @@
    "group": "graf/graphics_mode",
    "public": "COPY_CURRENT_PORT_ORIGIN",
    "size": 26,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "census_idiom",
    "evidence": [
-    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
+    "MOV CX,8; REP MOVSB (F3 A4) copy with a POP SI; POP DI; POP BP epilogue: no accepted C owner has a stand-alone counted REP MOVSB; ~1,200 compiles (msc510/600/600a x /AM /AL /AC /AS x 15 /O sets x /Zp) give MOVSW x4, the SHR/REP MOVSW/ADC/REP MOVSB split, or msc510's F2-prefixed copies (D:/Prog/pop2_recon/build/workers/w9_gfx2)"
    ]
   },
   "root:1129:4e8a": {
@@ -2330,10 +2321,10 @@
    "group": "graf/paint_four_bit",
    "public": "SECTRECT",
    "size": 105,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "census_idiom",
    "evidence": [
-    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
+    "DS pushed in the prologue, far pointers loaded with LDS and DS restored by POP DS (accepted C restores DS by MOV DS); REP STOSW clears the result Rect (no accepted C owner; intrinsic memset gives REP STOSB, msc510 loops give F2 STOSW); edge values kept in AX/DX with ES:BX never reloaded (the EmptyRect sibling idiom); 336 compiles (msc510/600/600a x /AM /AL x 7 /O sets, 8 C forms) smallest 144 B vs 105 B (D:/Prog/pop2_recon/build/workers/w9_sect/census_sect.json)"
    ],
    "fmtowns": {
     "confidence": "anchored",
@@ -2362,10 +2353,10 @@
    "group": "ptool/set_origin",
    "public": "SET_RELATIVE_PEN_STATE",
    "size": 30,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "census_idiom",
    "evidence": [
-    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
+    "PUSH DS; POP ES; LDS SI,[BP+6]; MOV CX,8; REP MOVSB with DS saved around it: no compile loads the far source with LDS (all use MOV DS,DX) and none emits a stand-alone REP MOVSB (D:/Prog/pop2_recon/build/workers/w9_gfx2)"
    ]
   },
   "root:1129:5334": {
@@ -2382,10 +2373,10 @@
    "group": "ptool/set_origin",
    "public": "MEASURE_NUL_TERMINATED_TEXT",
    "size": 29,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "census_idiom",
    "evidence": [
-    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
+    "the same SUB AX,AX strlen template as DRAWSTRING (asm owners only); reaches MEASURE_COUNTED_TEXT (root:1129:53e2) (decided asm) by PUSH CS; CALL near, which MSC emits only for a function defined in the same file (D:/Prog/pop2_recon/build/workers/w9_gfx)"
    ]
   },
   "root:1129:537a": {
@@ -2517,10 +2508,10 @@
    "group": "graf/banked16_mode",
    "public": "BANKED16_MODE_EXIT",
    "size": 1,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "placement",
    "evidence": [
-    "no decisive marker in the v1.1 bytes; weak markers only: no_bp_frame, odd_entry"
+    "starts at an odd address directly after the module's byte table banked16_bitmap_dispatch_xor_masks and is followed by the module's assembly: an MSC C object's code segment is WORD-aligned, so it cannot begin here, and no C file can hold its assembly neighbours"
    ]
   },
   "root:1129:5e5c": {
@@ -2717,10 +2708,10 @@
    "group": "graf/vga_mode",
    "public": "VGA_MODE_EXIT",
    "size": 1,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "placement",
    "evidence": [
-    "no decisive marker in the v1.1 bytes; weak markers only: no_bp_frame, odd_entry"
+    "starts at an odd address directly after the module's byte table vga_bitmap_dispatch_xor_masks and is followed by the module's assembly: an MSC C object's code segment is WORD-aligned, so it cannot begin here, and no C file can hold its assembly neighbours"
    ]
   },
   "root:1129:6c64": {
@@ -3555,10 +3546,10 @@
    "group": "windisp/windisp",
    "public": "LOAD_ITEM_LIST",
    "size": 35,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "same_source",
    "evidence": [
-    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
+    "reaches LOAD_ITEM_DEFINITION (root:1129:8b87) (decided asm) by PUSH CS; CALL near, which MSC emits only for a function defined in the same file; checked in the original bytes (0E E8)"
    ]
   },
   "root:1129:8c04": {
@@ -3587,10 +3578,10 @@
    "group": "windisp/windisp",
    "public": "SELECT_ITEM_BY_INDEX",
    "size": 25,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "same_source",
    "evidence": [
-    "no decisive marker in the v1.1 bytes; weak markers only: none"
+    "reaches ITEM_BY_INDEX (root:1129:8b6b) and SET_SELECTED_ITEM (root:1129:8c58) (decided asm) by PUSH CS; CALL near, which MSC emits only for a function defined in the same file; checked in the original bytes (0E E8)"
    ]
   },
   "root:1129:8cc9": {
@@ -4049,10 +4040,10 @@
    "group": "windisp/grid_items",
    "public": "PAINT_GRID_ITEMS",
    "size": 44,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "census_idiom",
    "evidence": [
-    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
+    "CX and DX preserved across a near call (PUSH CX; PUSH DX; CALL; POP DX; POP CX; the callee 1129:a19d takes three arguments, RET 6): in 2,400 compiles loop counters live in SI/DI or the frame; POP CX/DX/BX right after a call is in 0 C and 23 ASM owners (D:/Prog/pop2_recon/build/workers/w9_win2/census_summary.json)"
    ]
   },
   "root:1129:9d2a": {
@@ -4834,10 +4825,10 @@
    "group": "winlife/lifecycle",
    "public": "ACTIVATE_WINDOW",
    "size": 53,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "same_source",
    "evidence": [
-    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
+    "reaches POST_POINTER_EVENT (root:1129:99ec), DISCARD_QUEUED_EVENTS (root:1129:97f7) and BRING_WINDOW_FORWARD (root:1129:b6ec) (decided asm) by PUSH CS; CALL near, which MSC emits only for a function defined in the same file; checked in the original bytes (0E E8)"
    ]
   },
   "root:1129:be5b": {
@@ -4987,10 +4978,10 @@
    "group": "rectangle_text_trailer",
    "public": "POINT_IN_RECTANGLE",
    "size": 42,
-   "verdict": "hypothesis",
-   "basis": "no_decisive_marker",
+   "verdict": "asm",
+   "basis": "census_idiom",
    "evidence": [
-    "recalibration 2026-12-08: its only marker (pop_reg_before_pop_bp) can be produced by MSC 5.10 C (census, build/workers/w8_origin_audit)"
+    "PUSH DS; LDS ...; POP DS around far-pointer use and a boolean built as SUB AX,AX ... INC AX: in 2,600 compiles msc510 never emits LDS and msc600 restores DS from DGROUP and returns MOV AX,1; the INC AX boolean is in 0 C and 7 ASM owners (D:/Prog/pop2_recon/build/workers/w9_win2/census_summary.json)"
    ]
   },
   "root:1129:c188": {

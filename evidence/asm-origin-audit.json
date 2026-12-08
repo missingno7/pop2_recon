@@ -1,9 +1,7 @@
 {
   "authority": "FM Towns debug source names (evidence/fmtowns/symbols.json) via reviewed DOS-FM function pairs (evidence/modules.json); 2026-11-21 audit after the rule that only genuine original assembly is matched as MASM",
-  "c_origin_debt": [
-    "root:1129:5266"
-  ],
-  "c_origin_debt_note": "SectRect (root:1129:5266, FM CLIPRECT.C) lost its only marker in the 2026-12-08 recalibration (the cited lodsw is not in the v1.1 bytes; POP reg; POP BP is MSC 5.10 output): to be rebuilt as C or given independent evidence. EmptyRect (root:1129:4d50) was reclassified dos_native_asm on 2026-12-07 after a Fable review with independent byte evidence.",
+  "c_origin_debt": [],
+  "c_origin_debt_note": "None. SectRect (root:1129:5266) and EmptyRect (root:1129:4d50) are dos_native_asm with independent byte evidence (2026-12-08, 2026-12-07): the DOS rectangle routines are an assembly rewrite of FM CLIPRECT.C.",
   "dos_native_asm": {
     "root:1129:13b3": "MakeShapeRect: odd entry address and pushf/popf (never in MSC 6.00 C components)",
     "root:1129:4d50": "EmptyRect: result preloaded in AX before the pointer load (mov ax,1; les bx) and held across both compares; two dead compare temporaries in two different scratch registers (CX, then DX) with cmp r16,es:[m]. In 1,253 accepted C functions (77,390 instructions) no entry preloads AX before a load, cmp r16,es:[m] occurs twice (AX only, value computed earlier) against 25 cmp es:[m],r16; 3,300+ MSC 5.10/6.00/6.00A compiles never keep a result in AX or use DX as second scratch. Same idioms in the hand-assembled rectangle siblings SectRect 5266 (mov ax,1 / sub ax,ax result; mov dx,es:[bx+6]; cmp dx,[di+6]), UnionRect 647e (bx, cx, dx compare temporaries) and 5120 (mov cx,[bx+2]; cmp cx,[bx+6]). MSC 6.00 inline _asm container emits mov sp,bp (36 bytes), so it is a MASM PROC (reviewed 2026-12-07, build/workers/w2_emptyrect_fable)",
@@ -15,7 +13,8 @@
     "root:1129:50ec": "OffsetRect: lodsw/stosw with pop di; pop bp (no MSC 6.00 C component emits these)",
     "root:1129:52e8": "SetOrigin: non-MSC markers per review method; group with register-ABI helpers 5334/5352/537a",
     "root:1129:647e": "UnionRect: non-MSC markers per evidence/asm-origin-review.json method (MASM USES-style epilogue/register idioms)",
-    "root:1129:6f4c": "hGetRsrc: plain E8 near calls without PUSH CS to register-ABI helpers"
+    "root:1129:6f4c": "hGetRsrc: plain E8 near calls without PUSH CS to register-ABI helpers",
+    "root:1129:5266": "SectRect: DS pushed in the prologue, far pointers loaded with LDS and DS restored by POP DS (accepted C restores DS by MOV DS); REP STOSW clears the result Rect (no accepted C owner; intrinsic memset gives REP STOSB, msc510 loops give F2 STOSW); edge values kept in AX/DX with ES:BX never reloaded (the EmptyRect sibling idiom); 336 compiles (msc510/600/600a x /AM /AL x 7 /O sets, 8 C forms) smallest 144 B vs 105 B (D:/Prog/pop2_recon/build/workers/w9_sect/census_sect.json)"
   },
   "dos_native_asm_note": "Paired with an FM Towns .C module, but the DOS bytes carry markers no accepted MSC 6.00 C component produces (evidence/asm-origin-review.json method): the DOS build hand-assembled these routines; the later FM port has C versions.",
   "genuine_asm_by_fm_source": [
@@ -30,25 +29,8 @@
   ],
   "unpaired_asm_note": "Unpaired ASM owners must be listed with verdict asm in evidence/asm-origin-review.json (byte-level non-MSC evidence).",
   "hypothesis_debt": [
-    "root:1000:baac",
-    "root:1129:19c0",
-    "root:1129:2758",
     "root:1129:29a6",
-    "root:1129:2ae0",
-    "root:1129:329b",
-    "root:1129:44a8",
-    "root:1129:4cb4",
-    "root:1129:4e70",
-    "root:1129:5266",
-    "root:1129:5316",
-    "root:1129:535c",
-    "root:1129:5e5b",
-    "root:1129:6c63",
-    "root:1129:8be1",
-    "root:1129:8cb0",
-    "root:1129:9cfe",
-    "root:1129:be26",
-    "root:1129:c15e"
+    "root:1129:44a8"
   ],
-  "hypothesis_debt_note": "MASM owners whose original bytes carry no decisive assembly marker (evidence/asm-origin-review.json verdict \"hypothesis\", 2026-12-07 recalibration on all v1.1 C and ASM owners). Shrink-only: each is to be rebuilt as C or given decisive evidence."
+  "hypothesis_debt_note": "MASM owners without decisive assembly evidence (evidence/asm-origin-review.json verdict \"hypothesis\"). After the 2026-12-08 recalibration and census waves (build/workers/w8_*, w9_*) only two remain, both byte-indistinguishable from C (CGA_MODE_EXIT RETF, INVALID_DRIVER_STUB MOV AX,-1; RETF)."
 }

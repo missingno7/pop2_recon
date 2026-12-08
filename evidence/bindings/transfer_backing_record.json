@@ -5,7 +5,7 @@
         "name": "GAMELIB_TEXT",
         "class": "CODE",
         "overlay": "",
-        "length": 209,
+        "length": 63,
         "alignment": 1,
         "combine": 2,
         "big": false,
@@ -36,36 +36,16 @@
     ],
     "publics": [
       {
-        "name": "INITIALIZE_BACKING_DRIVER",
+        "name": "TRANSFER_BACKING_RECORD",
         "segment": "GAMELIB_TEXT",
         "segment_index": 1,
         "offset": 0,
         "group_index": 0,
         "frame": null,
         "type_index": 0
-      },
-      {
-        "name": "TRANSFER_BACKING_RECORD",
-        "segment": "GAMELIB_TEXT",
-        "segment_index": 1,
-        "offset": 146,
-        "group_index": 0,
-        "frame": null,
-        "type_index": 0
-      },
-      {
-        "name": "SHUTDOWN_BACKING_DRIVER",
-        "segment": "GAMELIB_TEXT",
-        "segment_index": 1,
-        "offset": 122,
-        "group_index": 0,
-        "frame": null,
-        "type_index": 0
       }
     ],
     "externals": [
-      "READ_BACKING_HEADER",
-      "WRITE_BACKING_HEADER",
       "HEAP_STATE",
       "SELECT_BACKING_POSITION"
     ]
@@ -75,7 +55,7 @@
       "kind": "fixup",
       "segment_index": 1,
       "segment": "GAMELIB_TEXT",
-      "segment_offset": 21,
+      "segment_offset": 7,
       "loc_type": 1,
       "field_width": 2,
       "self_relative": false,
@@ -86,7 +66,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 3,
+        "index": 1,
         "name": "HEAP_STATE",
         "method": 2
       },
@@ -96,7 +76,7 @@
       "kind": "fixup",
       "segment_index": 1,
       "segment": "GAMELIB_TEXT",
-      "segment_offset": 51,
+      "segment_offset": 12,
       "loc_type": 1,
       "field_width": 2,
       "self_relative": false,
@@ -107,11 +87,33 @@
       },
       "target": {
         "kind": "external",
-        "index": 3,
+        "index": 1,
         "name": "HEAP_STATE",
         "method": 2
       },
-      "displacement": 4
+      "displacement": 6
+    },
+    {
+      "kind": "fixup",
+      "segment_index": 1,
+      "segment": "GAMELIB_TEXT",
+      "segment_offset": 44,
+      "loc_type": 1,
+      "field_width": 2,
+      "self_relative": true,
+      "frame": {
+        "kind": "segment",
+        "index": 1,
+        "name": "GAMELIB_TEXT"
+      },
+      "target": {
+        "kind": "external",
+        "index": 2,
+        "name": "SELECT_BACKING_POSITION",
+        "method": 6,
+        "zero_displacement": true
+      },
+      "displacement": null
     },
     {
       "kind": "fixup",
@@ -128,326 +130,7 @@
       },
       "target": {
         "kind": "external",
-        "index": 3,
-        "name": "HEAP_STATE",
-        "method": 2
-      },
-      "displacement": 6
-    },
-    {
-      "kind": "fixup",
-      "segment_index": 1,
-      "segment": "GAMELIB_TEXT",
-      "segment_offset": 63,
-      "loc_type": 1,
-      "field_width": 2,
-      "self_relative": true,
-      "frame": {
-        "kind": "segment",
         "index": 1,
-        "name": "GAMELIB_TEXT"
-      },
-      "target": {
-        "kind": "external",
-        "index": 2,
-        "name": "WRITE_BACKING_HEADER",
-        "method": 6,
-        "zero_displacement": true
-      },
-      "displacement": null
-    },
-    {
-      "kind": "fixup",
-      "segment_index": 1,
-      "segment": "GAMELIB_TEXT",
-      "segment_offset": 72,
-      "loc_type": 1,
-      "field_width": 2,
-      "self_relative": true,
-      "frame": {
-        "kind": "segment",
-        "index": 1,
-        "name": "GAMELIB_TEXT"
-      },
-      "target": {
-        "kind": "external",
-        "index": 4,
-        "name": "SELECT_BACKING_POSITION",
-        "method": 6,
-        "zero_displacement": true
-      },
-      "displacement": null
-    },
-    {
-      "kind": "fixup",
-      "segment_index": 1,
-      "segment": "GAMELIB_TEXT",
-      "segment_offset": 77,
-      "loc_type": 1,
-      "field_width": 2,
-      "self_relative": true,
-      "frame": {
-        "kind": "segment",
-        "index": 1,
-        "name": "GAMELIB_TEXT"
-      },
-      "target": {
-        "kind": "external",
-        "index": 1,
-        "name": "READ_BACKING_HEADER",
-        "method": 6,
-        "zero_displacement": true
-      },
-      "displacement": null
-    },
-    {
-      "kind": "fixup",
-      "segment_index": 1,
-      "segment": "GAMELIB_TEXT",
-      "segment_offset": 94,
-      "loc_type": 1,
-      "field_width": 2,
-      "self_relative": false,
-      "frame": {
-        "kind": "group",
-        "index": 1,
-        "name": "DGROUP"
-      },
-      "target": {
-        "kind": "external",
-        "index": 3,
-        "name": "HEAP_STATE",
-        "method": 2
-      },
-      "displacement": 4
-    },
-    {
-      "kind": "fixup",
-      "segment_index": 1,
-      "segment": "GAMELIB_TEXT",
-      "segment_offset": 99,
-      "loc_type": 1,
-      "field_width": 2,
-      "self_relative": false,
-      "frame": {
-        "kind": "group",
-        "index": 1,
-        "name": "DGROUP"
-      },
-      "target": {
-        "kind": "external",
-        "index": 3,
-        "name": "HEAP_STATE",
-        "method": 2
-      },
-      "displacement": 4
-    },
-    {
-      "kind": "fixup",
-      "segment_index": 1,
-      "segment": "GAMELIB_TEXT",
-      "segment_offset": 102,
-      "loc_type": 1,
-      "field_width": 2,
-      "self_relative": false,
-      "frame": {
-        "kind": "group",
-        "index": 1,
-        "name": "DGROUP"
-      },
-      "target": {
-        "kind": "external",
-        "index": 3,
-        "name": "HEAP_STATE",
-        "method": 2
-      },
-      "displacement": 6
-    },
-    {
-      "kind": "fixup",
-      "segment_index": 1,
-      "segment": "GAMELIB_TEXT",
-      "segment_offset": 123,
-      "loc_type": 1,
-      "field_width": 2,
-      "self_relative": false,
-      "frame": {
-        "kind": "group",
-        "index": 1,
-        "name": "DGROUP"
-      },
-      "target": {
-        "kind": "external",
-        "index": 3,
-        "name": "HEAP_STATE",
-        "method": 2
-      },
-      "displacement": 4
-    },
-    {
-      "kind": "fixup",
-      "segment_index": 1,
-      "segment": "GAMELIB_TEXT",
-      "segment_offset": 127,
-      "loc_type": 1,
-      "field_width": 2,
-      "self_relative": false,
-      "frame": {
-        "kind": "group",
-        "index": 1,
-        "name": "DGROUP"
-      },
-      "target": {
-        "kind": "external",
-        "index": 3,
-        "name": "HEAP_STATE",
-        "method": 2
-      },
-      "displacement": 6
-    },
-    {
-      "kind": "fixup",
-      "segment_index": 1,
-      "segment": "GAMELIB_TEXT",
-      "segment_offset": 135,
-      "loc_type": 1,
-      "field_width": 2,
-      "self_relative": false,
-      "frame": {
-        "kind": "group",
-        "index": 1,
-        "name": "DGROUP"
-      },
-      "target": {
-        "kind": "external",
-        "index": 3,
-        "name": "HEAP_STATE",
-        "method": 2
-      },
-      "displacement": 4
-    },
-    {
-      "kind": "fixup",
-      "segment_index": 1,
-      "segment": "GAMELIB_TEXT",
-      "segment_offset": 140,
-      "loc_type": 1,
-      "field_width": 2,
-      "self_relative": false,
-      "frame": {
-        "kind": "group",
-        "index": 1,
-        "name": "DGROUP"
-      },
-      "target": {
-        "kind": "external",
-        "index": 3,
-        "name": "HEAP_STATE",
-        "method": 2
-      },
-      "displacement": 4
-    },
-    {
-      "kind": "fixup",
-      "segment_index": 1,
-      "segment": "GAMELIB_TEXT",
-      "segment_offset": 143,
-      "loc_type": 1,
-      "field_width": 2,
-      "self_relative": false,
-      "frame": {
-        "kind": "group",
-        "index": 1,
-        "name": "DGROUP"
-      },
-      "target": {
-        "kind": "external",
-        "index": 3,
-        "name": "HEAP_STATE",
-        "method": 2
-      },
-      "displacement": 6
-    },
-    {
-      "kind": "fixup",
-      "segment_index": 1,
-      "segment": "GAMELIB_TEXT",
-      "segment_offset": 153,
-      "loc_type": 1,
-      "field_width": 2,
-      "self_relative": false,
-      "frame": {
-        "kind": "group",
-        "index": 1,
-        "name": "DGROUP"
-      },
-      "target": {
-        "kind": "external",
-        "index": 3,
-        "name": "HEAP_STATE",
-        "method": 2
-      },
-      "displacement": 4
-    },
-    {
-      "kind": "fixup",
-      "segment_index": 1,
-      "segment": "GAMELIB_TEXT",
-      "segment_offset": 158,
-      "loc_type": 1,
-      "field_width": 2,
-      "self_relative": false,
-      "frame": {
-        "kind": "group",
-        "index": 1,
-        "name": "DGROUP"
-      },
-      "target": {
-        "kind": "external",
-        "index": 3,
-        "name": "HEAP_STATE",
-        "method": 2
-      },
-      "displacement": 6
-    },
-    {
-      "kind": "fixup",
-      "segment_index": 1,
-      "segment": "GAMELIB_TEXT",
-      "segment_offset": 190,
-      "loc_type": 1,
-      "field_width": 2,
-      "self_relative": true,
-      "frame": {
-        "kind": "segment",
-        "index": 1,
-        "name": "GAMELIB_TEXT"
-      },
-      "target": {
-        "kind": "external",
-        "index": 4,
-        "name": "SELECT_BACKING_POSITION",
-        "method": 6,
-        "zero_displacement": true
-      },
-      "displacement": null
-    },
-    {
-      "kind": "fixup",
-      "segment_index": 1,
-      "segment": "GAMELIB_TEXT",
-      "segment_offset": 201,
-      "loc_type": 1,
-      "field_width": 2,
-      "self_relative": false,
-      "frame": {
-        "kind": "group",
-        "index": 1,
-        "name": "DGROUP"
-      },
-      "target": {
-        "kind": "external",
-        "index": 3,
         "name": "HEAP_STATE",
         "method": 2
       },
@@ -470,22 +153,6 @@
   "mode": "external-dgroup-offset16-v4",
   "schema": 1,
   "symbols": {
-    "READ_BACKING_HEADER": {
-      "entry_sha256": "0f00d86d40bf6772c8ba2079918ea26ffd0bd9411f3e6e114e9753d9b3f37c2c",
-      "entry_target_id": "root:1129:295e",
-      "kind": "near-code-entry",
-      "offset": 10590,
-      "segment": 4393,
-      "space": "root",
-      "witnesses": [
-        {
-          "space": "root",
-          "image_offset": 80115,
-          "bytes_hex": "e8f802",
-          "entry": "root:1129:6f4c"
-        }
-      ]
-    },
     "SELECT_BACKING_POSITION": {
       "entry_sha256": "c60fd1aac4bb3aa7815478f981c6a93a15f6767bf65499179f96c39d82504c27",
       "entry_target_id": "root:1129:2990",
@@ -499,22 +166,6 @@
           "image_offset": 80112,
           "bytes_hex": "e82d03",
           "entry": "root:1129:18c8"
-        }
-      ]
-    },
-    "WRITE_BACKING_HEADER": {
-      "entry_sha256": "8bb9f10c57f96ddb9114a885a5403cb34d9a37b5b906a384841c14c04958c2cb",
-      "entry_target_id": "root:1129:2977",
-      "kind": "near-code-entry",
-      "offset": 10615,
-      "segment": 4393,
-      "space": "root",
-      "witnesses": [
-        {
-          "space": "root",
-          "image_offset": 80134,
-          "bytes_hex": "e8fe02",
-          "entry": "root:1129:6f4c"
         }
       ]
     },

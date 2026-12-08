@@ -242,6 +242,8 @@
     "find_movable_payload_space",
     "materialize_handle",
     "backing_records",
+    "initialize_backing_driver",
+    "shutdown_backing_driver",
     "transfer_backing_record",
     "backing_callbacks",
     "sound2/load_sound_driver",
@@ -655,6 +657,14 @@
   },
   "backing_records": {
    "file": "BACKING_",
+   "basename": "GAMELIB"
+  },
+  "initialize_backing_driver": {
+   "file": "BACKINIT",
+   "basename": "BACKINIT"
+  },
+  "shutdown_backing_driver": {
+   "file": "BACKSHUT",
    "basename": "GAMELIB"
   },
   "transfer_backing_record": {
