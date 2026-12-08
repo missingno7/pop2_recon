@@ -71,6 +71,9 @@ and `tools/metrics.py` at the date given.
 - Prototype order "changes code": mostly false (FRAME-7 keys depend on absolute ids), but act.c DoJumpHigh's call order does follow ctrl.h order (rule unknown; checked by compiling).
 - EmptyRect: see build/workers/w1_emptyrect and wave_1101 notes for all C forms and flags tried.
 
+- `$$OVLMGR` records (w7_ovl, 2026-12-08): all 29 come from the pinned ovlmgr member (no A1). RTLink 6.10 registers its own names (`$$RTLPATHSEARCH`, `$$RTLOVL_CONVERT_VAL`, `$$RTLEXPANDSECTION`, ...) after every script name in one fixed order; the original order needs them in another order (likely another RTLink revision) and also exact id totals before `$$MAIN` and RTLUTILS. Rejected: RTLUTILS member order, ovlmgr A1, rebuilt RTCOMMON/EXPAND changes, library pass order, placeholder positions.
+- Name-set fits are unreliable (w7_lib, 2026-12-08): a change of one name count moves keys between hash buckets in large runs, so record counts swing about ±60 per name. Count-raising but unsupported changes are not taken: INTRFACE's 3 static strings public (4,136), plus ANIM's 2 tables (4,148); FM Towns lists neither. Keyboard with its 5 PUBLICs restored scores fewer records (4,088) but more kept neighbour pairs (4,466 against 4,455), so the accepted keyboard unexports (d2bc112) rest on the count alone. Mechanism facts: unused EXTDEFs get ids at the module end (MASM EXTRN; MSC 6.00A only for `sizeof`/dead-code uses, not unused prototypes or data); static functions are id-neutral (LEXTDEF/LPUBDEF); static data emits no name; /Zd and /Zi change no ids. CRT's -3 step at fclose (`__FREEBUF`, `__IOB2`, `__IOB`) and a -1 at four ASM-defined data names have no natural mechanism yet. A further name-set change needs independent evidence (FM Towns or Mac symbols, headers), not the count alone.
+
 ## Limits of recoverability (so far)
 
 - File boundaries inside byte-aligned assembly runs cannot be recovered from bytes alone.
